@@ -30,8 +30,8 @@ code(r"""
 # ---------- Settings ----------
 PERSON = "kcr"
 DRIVE_DIR = "/content/drive/MyDrive/political-intell"
-SAMPLE_DAYS_PER_MONTH = 2      # busiest days per month whose articles get downloaded (small sample first)
-ARTICLES_PER_DAY = 3           # articles downloaded per chosen day
+SAMPLE_DAYS_PER_MONTH = 1      # busiest day per month whose articles get downloaded (small sample first: ~300 articles)
+ARTICLES_PER_DAY = 2           # articles downloaded per chosen day
 FETCH_PAUSE = 1.5              # seconds between article downloads
 MIN_QUOTE_CHARS = 25
 
