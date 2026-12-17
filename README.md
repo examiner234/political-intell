@@ -54,6 +54,13 @@ Searches each English and Telugu alias separately in the English and Telugu edit
 that hit the ~100-item cap, decodes links, dedupes, and saves `kcr_news.csv` / `.jsonl` to Google Drive.
 Resumable. `build_nb.py` regenerates the notebook.
 
+## colab/kcr_timeline.ipynb — step 2, run after the collector
+
+[Open in Colab](https://colab.research.google.com/github/examiner234/political-intell/blob/claude/project-thread-6wydj1/colab/kcr_timeline.ipynb).
+Reads `kcr_news.csv`: completeness checks, a one-row-per-day headline timeline, candidate events from headlines
+(party moves, renames, swearing-in, results, legal), and a small sample of article text with quoted passages and a
+speaker guess. Needs only the links it samples to be decoded. `build_timeline_nb.py` regenerates it.
+
 Findings from testing (Dec 2026): a 7-term OR query made Google ignore `after:`/`before:` (0 of 1,800 items
 in range), so aliases are searched one at a time; per-alias searches also found more articles than one OR
 search (48 vs 37 for one day). Exact-phrase searches for full names often return about 10 items per window.
