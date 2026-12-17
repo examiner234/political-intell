@@ -46,3 +46,15 @@ check (matches / not in / contradicts contests.tsv).
 - TRS and BRS are stored as one label, "BRS (TRS)", so the 2022 rename is not visible there.
 - No 2009 Lok Sabha data, so Jagan's Congress years (Kadapa MP) are missing; the 2010-11 switch
   to YSRCP has to come from news.
+
+## colab/kcr_google_news.ipynb — KCR news collector, 2014 to today
+
+[Open in Colab](https://colab.research.google.com/github/examiner234/political-intell/blob/claude/project-thread-6wydj1/colab/kcr_google_news.ipynb).
+Searches each English and Telugu alias separately in the English and Telugu editions, splits date windows
+that hit the ~100-item cap, decodes links, dedupes, and saves `kcr_news.csv` / `.jsonl` to Google Drive.
+Resumable. `build_nb.py` regenerates the notebook.
+
+Findings from testing (Dec 2026): a 7-term OR query made Google ignore `after:`/`before:` (0 of 1,800 items
+in range), so aliases are searched one at a time; per-alias searches also found more articles than one OR
+search (48 vs 37 for one day). Exact-phrase searches for full names often return about 10 items per window.
+Google answered 429 once in 26 requests at a 2-3 s pace; the notebook waits and retries.
