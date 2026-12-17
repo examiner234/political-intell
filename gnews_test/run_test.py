@@ -72,7 +72,8 @@ def decode_one(url, interval):
     except ImportError:  # older package versions
         from googlenewsdecoder import new_decoderv1 as gnewsdecoder
     r = gnewsdecoder(url, interval=interval)
-    return r.get("decoded_url") if r.get("status") else None, r.get("message")
+    ok = r.get("success", r.get("status"))
+    return (r.get("decoded_url") if ok else None), (r.get("message") or r.get("error"))
 
 
 def step_decode(out, interval, limit):
