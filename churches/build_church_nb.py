@@ -28,7 +28,7 @@ WORKERS     = 8
 DETAILS_CAP = 65000     # Place Details Essentials calls this month (free tier is 70,000)
 GEOCODE_CAP = 65000     # Geocoding calls this month (free tier is 70,000)
 # Raise a cap above 70,000 only if you want to pay: $1.50 per 1,000 extra (Google's India price list).
-NAMES_CAP   = 0         # optional church names (Place Details Pro, 35,000 free, then $5.10 per 1,000). 0 = off
+NAMES_CAP   = __NAMES__   # church names: Place Details Pro calls this month (35,000 free, then $5.10 per 1,000). 0 = off
 OUT_DIR     = '/content/drive/MyDrive/political-intell/churches\'''')
 code(f'''# ---- Setup: Drive, code and boundary files
 import os, sys, urllib.request
@@ -40,13 +40,13 @@ os.makedirs('/content/geo', exist_ok=True)
 for f in ['church_core.py', 'geo/mandals_ap_tg.geojson.gz', 'geo/assembly_ap_tg.geojson.gz',
           'geo/lok_sabha_ap_tg.geojson.gz', 'geo/grid_meta.json']:
     dst = '/content/' + f
-    if not os.path.exists(dst): urllib.request.urlretrieve(RAW + '/' + f, dst)
+    if f == 'church_core.py' or not os.path.exists(dst): urllib.request.urlretrieve(RAW + '/' + f, dst)  # code always fresh
     if dst.endswith('.gz') and not os.path.exists(dst[:-3]):
         import gzip, shutil
         with gzip.open(dst) as a, open(dst[:-3], 'wb') as b: shutil.copyfileobj(a, b)
 sys.path.insert(0, '/content')
 import json, requests, geopandas as gpd, pandas as pd
-import church_core as cc
+import importlib, church_core as cc; importlib.reload(cc)
 meta = json.load(open('/content/geo/grid_meta.json'))
 mandals = gpd.read_file('/content/geo/mandals_ap_tg.geojson')
 print(len(mandals), 'mandals loaded')''')
@@ -79,9 +79,17 @@ try:
 except cc.Stop as e:
     print('Stopped by Google:', e)
 print(db.execute('select * from usage').fetchall())''')
-code('''# ---- Optional: names (Place Details Pro). Runs only if NAMES_CAP > 0
+code('''# ---- Names (Place Details Pro: name, open or closed, main type). Runs only if NAMES_CAP > 0.
+# Only churches inside the states in STATES, one lookup per place ID already found. Rerun to carry on.
 if NAMES_CAP > 0:
-    print(cc.run_names(db, session, API_KEY, NAMES_CAP, qpm=QPM, workers=WORKERS), 'names fetched')
+    d0 = pd.read_sql('select place_id, lat, lng from details where lat is not null', db)
+    p0 = gpd.GeoDataFrame(d0, geometry=gpd.points_from_xy(d0.lng, d0.lat), crs=4326)
+    inside = gpd.sjoin(p0, mandals[mandals.state.isin(STATES)][['geometry']], predicate='within')
+    ids = set(inside.place_id)
+    done = {r[0] for r in db.execute('select place_id from names')}
+    print(f'{len(ids):,} churches in {STATES}; {len(ids - done):,} still need a name; '
+          f'{cc.used(db, "place_details_pro"):,} Pro lookups used this month, cap {NAMES_CAP:,}')
+    print(cc.run_names(db, session, API_KEY, NAMES_CAP, qpm=QPM, workers=WORKERS, only_ids=ids), 'names fetched now')
 print(db.execute('select * from usage').fetchall())''')
 code('''# ---- Step 3: tag and save CSV
 KEEP_ONLY_STATES = __KEEP__
@@ -122,7 +130,7 @@ def write(out, **subs):
     for c in n['cells']:
         for k, v in subs.items(): c['source'] = c['source'].replace('__' + k + '__', v)
     json.dump(n, open(out, 'w'), indent=1)
-write('churches_ap_tg.ipynb', TITLE='Andhra Pradesh', CSV='churches_ap_tg.csv', STATES="['Andhra Pradesh']", KEEP='False', CHECK="'Palakollu'", EXTRA='')
-write('churches_tg.ipynb', TITLE='Telangana', CSV='churches_tg.csv', STATES="['Telangana']", KEEP='True', CHECK="'Khammam'",
+write('churches_ap_tg.ipynb', NAMES='34000', TITLE='Andhra Pradesh', CSV='churches_ap_tg.csv', STATES="['Andhra Pradesh']", KEEP='False', CHECK="'Palakollu'", EXTRA='')
+write('churches_tg.ipynb', NAMES='0', TITLE='Telangana', CSV='churches_tg.csv', STATES="['Telangana']", KEEP='True', CHECK="'Khammam'",
       EXTRA="\n\nThis notebook shares `churches.sqlite` with the Andhra Pradesh run on purpose. Churches the AP run already found near the border are not looked up again, and the monthly caps below count the AP lookups too, so the month stays inside the free tier. It writes its own `churches_tg.csv` and leaves `churches_ap_tg.csv` alone.")
 print('cells', len(cells))

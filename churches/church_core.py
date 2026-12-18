@@ -207,11 +207,14 @@ def search_plan(mandals_gdf, start_km, lat0, lng0, dlat, dlng, only=None):
 
 NAMES_FIELDS = 'id,displayName,businessStatus,primaryType'   # Place Details Pro SKU (35,000 free a month in India)
 
-def run_names(db, session, key, names_cap=0, qpm=500, workers=8):
+def run_names(db, session, key, names_cap=0, qpm=500, workers=8, only_ids=None):
     """Optional: church names with Place Details Pro, up to names_cap calls this month (0 = off)."""
     limiter, lock = RateLimiter(qpm), threading.Lock()
     room = max(0, names_cap - used(db, 'place_details_pro'))
-    pending = [r[0] for r in db.execute('select p.place_id from places p left join names n using(place_id) where n.place_id is null')][:room]
+    pending = [r[0] for r in db.execute('select p.place_id from places p left join names n using(place_id) where n.place_id is null')]
+    if only_ids is not None:
+        keep = set(only_ids); pending = [p for p in pending if p in keep]
+    pending = pending[:room]
     def work(pid):
         for i in range(6):
             limiter.wait()
