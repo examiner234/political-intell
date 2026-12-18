@@ -71,7 +71,7 @@ def _post(session, limiter, url, body, headers, tries=6):
         raise Stop(f'{r.status_code}: {r.text[:300]}')
     raise Stop('too many retries')
 
-def search_rect(session, limiter, key, query, included_type, s, w, n, e, db=None, lock=None):
+def search_rect(session, limiter, key, query, included_type, s, w, n, e, db=None, lock=None, max_pages=3):
     """Returns (place_ids, pages). Field mask asks for IDs only."""
     headers = {'X-Goog-Api-Key': key, 'X-Goog-FieldMask': 'places.id,nextPageToken'}
     body = {'textQuery': query, 'pageSize': 20,
@@ -85,11 +85,14 @@ def search_rect(session, limiter, key, query, included_type, s, w, n, e, db=None
         if db is not None: bump(db, lock, 'text_search_ids_only')
         ids += [p['id'] for p in j.get('places', [])]
         tok = j.get('nextPageToken')
-        if not tok or pages >= 3: break
+        if not tok or pages >= max_pages: break
         body = dict(body, pageToken=tok)
     return ids, pages
 
-def run_search(db, session, key, query, included_type, qpm=500, workers=8, min_km=0.25, log_every=500):
+def run_search(db, session, key, query, included_type, qpm=500, workers=8, min_km=0.25, log_every=500, split_at=60):
+    """A square that returns split_at results is split in four. 60 is Google's maximum (3 pages of 20).
+    split_at=20 asks for one page only and splits sooner: more squares, but no square relies on pages 2 and 3."""
+    max_pages = max(1, min(3, -(-split_at // 20)))
     limiter, lock = RateLimiter(qpm), threading.Lock()
     done = 0; t0 = time.time()
     while True:
@@ -97,7 +100,7 @@ def run_search(db, session, key, query, included_type, qpm=500, workers=8, min_k
         if not todo: break
         def work(t):
             tid, s, w, n, e, size = t
-            ids, pages = search_rect(session, limiter, key, query, included_type, s, w, n, e, db, lock)
+            ids, pages = search_rect(session, limiter, key, query, included_type, s, w, n, e, db, lock, max_pages)
             return t, ids, pages
         for c0 in range(0, len(todo), 1000):      # small batches so a stop or disconnect loses little
           with ThreadPoolExecutor(workers) as ex:
@@ -109,9 +112,9 @@ def run_search(db, session, key, query, included_type, qpm=500, workers=8, min_k
                 with lock:
                     db.execute('begin')
                     db.executemany('insert or ignore into places values(?,?,?,?)', [(i, query, tid, now) for i in ids])
-                    if len(ids) >= MAX_RESULTS and size / 2 >= min_km - 1e-9:
+                    if len(ids) >= split_at and size / 2 >= min_km - 1e-9:
                         status = 'split'; add_tasks(db, split4(s, w, n, e), query, size / 2, tid)
-                    elif len(ids) >= MAX_RESULTS:
+                    elif len(ids) >= split_at:
                         status = 'capped'      # still full at the smallest size: may miss a few
                     else:
                         status = 'done'

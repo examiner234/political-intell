@@ -11,14 +11,15 @@ md('''# Churches in Andhra Pradesh and Telangana (Google Places API, New)
 2. **Coordinates** for each place ID: *Place Details Essentials* (70,000 free a month, then $1.50 per 1,000), then *Geocoding by place ID* (its own 70,000 free a month). The notebook stops at 65,000 of each by default, so it never goes into paid use. Whatever is left waits for next month's free quota.
 3. **Tag** each church with state, district, mandal, assembly and Lok Sabha seat, and save `churches_ap_tg.csv`.
 
-A square that returns 60 results (Google's maximum) is split into four and searched again, down to 0.25 km.
+The search starts with 5 km squares. Google returns at most 60 places for one search (3 pages of 20), so a square that comes back with 60 is split into four 2.5 km squares, then 1.25 km, and so on down to 0.25 km in dense towns. Text Search uses a *location restriction* rectangle, so nothing outside a square comes back; places on a shared edge are counted once by place ID.
 Everything is kept in a SQLite file on your Drive, so after a disconnect you just run all the cells again and it carries on where it stopped.
 
 Your API key is typed in when the notebook asks for it. It is not saved anywhere.''')
 code('''# ---- Settings
 STATES      = ['Andhra Pradesh', 'Telangana']
 DISTRICTS   = []        # e.g. ['West Godavari'] for a small first run; empty = all districts
-START_KM    = 2.0       # first square size: 0.5, 1, 2 or 4 km. Full squares get split anyway.
+START_KM    = 5.0       # first square size (km). A full square is split into four, then again, down to MIN_KM.
+SPLIT_AT    = 60        # split when a square returns this many. 60 = Google's maximum; 20 = one page, split sooner
 MIN_KM      = 0.25      # smallest square after splitting
 QUERY, INCLUDED_TYPE = 'church', 'church'
 QPM         = 500       # requests per minute. Check your limit: Cloud console > Google Maps Platform > Quotas
@@ -61,7 +62,7 @@ print(f'{len(rects):,} start squares of {START_KM} km; {left:,} still to search'
 print(f'At {QPM}/min that is about {left / QPM / 60:.1f} hours, plus extra pages and split squares.')''')
 code('''# ---- Step 1: search (free). Stop any time; rerun this cell to carry on.
 try:
-    cc.run_search(db, session, API_KEY, QUERY, INCLUDED_TYPE, qpm=QPM, workers=WORKERS, min_km=MIN_KM)
+    cc.run_search(db, session, API_KEY, QUERY, INCLUDED_TYPE, qpm=QPM, workers=WORKERS, min_km=MIN_KM, split_at=SPLIT_AT)
 except cc.Stop as e:
     print('Stopped by Google:', e)
 print(dict(db.execute('select status, count(*) from tasks group by status').fetchall()))
