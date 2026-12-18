@@ -30,6 +30,7 @@ class Fake:
             la, ln = truth[params['place_id']]
             return Resp(200, {'status': 'OK', 'results': [{'geometry': {'location': {'lat': la, 'lng': ln}}, 'formatted_address': 'x', 'types': ['church']}]})
         pid = url.rsplit('/', 1)[1]; la, ln = truth[pid]
+        if 'displayName' in headers['X-Goog-FieldMask']: return Resp(200, {'id': pid, 'displayName': {'text': 'Church '+pid}, 'businessStatus': 'OPERATIONAL'})
         return Resp(200, {'id': pid, 'location': {'latitude': la, 'longitude': ln}, 'formattedAddress': 'a', 'plusCode': {'globalCode': 'G'}, 'types': ['church']})
 def main():
     d = tempfile.mkdtemp(); db = cc.open_db(d + '/t.sqlite')
@@ -45,6 +46,7 @@ def main():
     got = {r[0] for r in db.execute('select place_id from places')}
     st = dict(db.execute('select status,count(*) from tasks group by status').fetchall())
     print('statuses', st, 'found', len(got), 'of', len(truth), 'missing', len(set(truth) - got))
+    print('summary', cc.summary(db, 3000, 500))
     n, left = cc.run_coords(db, f2, 'K', details_cap=3000, geocode_cap=500, qpm=100000, workers=4)
     print('coords', n, 'left for next month', left, dict(db.execute('select source,count(*) from details group by source').fetchall()))
     print('usage', db.execute('select * from usage').fetchall())
@@ -52,6 +54,8 @@ def main():
     print('coordinate mismatches', len(bad))
     # rerun coords: should do nothing more this month (caps reached)
     print('rerun', cc.run_coords(db, f2, 'K', details_cap=3000, geocode_cap=500, qpm=100000))
+    print('names', cc.run_names(db, f2, 'K', names_cap=100, qpm=100000), cc.run_names(db, f2, 'K', names_cap=100, qpm=100000), db.execute('select * from names limit 1').fetchall())
+    print('summary after', cc.summary(db, 3000, 500))
 
 if __name__ == '__main__':
     main()

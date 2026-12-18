@@ -32,6 +32,7 @@ def open_db(path):
     create table if not exists places(place_id text primary key, query text, task_id text, found_at text);
     create table if not exists details(place_id text primary key, source text, lat real, lng real,
         address text, short_address text, plus_code text, types text, fetched_at text);
+    create table if not exists names(place_id text primary key, name text, business_status text, primary_type text, fetched_at text);
     create table if not exists usage(month text, sku text, n int, primary key(month, sku));
     ''')
     return db
@@ -203,3 +204,40 @@ def search_plan(mandals_gdf, start_km, lat0, lng0, dlat, dlng, only=None):
     tree = shapely.STRtree(g.geometry.values)
     hit = np.unique(tree.query(boxes, predicate='intersects')[0])
     return [(float(S[i]), float(W[i]), float(S[i] + bl), float(W[i] + bw)) for i in hit]
+
+NAMES_FIELDS = 'id,displayName,businessStatus,primaryType'   # Place Details Pro SKU (35,000 free a month in India)
+
+def run_names(db, session, key, names_cap=0, qpm=500, workers=8):
+    """Optional: church names with Place Details Pro, up to names_cap calls this month (0 = off)."""
+    limiter, lock = RateLimiter(qpm), threading.Lock()
+    room = max(0, names_cap - used(db, 'place_details_pro'))
+    pending = [r[0] for r in db.execute('select p.place_id from places p left join names n using(place_id) where n.place_id is null')][:room]
+    def work(pid):
+        for i in range(6):
+            limiter.wait()
+            r = session.get(DETAILS_URL.format(pid), headers={'X-Goog-Api-Key': key, 'X-Goog-FieldMask': NAMES_FIELDS}, timeout=30)
+            if r.status_code == 200:
+                bump(db, lock, 'place_details_pro'); j = r.json()
+                return pid, (j.get('displayName') or {}).get('text'), j.get('businessStatus'), j.get('primaryType')
+            if r.status_code == 404: bump(db, lock, 'place_details_pro'); return pid, None, 'NOT_FOUND', None
+            if r.status_code in (429, 500, 502, 503, 504): time.sleep(2 ** i); continue
+            raise Stop(f'{r.status_code}: {r.text[:300]}')
+        raise Stop('too many retries')
+    n = 0
+    with ThreadPoolExecutor(workers) as ex:
+        for f in as_completed([ex.submit(work, p) for p in pending]):
+            row = f.result()
+            with lock: db.execute('insert or replace into names values(?,?,?,?,?)', row + (datetime.datetime.utcnow().isoformat(),))
+            n += 1
+    return n
+
+def summary(db, details_cap, geocode_cap):
+    total = db.execute('select count(*) from places').fetchone()[0]
+    have = db.execute('select count(*) from details').fetchone()[0]
+    need = total - have
+    rd = max(0, details_cap - used(db, 'place_details_essentials')); rg = max(0, geocode_cap - used(db, 'geocoding'))
+    d = min(need, rd); g = min(need - d, rg); wait = need - d - g
+    paid_d = max(0, used(db, 'place_details_essentials') + d - 70000); paid_g = max(0, used(db, 'geocoding') + g - 70000)
+    return dict(place_ids=total, coords_done=have, coords_needed=need, by_details_now=d, by_geocoding_now=g,
+                waiting_for_next_month=wait, est_cost_usd=round((paid_d + paid_g) * 1.5 / 1000, 2),
+                used_this_month=dict(db.execute('select sku, n from usage where month=?', (month(),)).fetchall()))
