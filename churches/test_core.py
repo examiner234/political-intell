@@ -2,6 +2,7 @@ import random, json, os, sys, tempfile
 sys.path.insert(0, os.path.dirname(__file__))
 import church_core as cc
 random.seed(1)
+FAKE_REJECT_OPENING = True
 # truth: 3000 spread + 800 in a 1 km town
 truth = {f'P{i}': (16.0 + random.random()*0.4, 81.0 + random.random()*0.4) for i in range(3000)}
 truth.update({f'T{i}': (16.2 + random.random()*0.009, 81.2 + random.random()*0.009) for i in range(800)})
@@ -30,7 +31,11 @@ class Fake:
             la, ln = truth[params['place_id']]
             return Resp(200, {'status': 'OK', 'results': [{'geometry': {'location': {'lat': la, 'lng': ln}}, 'formatted_address': 'x', 'types': ['church']}]})
         pid = url.rsplit('/', 1)[1]; la, ln = truth[pid]
-        if 'displayName' in headers['X-Goog-FieldMask']: return Resp(200, {'id': pid, 'displayName': {'text': 'Church '+pid}, 'businessStatus': 'OPERATIONAL'})
+        if 'displayName' in headers['X-Goog-FieldMask']:
+            if 'openingDate' in headers['X-Goog-FieldMask'] and FAKE_REJECT_OPENING: return Resp(400, {'error': {'message': 'Invalid field: openingDate'}})
+            return Resp(200, {'id': pid, 'displayName': {'text': 'Church '+pid}, 'businessStatus': 'OPERATIONAL', 'location': {'latitude': 1, 'longitude': 2},
+                              'googleMapsUri': 'https://maps.google.com/?cid=1', 'accessibilityOptions': {'wheelchairAccessibleEntrance': True},
+                              'photos': [{'name': 'x'}, {'name': 'y'}], 'primaryTypeDisplayName': {'text': 'Church'}, 'utcOffsetMinutes': 330})
         return Resp(200, {'id': pid, 'location': {'latitude': la, 'longitude': ln}, 'formattedAddress': 'a', 'plusCode': {'globalCode': 'G'}, 'types': ['church']})
 def main():
     d = tempfile.mkdtemp(); db = cc.open_db(d + '/t.sqlite')
@@ -55,6 +60,7 @@ def main():
     # rerun coords: should do nothing more this month (caps reached)
     print('rerun', cc.run_coords(db, f2, 'K', details_cap=3000, geocode_cap=500, qpm=100000))
     print('names', cc.run_names(db, f2, 'K', names_cap=100, qpm=100000), cc.run_names(db, f2, 'K', names_cap=100, qpm=100000), db.execute('select * from names limit 1').fetchall())
+    print('pro columns', cc.pro_columns(db).head(2).to_dict('records'))
     print('summary after', cc.summary(db, 3000, 500))
 
 if __name__ == '__main__':

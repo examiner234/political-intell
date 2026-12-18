@@ -79,7 +79,8 @@ try:
 except cc.Stop as e:
     print('Stopped by Google:', e)
 print(db.execute('select * from usage').fetchall())''')
-code('''# ---- Names (Place Details Pro: name, open or closed, main type). Runs only if NAMES_CAP > 0.
+code('''# ---- Names and every other field up to Pro tier (all Essentials + Pro fields, no Enterprise). Runs only if NAMES_CAP > 0.
+# Photos come as references (photo_refs column); this downloads no images, which would be a separate Place Photos call.
 # Only churches inside the states in STATES, one lookup per place ID already found. Rerun to carry on.
 if NAMES_CAP > 0:
     d0 = pd.read_sql('select place_id, lat, lng from details where lat is not null', db)
@@ -110,6 +111,8 @@ out = pd.concat([pts.drop(columns='geometry'),
                  tag(pts, ac, ['ac_no_2008', 'ac_name']),
                  tag(pts, pc, ['pc_no', 'pc_name'])], axis=1)
 out['maps_link'] = 'https://www.google.com/maps/place/?q=place_id:' + out.place_id
+pro = cc.pro_columns(db)
+if len(pro): out = out.merge(pro.drop(columns=[c for c in ('displayName',) if c in pro]), on='place_id', how='left')
 if KEEP_ONLY_STATES: out = out[out.state.isin(STATES)]
 out.to_csv(OUT_DIR + '/__CSV__', index=False)
 print(len(out), 'churches saved'); print(out.groupby(['state', 'district']).size().to_string())''')

@@ -205,34 +205,81 @@ def search_plan(mandals_gdf, start_km, lat0, lng0, dlat, dlng, only=None):
     hit = np.unique(tree.query(boxes, predicate='intersects')[0])
     return [(float(S[i]), float(W[i]), float(S[i] + bl), float(W[i] + bw)) for i in hit]
 
-NAMES_FIELDS = 'id,displayName,businessStatus,primaryType'   # Place Details Pro SKU (35,000 free a month in India)
+# Every Essentials (IDs Only + Essentials) and Pro field of Place Details (New), from Google's Place Details page,
+# Dec 2026. No Enterprise field: any one of those would bill the whole lookup as Enterprise.
+ESSENTIALS_FIELDS = ['id', 'attributions', 'consumerAlert', 'movedPlace', 'movedPlaceId', 'photos',
+    'addressComponents', 'addressDescriptor', 'adrFormatAddress', 'formattedAddress', 'location', 'plusCode',
+    'postalAddress', 'shortFormattedAddress', 'types', 'viewport']
+PRO_FIELDS = ['accessibilityOptions', 'businessStatus', 'containingPlaces', 'darkIconBackgroundColor', 'displayName',
+    'googleMapsLinks', 'googleMapsTypeLabel', 'googleMapsUri', 'iconBackgroundColor', 'iconMaskBaseUri', 'openingDate',
+    'primaryType', 'primaryTypeDisplayName', 'pureServiceAreaBusiness', 'subDestinations', 'timeZone', 'utcOffsetMinutes']
+SAFE_FIELDS = ['id', 'displayName', 'businessStatus', 'primaryType']
+NAMES_FIELDS = ','.join(SAFE_FIELDS)
 
-def run_names(db, session, key, names_cap=0, qpm=500, workers=8, only_ids=None):
-    """Optional: church names with Place Details Pro, up to names_cap calls this month (0 = off)."""
+def _drop_bad_fields(fields, err_text):
+    bad = [f for f in fields if f != 'id' and f in err_text]
+    return [f for f in fields if f not in bad] if bad else None
+
+def run_names(db, session, key, names_cap=0, qpm=500, workers=8, only_ids=None, fields=None):
+    """Place Details Pro for each place ID that has no Pro lookup yet, up to names_cap calls this month (0 = off).
+    Asks for every Essentials and Pro field; the raw answer is kept in table pro_raw."""
+    db.execute('create table if not exists pro_raw(place_id text primary key, json text, fetched_at text)')
+    fields = list(fields or ESSENTIALS_FIELDS + PRO_FIELDS)
     limiter, lock = RateLimiter(qpm), threading.Lock()
     room = max(0, names_cap - used(db, 'place_details_pro'))
     pending = [r[0] for r in db.execute('select p.place_id from places p left join names n using(place_id) where n.place_id is null')]
     if only_ids is not None:
         keep = set(only_ids); pending = [p for p in pending if p in keep]
     pending = pending[:room]
+    if not pending: return 0
+    # one test call first: if Google rejects a field name, drop it (a rejected call is not billed)
+    for _ in range(5):
+        r = session.get(DETAILS_URL.format(pending[0]), headers={'X-Goog-Api-Key': key, 'X-Goog-FieldMask': ','.join(fields)}, timeout=30)
+        if r.status_code == 200: bump(db, threading.Lock(), 'place_details_pro')   # the test call counts too
+        if r.status_code != 400: break
+        smaller = _drop_bad_fields(fields, r.text)
+        print('Google refused a field, trying without it:', r.text[:200])
+        fields = smaller or SAFE_FIELDS
+    mask = ','.join(fields)
     def work(pid):
         for i in range(6):
             limiter.wait()
-            r = session.get(DETAILS_URL.format(pid), headers={'X-Goog-Api-Key': key, 'X-Goog-FieldMask': NAMES_FIELDS}, timeout=30)
+            r = session.get(DETAILS_URL.format(pid), headers={'X-Goog-Api-Key': key, 'X-Goog-FieldMask': mask}, timeout=30)
             if r.status_code == 200:
-                bump(db, lock, 'place_details_pro'); j = r.json()
-                return pid, (j.get('displayName') or {}).get('text'), j.get('businessStatus'), j.get('primaryType')
-            if r.status_code == 404: bump(db, lock, 'place_details_pro'); return pid, None, 'NOT_FOUND', None
+                bump(db, lock, 'place_details_pro'); return pid, r.json()
+            if r.status_code == 404: bump(db, lock, 'place_details_pro'); return pid, {'businessStatus': 'NOT_FOUND'}
             if r.status_code in (429, 500, 502, 503, 504): time.sleep(2 ** i); continue
             raise Stop(f'{r.status_code}: {r.text[:300]}')
         raise Stop('too many retries')
     n = 0
-    with ThreadPoolExecutor(workers) as ex:
-        for f in as_completed([ex.submit(work, p) for p in pending]):
-            row = f.result()
-            with lock: db.execute('insert or replace into names values(?,?,?,?,?)', row + (datetime.datetime.utcnow().isoformat(),))
-            n += 1
+    for c0 in range(0, len(pending), 1000):
+        with ThreadPoolExecutor(workers) as ex:
+            for f in as_completed([ex.submit(work, p) for p in pending[c0:c0 + 1000]]):
+                pid, j = f.result(); now = datetime.datetime.utcnow().isoformat()
+                with lock:
+                    db.execute('insert or replace into pro_raw values(?,?,?)', (pid, json.dumps(j, ensure_ascii=False), now))
+                    db.execute('insert or replace into names values(?,?,?,?,?)', (pid, (j.get('displayName') or {}).get('text'),
+                               j.get('businessStatus'), j.get('primaryType'), now))
+                n += 1
+        print(f'{n}/{len(pending)} Pro lookups done', flush=True)
     return n
+
+def pro_columns(db):
+    """One row per place from pro_raw: simple fields as columns, nested ones as JSON text, photos as a count."""
+    import pandas as pd
+    try: rows = db.execute('select place_id, json from pro_raw').fetchall()
+    except Exception: return pd.DataFrame({'place_id': []})
+    out = []
+    for pid, js in rows:
+        j = json.loads(js); r = {'place_id': pid}
+        for k, v in j.items():
+            if k in ('id', 'location'): continue
+            if k == 'photos':   # references only; the images themselves need a separate Place Photos call
+                r['photo_count'] = len(v); r['photo_refs'] = '|'.join(p.get('name', '') for p in v); continue
+            if k in ('displayName', 'primaryTypeDisplayName') and isinstance(v, dict): r[k] = v.get('text'); continue
+            r['g_' + k] = json.dumps(v, ensure_ascii=False) if isinstance(v, (dict, list)) else v
+        out.append(r)
+    return pd.DataFrame(out)
 
 def summary(db, details_cap, geocode_cap):
     total = db.execute('select count(*) from places').fetchone()[0]
