@@ -16,6 +16,10 @@ Run this after `kcr_google_news.ipynb` has collected `items.jsonl`. It does **no
 4. Saves every 1,000 articles as one file: `MyDrive/political-intell/kcr/articles/part-00001.jsonl`, `part-00002.jsonl` and so on.
 
 **How to run:** Runtime > Run all. If Colab disconnects, run all again: decoded links and saved parts are skipped.
+
+If Google starts refusing decodes (it did after about 3,900 links in the first full run), decoding stops by itself
+and the notebook goes on to download the articles decoded so far. To decode the rest: Runtime > Disconnect and
+delete runtime, then Run all again. Failed links are retried.
 At most the last unsaved part (under 1,000 articles) is fetched again.
 
 Rows with `short_text = true` (under 400 characters) or an `error` are the ones to retry later with a real browser (Playwright).
@@ -30,7 +34,7 @@ code(r"""
 PERSON = "kcr"
 DRIVE_DIR = "/content/drive/MyDrive/political-intell"
 
-DECODE_WORKERS = 8      # decodes at once. In a short test 16 at once also worked with no refusals; 8 is the safe default
+DECODE_WORKERS = 4      # decodes at once. A first full run at 8 was refused by Google after about 3,900 links
 FETCH_WORKERS = 30      # article downloads at once, across all sites
 PER_SITE = 3            # article downloads at once for any one news site
 SHARD_SIZE = 1000       # articles per saved file
@@ -94,36 +98,54 @@ print(f"{len(todo)} links to decode, {len(by_guid) - len(todo)} already decoded"
 
 lock = threading.Lock()
 pause_until = [0.0]
+stop = threading.Event()
 recent = []            # last results, True = decoded
+pauses = [0]
 
 def decode(g):
-    while time.time() < pause_until[0]:
+    while time.time() < pause_until[0] and not stop.is_set():
         time.sleep(5)
+    if stop.is_set():
+        return None
     try:
-        r = gnewsdecoder(by_guid[g]["gnews_link"], interval=0.5)
+        r = gnewsdecoder(by_guid[g]["gnews_link"], interval=1)
         ok = r.get("success", r.get("status"))
         rec = {"guid": g, "url": r.get("decoded_url") if ok else None, "error": None if ok else r.get("message")}
     except Exception as e:
         rec = {"guid": g, "url": None, "error": repr(e)[:200]}
     with lock:
+        if stop.is_set():
+            return None
+        recent.append(bool(rec["url"]))
+        del recent[:-60]
+        if len(recent) == 60 and sum(recent) < 30:
+            recent.clear()
+            pauses[0] += 1
+            if pauses[0] > 2:
+                # Google is refusing this machine. Don't write these failures; stop and download what we have.
+                stop.set()
+                print("Google keeps refusing decodes from this Colab machine, so decoding stops here.\n"
+                      "The next cell downloads the articles decoded so far. To decode the rest later:\n"
+                      "Runtime > Disconnect and delete runtime, then Run all (a new machine usually gets through).")
+                return None
+            print(f"  more than half of the last 60 failed; pausing decoding for 10 minutes (pause {pauses[0]} of 2)")
+            pause_until[0] = time.time() + 600
+        if rec["url"]:
+            pauses[0] = 0
         with open(P("decoded.jsonl"), "a", encoding="utf-8") as f:
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
         decoded[g] = rec
-        recent.append(bool(rec["url"]))
-        del recent[:-60]
-        if len(recent) == 60 and sum(recent) < 30 and time.time() > pause_until[0]:
-            print("  more than half of the last 60 failed; pausing all decoding for 5 minutes")
-            pause_until[0] = time.time() + 300
-            recent.clear()
     return rec
 
 t0, done_n = time.time(), 0
 with ThreadPoolExecutor(DECODE_WORKERS) as ex:
     for fut in as_completed([ex.submit(decode, g) for g in todo]):
+        if fut.result() is None:
+            continue
         done_n += 1
         if done_n % 1000 == 0:
             rate = done_n / (time.time() - t0)
-            print(f"  {done_n}/{len(todo)} decoded, {rate:.1f} per second, about {(len(todo)-done_n)/rate/60:.0f} min left")
+            print(f"  {done_n}/{len(todo)} tried, {rate:.1f} per second, about {(len(todo)-done_n)/rate/60:.0f} min left")
 ok_n = sum(1 for g in by_guid if (decoded.get(g) or {}).get("url"))
 print(f"Decoded {ok_n} of {len(by_guid)}. Run this cell again to retry the failures.")
 """)

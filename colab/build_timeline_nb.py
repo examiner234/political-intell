@@ -64,8 +64,44 @@ except ImportError:
 OUT = os.path.join(BASE, PERSON)
 P = lambda name: os.path.join(OUT, name)
 
-with open(P(f"{PERSON}_news.csv"), encoding="utf-8-sig") as f:
-    rows = [r for r in csv.DictReader(f) if r["date_ist"]]
+BROAD = {"Chandrasekhar Rao", "Chandrashekhar Rao", "Kalvakuntla", "చంద్రశేఖర్ రావు", "చంద్రశేఖర్‌రావు"}
+
+def rows_from_items():
+    # Used when kcr_news.csv wasn't written: build the same rows from items.jsonl and decoded.jsonl.
+    def jl(path):
+        out = []
+        if os.path.exists(path):
+            for line in open(path, encoding="utf-8"):
+                try:
+                    out.append(json.loads(line))
+                except json.JSONDecodeError:
+                    pass
+        return out
+    urls = {d["guid"]: d["url"] for d in jl(P("decoded.jsonl")) if d.get("url")}
+    by = {}
+    for it in jl(P("items.jsonl")):
+        g = it.get("guid") or it.get("gnews_link")
+        if not g or not it.get("date_ist"):
+            continue
+        r = by.setdefault(g, {"date_ist": it["date_ist"], "published_utc": it.get("published_utc") or "",
+                              "title": it.get("title") or "", "source": it.get("source") or "",
+                              "url": urls.get(g, ""), "gnews_link": it.get("gnews_link") or "", "_ed": set(), "_al": set()})
+        r["_ed"].add(it.get("edition")); r["_al"].add(it.get("alias") or "")
+    out = []
+    for r in by.values():
+        r["editions"] = "|".join(sorted(x for x in r.pop("_ed") if x))
+        al = r.pop("_al")
+        r["broad_only"] = "yes" if al and al <= BROAD else ""
+        r["aliases_matched"] = "|".join(n for n in SPEAKER_NAMES if n.lower() in r["title"].lower())
+        out.append(r)
+    return out
+
+if os.path.exists(P(f"{PERSON}_news.csv")):
+    with open(P(f"{PERSON}_news.csv"), encoding="utf-8-sig") as f:
+        rows = [r for r in csv.DictReader(f) if r["date_ist"]]
+else:
+    print(f"{PERSON}_news.csv not found; building the list from items.jsonl and decoded.jsonl")
+    rows = rows_from_items()
 rows.sort(key=lambda r: r["published_utc"])
 print(len(rows), "articles from", rows[0]["date_ist"], "to", rows[-1]["date_ist"])
 """)
