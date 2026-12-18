@@ -65,3 +65,12 @@ Findings from testing (Dec 2026): a 7-term OR query made Google ignore `after:`/
 in range), so aliases are searched one at a time; per-alias searches also found more articles than one OR
 search (48 vs 37 for one day). Exact-phrase searches for full names often return about 10 items per window.
 Google answered 429 once in 26 requests at a 2-3 s pace; the notebook waits and retries.
+
+## colab/kcr_articles.ipynb — article text for every collected link
+
+[Open in Colab](https://colab.research.google.com/github/examiner234/political-intell/blob/claude/project-thread-6wydj1/colab/kcr_articles.ipynb).
+Dedupes `items.jsonl`, decodes Google News links 8 at a time (a short test at 16 at once decoded 120 of 120 with no
+refusals; it pauses 5 minutes if over half of the last 60 fail), then downloads articles with 30 threads and at most
+3 at a time per site, and extracts title, date, text, main image link and inline image links with trafilatura.
+Saves 1,000 articles per file in `kcr/articles/`, resumable. `short_text` marks texts under 400 characters for a
+later Playwright retry. `build_articles_nb.py` regenerates it.
