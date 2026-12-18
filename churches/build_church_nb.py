@@ -5,19 +5,19 @@ cells = []
 def md(s): cells.append({'cell_type': 'markdown', 'metadata': {}, 'source': s.strip('\n')})
 def code(s): cells.append({'cell_type': 'code', 'metadata': {}, 'execution_count': None, 'outputs': [], 'source': s.strip('\n')})
 
-md('''# Churches in Andhra Pradesh and Telangana (Google Places API, New)
+md('''# Churches in __TITLE__ (Google Places API, New)
 
 1. **Search** each grid square for `church` with Text Search, asking only for place IDs. Google's India price list (updated 16 Dec 2026) lists *Text Search Essentials (IDs Only)* as unlimited free use.
 2. **Count**: a cell prints how many churches were found, and how many coordinate calls are free this month, before any are made.
 3. **Coordinates** for each place ID: *Place Details Essentials* (70,000 free a month, then $1.50 per 1,000), then *Geocoding by place ID* (its own 70,000 free a month). The notebook stops at 65,000 of each by default, so it never goes into paid use. Whatever is left waits for next month's free quota.
-4. **Tag** each church with state, district, mandal, assembly and Lok Sabha seat, and save `churches_ap_tg.csv`.
+4. **Tag** each church with state, district, mandal, assembly and Lok Sabha seat, and save `__CSV__`.
 
 The search starts with 5 km squares. Google returns at most 60 places for one search (3 pages of 20), so a square that comes back with 60 is split into four 2.5 km squares, then 1.25 km, and so on down to 0.25 km in dense towns. Text Search uses a *location restriction* rectangle, so nothing outside a square comes back; places on a shared edge are counted once by place ID.
 Everything is kept in a SQLite file on your Drive, so after a disconnect you just run all the cells again and it carries on where it stopped.
 
-Your API key is typed in when the notebook asks for it. It is not saved anywhere.''')
+Your API key is typed in when the notebook asks for it. It is not saved anywhere.__EXTRA__''')
 code('''# ---- Settings
-STATES      = ['Andhra Pradesh']          # add 'Telangana' later; the same Drive file carries on
+STATES      = __STATES__
 DISTRICTS   = []        # e.g. ['West Godavari'] for a small first run; empty = all districts
 START_KM    = 5.0       # first square size (km). A full square is split into four, then again, down to MIN_KM.
 SPLIT_AT    = 60        # split when a square returns this many. 60 = Google's maximum; 20 = one page, split sooner
@@ -84,6 +84,7 @@ if NAMES_CAP > 0:
     print(cc.run_names(db, session, API_KEY, NAMES_CAP, qpm=QPM, workers=WORKERS), 'names fetched')
 print(db.execute('select * from usage').fetchall())''')
 code('''# ---- Step 3: tag and save CSV
+KEEP_ONLY_STATES = __KEEP__
 ac = gpd.read_file('/content/geo/assembly_ap_tg.geojson')
 pc = gpd.read_file('/content/geo/lok_sabha_ap_tg.geojson')
 d = pd.read_sql('select n.name, n.business_status, d.*, p.task_id from details d join places p using(place_id) left join names n using(place_id) where d.lat is not null', db)
@@ -101,11 +102,12 @@ out = pd.concat([pts.drop(columns='geometry'),
                  tag(pts, ac, ['ac_no_2008', 'ac_name']),
                  tag(pts, pc, ['pc_no', 'pc_name'])], axis=1)
 out['maps_link'] = 'https://www.google.com/maps/place/?q=place_id:' + out.place_id
-out.to_csv(OUT_DIR + '/churches_ap_tg.csv', index=False)
+if KEEP_ONLY_STATES: out = out[out.state.isin(STATES)]
+out.to_csv(OUT_DIR + '/__CSV__', index=False)
 print(len(out), 'churches saved'); print(out.groupby(['state', 'district']).size().to_string())''')
 md('''## Optional check: does a bigger square miss churches?
 Searches one mandal again with 0.5 km squares into a separate file and compares the place IDs with the main run.''')
-code('''CHECK_MANDAL = 'Palakollu'
+code('''CHECK_MANDAL = __CHECK__
 chk = cc.open_db(OUT_DIR + '/check_05km.sqlite')
 m1 = mandals.mandal.str.lower() == CHECK_MANDAL.lower()
 cc.add_tasks(chk, cc.search_plan(mandals, 0.5, meta['lat0'], meta['lng0'], meta['dlat'], meta['dlng'], only=m1), QUERY, 0.5)
@@ -114,5 +116,13 @@ fine = {r[0] for r in chk.execute('select place_id from places')}
 main = {r[0] for r in db.execute('select place_id from places')}
 print(len(fine), 'found with 0.5 km squares;', len(fine - main), 'of them not in the main run')''')
 nb = {'nbformat': 4, 'nbformat_minor': 5, 'metadata': {'colab': {'provenance': []}, 'kernelspec': {'name': 'python3', 'display_name': 'Python 3'}}, 'cells': cells}
-json.dump(nb, open('churches_ap_tg.ipynb', 'w'), indent=1)
+def write(out, **subs):
+    import copy
+    n = copy.deepcopy(nb)
+    for c in n['cells']:
+        for k, v in subs.items(): c['source'] = c['source'].replace('__' + k + '__', v)
+    json.dump(n, open(out, 'w'), indent=1)
+write('churches_ap_tg.ipynb', TITLE='Andhra Pradesh', CSV='churches_ap_tg.csv', STATES="['Andhra Pradesh']", KEEP='False', CHECK="'Palakollu'", EXTRA='')
+write('churches_tg.ipynb', TITLE='Telangana', CSV='churches_tg.csv', STATES="['Telangana']", KEEP='True', CHECK="'Khammam'",
+      EXTRA="\n\nThis notebook shares `churches.sqlite` with the Andhra Pradesh run on purpose. Churches the AP run already found near the border are not looked up again, and the monthly caps below count the AP lookups too, so the month stays inside the free tier. It writes its own `churches_tg.csv` and leaves `churches_ap_tg.csv` alone.")
 print('cells', len(cells))
