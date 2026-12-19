@@ -94,6 +94,7 @@ if NAMES_CAP > 0:
 print(db.execute('select * from usage').fetchall())''')
 code('''# ---- Step 3: tag and save CSV
 KEEP_ONLY_STATES = __KEEP__
+BORDER_KM = 10      # also keep churches up to this far across the state line (0 = none)
 ac = gpd.read_file('/content/geo/assembly_ap_tg.geojson')
 pc = gpd.read_file('/content/geo/lok_sabha_ap_tg.geojson')
 d = pd.read_sql('select n.name, n.business_status, d.*, p.task_id from details d join places p using(place_id) left join names n using(place_id) where d.lat is not null', db)
@@ -113,7 +114,13 @@ out = pd.concat([pts.drop(columns='geometry'),
 out['maps_link'] = 'https://www.google.com/maps/place/?q=place_id:' + out.place_id
 pro = cc.pro_columns(db)
 if len(pro): out = out.merge(pro.drop(columns=[c for c in ('displayName',) if c in pro]), on='place_id', how='left')
-if KEEP_ONLY_STATES: out = out[out.state.isin(STATES)]
+if KEEP_ONLY_STATES:
+    # keep churches in STATES plus those just across the state line, with how far outside they are
+    area = mandals[mandals.state.isin(STATES)].to_crs(32644).union_all()
+    xy = gpd.GeoSeries(gpd.points_from_xy(out.lng, out.lat), crs=4326).to_crs(32644)
+    out['km_outside_state'] = (xy.distance(area).values / 1000).round(2)
+    out = out[out.state.isin(STATES) | (out.km_outside_state <= BORDER_KM)]
+    print((~out.state.isin(STATES)).sum(), f'churches kept from within {BORDER_KM} km across the border')
 out.to_csv(OUT_DIR + '/__CSV__', index=False)
 print(len(out), 'churches saved'); print(out.groupby(['state', 'district']).size().to_string())''')
 md('''## Optional check: does a bigger square miss churches?
