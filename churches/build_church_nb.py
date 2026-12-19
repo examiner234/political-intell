@@ -127,7 +127,11 @@ md('''## Optional check: does a bigger square miss churches?
 Searches one mandal again with 0.5 km squares into a separate file and compares the place IDs with the main run.''')
 code('''CHECK_MANDAL = __CHECK__
 chk = cc.open_db(OUT_DIR + '/check_05km.sqlite')
-m1 = mandals.mandal.str.lower() == CHECK_MANDAL.lower()
+m1 = mandals.mandal.str.strip().str.lower() == CHECK_MANDAL.strip().lower()
+if not m1.any():
+    import difflib
+    raise SystemExit(f'No mandal called {CHECK_MANDAL!r} in the boundary file. Close names: '
+                     + ', '.join(difflib.get_close_matches(CHECK_MANDAL, mandals.mandal.tolist(), n=5, cutoff=0.5)))
 cc.add_tasks(chk, cc.search_plan(mandals, 0.5, meta['lat0'], meta['lng0'], meta['dlat'], meta['dlng'], only=m1), QUERY, 0.5)
 cc.run_search(chk, session, API_KEY, QUERY, INCLUDED_TYPE, qpm=QPM, workers=WORKERS, min_km=0.125, log_every=0)
 fine = {r[0] for r in chk.execute('select place_id from places')}
@@ -140,7 +144,7 @@ def write(out, **subs):
     for c in n['cells']:
         for k, v in subs.items(): c['source'] = c['source'].replace('__' + k + '__', v)
     json.dump(n, open(out, 'w'), indent=1)
-write('churches_ap_tg.ipynb', NAMES='34000', TITLE='Andhra Pradesh', CSV='churches_ap_tg.csv', STATES="['Andhra Pradesh']", KEEP='False', CHECK="'Palakollu'", EXTRA='')
-write('churches_tg.ipynb', NAMES='0', TITLE='Telangana', CSV='churches_tg.csv', STATES="['Telangana']", KEEP='True', CHECK="'Khammam'",
+write('churches_ap_tg.ipynb', NAMES='34000', TITLE='Andhra Pradesh', CSV='churches_ap_tg.csv', STATES="['Andhra Pradesh']", KEEP='False', CHECK="'Palacole'   # Palakollu; names as spelt in the government (LGD) file", EXTRA='')
+write('churches_tg.ipynb', NAMES='0', TITLE='Telangana', CSV='churches_tg.csv', STATES="['Telangana']", KEEP='True', CHECK="'Khammam Urban'   # names as spelt in the government (LGD) file",
       EXTRA="\n\nThis notebook shares `churches.sqlite` with the Andhra Pradesh run on purpose. Churches the AP run already found near the border are not looked up again, and the monthly caps below count the AP lookups too, so the month stays inside the free tier. It writes its own `churches_tg.csv` and leaves `churches_ap_tg.csv` alone.")
 print('cells', len(cells))

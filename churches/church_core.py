@@ -194,6 +194,7 @@ def search_plan(mandals_gdf, start_km, lat0, lng0, dlat, dlng, only=None):
     that touch a mandal. `only` is a boolean mask over mandals (e.g. one district for a test run)."""
     import numpy as np, shapely
     g = mandals_gdf if only is None else mandals_gdf[only]
+    if len(g) == 0: return []        # nothing selected (e.g. a mandal name that isn't in the file)
     k = start_km / 0.5; bl, bw = dlat * k, dlng * k
     minx, miny, maxx, maxy = g.total_bounds
     r0, r1 = int((miny - lat0) // bl), int((maxy - lat0) // bl) + 1
