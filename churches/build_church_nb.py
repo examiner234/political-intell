@@ -94,7 +94,7 @@ if NAMES_CAP > 0:
 print(db.execute('select * from usage').fetchall())''')
 code('''# ---- Step 3: tag and save CSV
 KEEP_ONLY_STATES = __KEEP__
-BORDER_KM = 10      # also keep churches up to this far across the state line (0 = none)
+BORDER_KM = 1       # keep churches sitting on or just over the state line, up to this many km (0 = strict)
 ac = gpd.read_file('/content/geo/assembly_ap_tg.geojson')
 pc = gpd.read_file('/content/geo/lok_sabha_ap_tg.geojson')
 d = pd.read_sql('select n.name, n.business_status, d.*, p.task_id from details d join places p using(place_id) left join names n using(place_id) where d.lat is not null', db)
