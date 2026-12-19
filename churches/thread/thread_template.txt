@@ -1,0 +1,28 @@
+# Draft X thread: churches in AP and Telangana by assembly seat. Words in {BRACES} are filled by churches_thread.ipynb (it saves thread_filled.txt). [Image] lines say which picture goes with that post; they are not part of the text.
+
+1/ I counted every church listed on Google Maps in Andhra Pradesh and Telangana, seat by seat.
+
+AP: {AP_TOTAL} churches, {AP_PER1K} per 1,000 people (one for every {AP_PEOPLE_PER})
+Telangana: {TG_TOTAL} churches, {TG_PER1K} per 1,000 people (one for every {TG_PEOPLE_PER})
+
+A thread, with maps.
+
+2/ How I counted: I searched Google Maps for places listed as churches across both states, square by square, kept only those not marked closed, removed duplicates, and placed each one in its assembly seat and district.
+
+3/ Two things to keep in mind. These are Google Maps listings, not an official count: many small or house churches are not listed. And population is from Census 2011, the latest census, so today's real rates are somewhat lower than shown.
+
+4/ Andhra Pradesh, all {AP_SEATS} assembly seats. Darker means more churches per 1,000 people. The highest rates are in {AP_TOP_SEAT_1} at {AP_TOP_SEAT_1_PER1K}, {AP_TOP_SEAT_2} at {AP_TOP_SEAT_2_PER1K} and {AP_TOP_SEAT_3} at {AP_TOP_SEAT_3_PER1K}. The middle seat has {AP_MEDIAN_SEAT_PER1K}.
+[Image: ap_map_seats.png]
+
+5/ The lowest rates in AP are in {AP_BOTTOM_SEAT_1} at {AP_BOTTOM_SEAT_1_PER1K}, {AP_BOTTOM_SEAT_2} at {AP_BOTTOM_SEAT_2_PER1K} and {AP_BOTTOM_SEAT_3} at {AP_BOTTOM_SEAT_3_PER1K}. By district, {AP_TOP_DISTRICT} leads with {AP_TOP_DISTRICT_PER1K} per 1,000 and {AP_BOTTOM_DISTRICT} has the lowest, {AP_BOTTOM_DISTRICT_PER1K}.
+[Image: ap_seats_top_bottom.png]
+[Image: ap_districts.png]
+
+6/ Telangana, all {TG_SEATS} assembly seats. The highest rates are in {TG_TOP_SEAT_1} at {TG_TOP_SEAT_1_PER1K}, {TG_TOP_SEAT_2} at {TG_TOP_SEAT_2_PER1K} and {TG_TOP_SEAT_3} at {TG_TOP_SEAT_3_PER1K}. The middle seat has {TG_MEDIAN_SEAT_PER1K}.
+[Image: tg_map_seats.png]
+
+7/ The lowest rates in Telangana are in {TG_BOTTOM_SEAT_1} at {TG_BOTTOM_SEAT_1_PER1K}, {TG_BOTTOM_SEAT_2} at {TG_BOTTOM_SEAT_2_PER1K} and {TG_BOTTOM_SEAT_3} at {TG_BOTTOM_SEAT_3_PER1K}. By district, {TG_TOP_DISTRICT} leads with {TG_TOP_DISTRICT_PER1K} per 1,000 and {TG_BOTTOM_DISTRICT} has the lowest, {TG_BOTTOM_DISTRICT_PER1K}.
+[Image: tg_seats_top_bottom.png]
+[Image: tg_districts.png]
+
+8/ Across both states: {BOTH_TOTAL} churches for {BOTH_POP_M} million people (2011), about one for every {BOTH_PEOPLE_PER} people. If you know a church that's missing or placed in the wrong seat, reply and I'll check it.

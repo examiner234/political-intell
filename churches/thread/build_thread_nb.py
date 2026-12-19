@@ -1,0 +1,73 @@
+import json
+BR = 'claude/project-thread-sk7my8'
+RAW = f'https://raw.githubusercontent.com/examiner234/political-intell/{BR}/churches/thread'
+cells = []
+def md(s): cells.append({'cell_type': 'markdown', 'metadata': {}, 'source': s.strip('\n')})
+def code(s): cells.append({'cell_type': 'code', 'metadata': {}, 'execution_count': None, 'outputs': [], 'source': s.strip('\n')})
+md('''# Churches per assembly seat: numbers, maps and a thread draft
+
+Reads `churches_ap_tg.csv` and `churches_tg.csv` from your Drive and, for Andhra Pradesh and Telangana:
+
+1. keeps only churches not marked closed on Google Maps, one per place ID;
+2. counts churches per assembly seat and per district, and churches per 1,000 people (Census 2011);
+3. saves `church_counts.xlsx` (States, Districts, Seats, Method) and `church_counts_by_seat.csv`;
+4. draws six pictures for X (a seat map, highest and lowest 10 seats, and all districts, for each state);
+5. fills in the thread draft and saves `thread_filled.txt`.
+
+Everything goes to `MyDrive/political-intell/churches/thread`. No Google API calls and no key needed. Run all.
+
+**Seat population.** Census 2011 counts people by mandal, and seats cut through city mandals, so each state's 2011 population is spread over its seats by each seat's share of registered voters (ECI rolls: AP 2024, Telangana 2023). The plain area-weighted figure is in the Seats sheet too. District population is the sum of its mandals.''')
+code('''# ---- Settings
+OUT_DIR = '/content/drive/MyDrive/political-intell/churches'
+FILES   = ['churches_ap_tg.csv', 'churches_tg.csv']   # both are read; a church in both counts once
+SOURCE  = 'Church listings on Google Maps, Dec 2026; population Census 2011.\\nSeats: 2008 delimitation. Not an official count.'
+''')
+code(f'''# ---- Setup: Drive and the small files this needs (seat shapes, populations, code)
+import os, sys, urllib.request, importlib
+from google.colab import drive
+drive.mount('/content/drive')
+RAW = '{RAW}'
+os.makedirs('/content/thread', exist_ok=True)
+for f in ['thread_core.py', 'thread_template.txt', 'seat_population.csv', 'district_population.csv',
+          'mandal_main_seat.csv', 'seats_ap_tg.geojson.gz', 'districts_ap_tg.geojson.gz']:
+    urllib.request.urlretrieve(RAW + '/' + f, '/content/thread/' + f)
+sys.path.insert(0, '/content/thread')
+import pandas as pd, thread_core as tc; importlib.reload(tc)
+T, OUT = '/content/thread/', OUT_DIR + '/thread/'
+os.makedirs(OUT, exist_ok=True)
+missing = [f for f in FILES if not os.path.exists(OUT_DIR + '/' + f)]
+assert not missing, f'Not on Drive yet: {{missing}}. Run that notebook first.'
+print('ready')''')
+code('''# ---- Read and clean
+raw = tc.read_churches([OUT_DIR + '/' + f for f in FILES])
+d, log = tc.clean(raw, pd.read_csv(T + 'mandal_main_seat.csv'))
+print('Google status of each place:', log['status_counts'])
+print(f"{log['open_unique']:,} open churches after removing duplicates; {log['in_ap_tg']:,} inside AP and Telangana")
+print(f"{log['seat_fixed']:,} moved to the right seat in their own state; {log['no_seat']} with no seat (dropped)")''')
+code('''# ---- Count per state, district and seat, and save the tables
+st, dd, s = tc.summarise(d, pd.read_csv(T + 'seat_population.csv'), pd.read_csv(T + 'district_population.csv'))
+tc.save_tables(st, dd, s, log, OUT + 'church_counts.xlsx', OUT + 'church_counts_by_seat.csv')
+display(st)
+for state in tc.STATES:
+    print(state, '- seats with the most churches per 1,000 people')
+    display(s[s.state == state].head(10)[['ac_no', 'ac_name', 'district', 'churches', 'pop_2011', 'churches_per_1000', 'people_per_church']])''')
+code('''# ---- Pictures for X (1080 x 1350)
+from IPython.display import Image, display
+sg, dg = tc.read_geo(T + 'seats_ap_tg.geojson.gz'), tc.read_geo(T + 'districts_ap_tg.geojson.gz')
+pics = []
+for state, k in tc.SHORT.items():
+    k = k.lower()
+    tc.map_png(s, sg, dg, state, OUT + f'{k}_map_seats.png', SOURCE)
+    tc.top_bottom_png(s, state, OUT + f'{k}_seats_top_bottom.png', SOURCE)
+    tc.districts_png(dd, state, OUT + f'{k}_districts.png', SOURCE)
+    pics += [f'{k}_map_seats.png', f'{k}_seats_top_bottom.png', f'{k}_districts.png']
+for p in pics: print(p); display(Image(OUT + p, width=420))''')
+code('''# ---- Thread draft with the numbers filled in
+text, over = tc.fill_thread(open(T + 'thread_template.txt').read(), tc.thread_values(st, dd, s))
+open(OUT + 'thread_filled.txt', 'w').write(text)
+print(text)
+print('Posts over 280 characters:', over or 'none')
+print('Saved to', OUT)''')
+nb = {'nbformat': 4, 'nbformat_minor': 5, 'metadata': {'colab': {'provenance': []}, 'kernelspec': {'name': 'python3', 'display_name': 'Python 3'}}, 'cells': cells}
+json.dump(nb, open('churches_thread.ipynb', 'w'), indent=1)
+print('cells', len(cells))

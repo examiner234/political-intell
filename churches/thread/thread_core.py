@@ -1,0 +1,240 @@
+"""Church counts per assembly seat and district (AP + Telangana), charts and a filled thread draft.
+Used by churches_thread.ipynb; also runs locally for tests."""
+import gzip, json, re
+import numpy as np, pandas as pd, geopandas as gpd
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+from matplotlib.patches import Patch
+
+STATES = ['Andhra Pradesh', 'Telangana']
+SHORT = {'Andhra Pradesh': 'AP', 'Telangana': 'TG'}
+WANT = ['place_id', 'lat', 'lng', 'state', 'district', 'mandal', 'ac_no_2008', 'ac_name',
+        'business_status', 'g_businessStatus']
+OPEN = {'OPERATIONAL'}
+
+# Blue sequential ramp (light to dark) and text inks
+RAMP = ['#cce3fd', '#84b9f3', '#338ced', '#1b64be', '#0e3d7e']
+BAR = '#2370cd'
+INK, INK2, INK3, GRID = '#1a1a1a', '#555555', '#8a8a8a', '#e6e6e6'
+
+
+def read_churches(paths):
+    """Read the church CSVs (only the columns needed, so the 200 MB file fits in memory)."""
+    frames = []
+    for p in paths:
+        d = pd.read_csv(p, usecols=lambda c: c in WANT, dtype={'place_id': str}, low_memory=False)
+        d['source_file'] = p.split('/')[-1]
+        frames.append(d)
+        print(f'{p.split("/")[-1]}: {len(d):,} rows')
+    return pd.concat(frames, ignore_index=True)
+
+
+def clean(d, mandal_seat):
+    """Keep churches marked open (or with no status), one row per place ID, seat in the church's own state."""
+    log = {'rows_read': len(d)}
+    st = pd.Series(np.nan, index=d.index, dtype=object)
+    for c in ('business_status', 'g_businessStatus'):
+        if c in d: st = st.fillna(d[c].where(d[c].notna() & (d[c].astype(str).str.len() > 0)))
+    d['status'] = st
+    d['status'] = d.groupby('place_id').status.transform('first')   # same status on every copy of a place
+    log['status_counts'] = d.drop_duplicates('place_id').status.fillna('not looked up').value_counts().to_dict()
+    d = d[d.status.isna() | d.status.isin(OPEN)]
+    d = d.drop_duplicates('place_id')
+    log['open_unique'] = len(d)
+    d = d[d.state.isin(STATES)].copy()
+    log['in_ap_tg'] = len(d)
+    # A seat number from the other state (Bhadrachalam still covers the mandals moved to AP in 2014,
+    # and a few points sit on the state line) is replaced by the mandal's main seat in its own state.
+    seat_state = np.where(d.ac_no_2008 <= 119, 'Telangana', 'Andhra Pradesh')
+    fix = (seat_state != d.state.values) | d.ac_no_2008.isna()
+    ms = mandal_seat.drop_duplicates(['state', 'mandal']).set_index(['state', 'mandal']).sort_index().main_ac_no_2008
+    d.loc[fix, 'ac_no_2008'] = [ms.get((s, m), np.nan) for s, m in zip(d.loc[fix, 'state'], d.loc[fix, 'mandal'])]
+    log['seat_fixed'] = int(fix.sum())
+    log['no_seat'] = int(d.ac_no_2008.isna().sum())
+    d = d.dropna(subset=['ac_no_2008'])
+    d['ac_no_2008'] = d.ac_no_2008.astype(int)
+    return d, log
+
+
+def rates(df, n, pop):
+    df['churches_per_1000'] = (df[n] / df[pop] * 1000).round(3)
+    df['people_per_church'] = (df[pop] / df[n].replace(0, np.nan)).round(0)
+    return df
+
+
+def summarise(d, seats, districts):
+    c = d.groupby('ac_no_2008').size().rename('churches')
+    s = seats.merge(c, left_on='ac_no_2008', right_index=True, how='left').fillna({'churches': 0})
+    s['churches'] = s.churches.astype(int)
+    s = rates(s, 'churches', 'pop_2011')
+    s['churches_per_1000_voters'] = (s.churches / s.electors * 1000).round(3)
+    s['rank_in_state'] = s.groupby('state').churches_per_1000.rank(ascending=False, method='min').astype(int)
+    cd = d.groupby(['state', 'district']).size().rename('churches')
+    dd = districts.merge(cd, left_on=['state', 'district'], right_index=True, how='left').fillna({'churches': 0})
+    dd['churches'] = dd.churches.astype(int)
+    dd = rates(dd, 'churches', 'pop_2011')
+    dd['rank_in_state'] = dd.groupby('state').churches_per_1000.rank(ascending=False, method='min').astype(int)
+    st = dd.groupby('state').agg(churches=('churches', 'sum'), pop_2011=('pop_2011', 'sum'),
+                                 districts=('district', 'size')).reset_index()
+    st['seats'] = st.state.map(s.groupby('state').size())
+    st = rates(st, 'churches', 'pop_2011')
+    return st, dd.sort_values(['state', 'rank_in_state']), s.sort_values(['state', 'rank_in_state'])
+
+
+METHOD = [
+    ('What', 'Churches listed on Google Maps in Andhra Pradesh and Telangana, counted per assembly seat and per district.'),
+    ('Church data', 'Google Places Text Search for type "church" over the whole of both states (squares from 5 km down to 0.25 km), then Place Details. Listings, not an official count: unlisted churches are missing and some listings may be wrong.'),
+    ('Open only', 'Places Google marks as closed (temporarily or permanently) are dropped. Telangana churches were not looked up for status, so all of them are kept.'),
+    ('Duplicates', 'One row per Google place ID across both files.'),
+    ('Seats', '2008 delimitation boundaries (LGD/ECI via ramSeraph/indian_admin_boundaries). The 7 mandals moved from Telangana to AP in 2014 are counted in Polavaram and Rampachodavaram seats.'),
+    ('Districts', 'Current districts (AP 26, Telangana 33), from LGD mandal boundaries.'),
+    ('Population', 'Census 2011 Primary Census Abstract by mandal (latest census). District = sum of its mandals; new mandals share their 2011 parent mandal by area.'),
+    ('Seat population', "Each state's 2011 total spread over seats by each seat's share of registered voters (ECI: AP 2024, Telangana 2023). Area-weighting alone badly undercounts city seats; that figure is kept as pop_2011_area_weighted."),
+    ('Rate', 'churches_per_1000 = churches / 2011 population x 1,000. Because population has grown since 2011, true rates today are somewhat lower.'),
+]
+
+
+def save_tables(st, dd, s, log, path_xlsx, path_csv):
+    with pd.ExcelWriter(path_xlsx) as w:
+        st.to_excel(w, sheet_name='States', index=False)
+        dd.to_excel(w, sheet_name='Districts', index=False)
+        s.to_excel(w, sheet_name='Seats', index=False)
+        m = pd.DataFrame(METHOD, columns=['item', 'note'])
+        m = pd.concat([m, pd.DataFrame([('Run log', json.dumps(log, default=str))], columns=['item', 'note'])])
+        m.to_excel(w, sheet_name='Method', index=False)
+    s.to_csv(path_csv, index=False)
+
+
+def read_geo(path):
+    """Read a .geojson.gz file."""
+    import io
+    with gzip.open(path) as f: return gpd.read_file(io.BytesIO(f.read()))
+
+
+# ---------------- charts (1080 x 1350, 4:5, for phones)
+def _fig():
+    plt.rcParams.update({'font.family': 'DejaVu Sans', 'font.size': 13, 'text.color': INK})
+    return plt.figure(figsize=(7.2, 9), dpi=150, facecolor='white')
+
+
+def _head(fig, title, sub, source):
+    fig.text(0.06, 0.955, title, fontsize=21, weight='bold', va='top')
+    fig.text(0.06, 0.905, sub, fontsize=13, color=INK2, va='top', linespacing=1.4)
+    fig.text(0.06, 0.025, source, fontsize=9.5, color=INK3, va='bottom', linespacing=1.4)
+
+
+def _bins(v):
+    """Five classes with rounded edges, from quantiles."""
+    q = np.quantile(v, [0.2, 0.4, 0.6, 0.8])
+    step = 0.01 if v.max() < 1 else 0.05 if v.max() < 3 else 0.1
+    e = sorted(set(np.round(q / step) * step))
+    return [x for x in e if v.min() < x < v.max()]
+
+
+def map_png(s, seat_geo, dist_geo, state, out, source):
+    g = seat_geo.merge(s[['ac_no_2008', 'churches', 'churches_per_1000']], on='ac_no_2008')
+    g = g[g.state == state].to_crs(32644)
+    dg = dist_geo[dist_geo.state == state].to_crs(32644)
+    edges = _bins(g.churches_per_1000.values)
+    k = np.digitize(g.churches_per_1000.values, edges)
+    g['col'] = [RAMP[min(i, len(RAMP) - 1) + (len(RAMP) - 1 - len(edges))] for i in k]
+    fig = _fig()
+    ax = fig.add_axes([0.03, 0.13, 0.94, 0.72])
+    g.plot(ax=ax, color=g.col, edgecolor='white', linewidth=0.5)
+    dg.boundary.plot(ax=ax, color='white', linewidth=1.6)
+    dg.boundary.plot(ax=ax, color='#6b6b6b', linewidth=0.45)
+    ax.set_axis_off(); ax.set_aspect('equal')
+    tot = s[s.state == state]
+    per = tot.churches.sum() / tot.pop_2011.sum() * 1000
+    _head(fig, f'Churches in {state}', f'{tot.churches.sum():,} churches on Google Maps, {per:.2f} per 1,000 people.\n'
+          f'Shaded by churches per 1,000 people in each of {len(tot)} assembly seats.', source)
+    cols = RAMP[len(RAMP) - 1 - len(edges):]
+    lo = [g.churches_per_1000.min()] + edges
+    hi = edges + [g.churches_per_1000.max()]
+    labs = [f'{a:.2f} to {b:.2f}' for a, b in zip(lo, hi)]
+    fig.legend(handles=[Patch(facecolor=c, edgecolor='#bbbbbb', linewidth=0.5, label=l) for c, l in zip(cols, labs)],
+               loc='lower left', bbox_to_anchor=(0.05, 0.065), ncol=3, frameon=False, fontsize=11,
+               title='Churches per 1,000 people (each class about a fifth of seats)', title_fontsize=11,
+               alignment='left', handlelength=1.4, columnspacing=1.2)
+    fig.savefig(out, dpi=150, facecolor='white'); plt.close(fig)
+
+
+def _bars(ax, names, vals, fmt, vmax):
+    y = np.arange(len(names))[::-1]
+    ax.barh(y, vals, color=BAR, height=0.62)
+    for yi, v in zip(y, vals):
+        ax.text(v + vmax * 0.015, yi, fmt(v), va='center', fontsize=11.5, color=INK)
+    ax.set_yticks(y); ax.set_yticklabels(names, fontsize=11.5)
+    ax.set_xlim(0, vmax * 1.2); ax.set_xticks([])
+    for sp in ('top', 'right', 'bottom'): ax.spines[sp].set_visible(False)
+    ax.spines['left'].set_color('#bdbdbd'); ax.tick_params(axis='y', length=0, pad=6)
+
+
+def top_bottom_png(s, state, out, source, n=10):
+    t = s[s.state == state].sort_values('churches_per_1000', ascending=False)
+    top, bot = t.head(n), t.tail(n).iloc[::-1]
+    vmax = t.churches_per_1000.max()
+    lab = lambda r: r.ac_name
+    fig = _fig()
+    a1 = fig.add_axes([0.40, 0.48, 0.52, 0.33]); a2 = fig.add_axes([0.40, 0.08, 0.52, 0.33])
+    _bars(a1, [lab(r) for r in top.itertuples()], top.churches_per_1000.values, lambda v: f'{v:.2f}', vmax)
+    _bars(a2, [lab(r) for r in bot.itertuples()], bot.churches_per_1000.values, lambda v: f'{v:.2f}', vmax)
+    fig.text(0.06, 0.825, f'Highest {n} seats', fontsize=14, weight='bold')
+    fig.text(0.06, 0.435, f'Lowest {n} seats', fontsize=14, weight='bold')
+    _head(fig, f'{state} seats', f'Churches per 1,000 people: the {n} highest and {n} lowest\nof {len(t)} assembly seats.', source)
+    fig.savefig(out, dpi=150, facecolor='white'); plt.close(fig)
+
+
+def districts_png(dd, state, out, source):
+    t = dd[dd.state == state].sort_values('churches_per_1000', ascending=False)
+    fig = _fig()
+    top_y = 0.85; h = top_y - 0.075
+    ax = fig.add_axes([0.40, 0.075, 0.52, h])
+    _bars(ax, list(t.district), t.churches_per_1000.values, lambda v: f'{v:.2f}', t.churches_per_1000.max())
+    if len(t) > 28: ax.tick_params(axis='y', labelsize=10)
+    for txt in ax.texts: txt.set_fontsize(10 if len(t) > 28 else 11.5)
+    _head(fig, f'{state} districts', f'Churches per 1,000 people in each of {len(t)} districts.', source)
+    fig.savefig(out, dpi=150, facecolor='white'); plt.close(fig)
+
+
+# ---------------- thread text
+def _f(x, d=2): return f'{x:.{d}f}'
+def _n(x): return f'{int(round(x)):,}'
+
+
+def thread_values(st, dd, s):
+    v = {}
+    both_n, both_p = st.churches.sum(), st.pop_2011.sum()
+    v['BOTH_TOTAL'] = _n(both_n); v['BOTH_POP_M'] = _f(both_p / 1e6, 1)
+    v['BOTH_PEOPLE_PER'] = _n(both_p / both_n) if both_n else 'n/a'
+    for state, k in SHORT.items():
+        r = st[st.state == state].iloc[0]
+        v[f'{k}_TOTAL'] = _n(r.churches); v[f'{k}_PER1K'] = _f(r.churches_per_1000)
+        v[f'{k}_PEOPLE_PER'] = _n(r.people_per_church) if r.churches else 'n/a'
+        v[f'{k}_SEATS'] = str(int(r.seats)); v[f'{k}_DISTRICTS'] = str(int(r.districts))
+        t = s[s.state == state].sort_values('churches_per_1000', ascending=False)
+        for i in range(3):
+            a, b = t.iloc[i], t.iloc[-1 - i]
+            v[f'{k}_TOP_SEAT_{i+1}'] = a.ac_name; v[f'{k}_TOP_SEAT_{i+1}_PER1K'] = _f(a.churches_per_1000)
+            v[f'{k}_BOTTOM_SEAT_{i+1}'] = b.ac_name; v[f'{k}_BOTTOM_SEAT_{i+1}_PER1K'] = _f(b.churches_per_1000)
+        v[f'{k}_MOST_SEAT'] = t.sort_values('churches').iloc[-1].ac_name
+        v[f'{k}_MOST_SEAT_N'] = _n(t.churches.max())
+        u = dd[dd.state == state].sort_values('churches_per_1000', ascending=False)
+        v[f'{k}_TOP_DISTRICT'] = u.iloc[0].district; v[f'{k}_TOP_DISTRICT_PER1K'] = _f(u.iloc[0].churches_per_1000)
+        v[f'{k}_TOP_DISTRICT_N'] = _n(u.iloc[0].churches)
+        v[f'{k}_BOTTOM_DISTRICT'] = u.iloc[-1].district; v[f'{k}_BOTTOM_DISTRICT_PER1K'] = _f(u.iloc[-1].churches_per_1000)
+        v[f'{k}_MEDIAN_SEAT_PER1K'] = _f(t.churches_per_1000.median())
+    return v
+
+
+def fill_thread(template, values):
+    """Fill {PLACEHOLDERS}; returns the text and a list of (post number, length) over 280."""
+    text = re.sub(r'\{([A-Z0-9_]+)\}', lambda m: str(values.get(m.group(1), m.group(0))), template)
+    posts = [p for p in re.split(r'\n(?=\d+/ )', text.split('\n\n', 1)[-1] if text.startswith('#') else text) if re.match(r'\d+/ ', p)]
+    over = []
+    for p in posts:
+        body = '\n'.join(l for l in p.split('\n') if not l.startswith('[Image'))
+        n = len(body.strip())
+        if n > 280: over.append((p.split('/')[0], n))
+    return text, over
