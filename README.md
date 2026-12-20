@@ -82,3 +82,18 @@ later Playwright retry. `build_articles_nb.py` regenerates it.
   yet district and topic searches for the same day found about 3.5 times as many unique items
   (240 vs 71 on 2024-06-04; 271 vs 72 on 2025-03-12). Many narrow searches return about 10 items.
 Scripts: `gnews_test/hour_window_test.py`, `gnews_test/split_test.py`.
+
+## colab/telegram/telegram_news.ipynb — Telegram channels and groups downloader (AP)
+
+[Open in Colab](https://colab.research.google.com/github/examiner234/political-intell/blob/claude/project-thread-yyts8f/colab/telegram/telegram_news.ipynb).
+Logs in with your own Telegram account (api_id and api_hash from my.telegram.org, kept in Colab Secrets
+as `TG_API_ID` / `TG_API_HASH` or typed at run time; the login is saved only in your Drive). Lists the
+channels and groups you have already joined and lets you tick the ones to download (ticks are remembered).
+Saves date, text, links, views, forwards and media type for each post, never who wrote a post in a group.
+Resumable, waits when Telegram asks, and tags each post with the AP districts (Telugu + English) and
+mandals (English; add Telugu spellings in `EXTRA_PLACE_NAMES`) it names. Results go to
+`MyDrive/political-intell/telegram/`: `all_channels.csv/.parquet`, one file per channel, `keyword_matches.csv`.
+
+- `tg_core.py`: links, rows, keywords, place tagger (copied into the notebook by `build_telegram_nb.py`).
+- `ap_mandals.csv`: 671 AP mandals with districts, from `geo/clean/mandals_ap_tg.geojson`.
+- `test_tg_core.py`, `test_notebook_offline.py`: offline tests against a fake Telegram (no login needed).
