@@ -74,17 +74,46 @@ with open(f'{OUT_DIR}/ap_road_km_osm.csv', 'w', newline='') as f:
 print('Saved ap_road_km_osm.csv')
 '''),
 md('''
-## Step 2 (free): the pilot town's roads, cut into routes
+## Step 2 (free): the pilot town's roads by class, cut into routes\nPrints km of each road class inside the circle, and named streets that OpenStreetMap calls residential but may be main roads. To include such a street, add 'residential' to ROAD_CLASSES.
 '''),
 code('''
 lat, lng = CENTER
-rx = '|'.join(ROAD_CLASSES)
+ALL = ['trunk', 'primary', 'secondary', 'tertiary', 'unclassified', 'residential']
+rx = '|'.join(ALL)
 q = (f'[out:json][timeout:300];way["highway"~"^({rx})(_link)?$"]'
      f'(around:{int(RADIUS_KM*1000)},{lat},{lng});out geom tags;')
 data = json.loads(overpass(q, timeout=400))
-ways = [{'id': e['id'], 'highway': e['tags']['highway'], 'name': e['tags'].get('name', ''),
-         'ref': e['tags'].get('ref', ''), 'oneway': e['tags'].get('oneway', 'no'),
-         'pts': [(g['lat'], g['lon']) for g in e['geometry']]} for e in data['elements'] if 'geometry' in e]
+all_ways = [{'id': e['id'], 'highway': e['tags']['highway'], 'name': e['tags'].get('name', ''),
+             'ref': e['tags'].get('ref', ''), 'oneway': e['tags'].get('oneway', 'no'),
+             'lanes': e['tags'].get('lanes', ''),
+             'pts': [(g['lat'], g['lon']) for g in e['geometry']]} for e in data['elements'] if 'geometry' in e]
+
+# km by class, counting only the parts inside the circle
+def km_inside(pts):
+    m = 0.0
+    for a, b in zip(pts, pts[1:]):
+        mid = ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
+        if hav(mid, CENTER) <= RADIUS_KM * 1000:
+            m += hav(a, b)
+    return m / 1000
+by_cls = {}
+for w in all_ways:
+    c = w['highway'].replace('_link', '')
+    by_cls[c] = by_cls.get(c, 0) + km_inside(w['pts'])
+print(f'Road km within {RADIUS_KM} km of {TOWN} centre, by OSM class:')
+for c in ALL:
+    print(f'  {c:13s} {by_cls.get(c, 0):7.1f} km')
+major = sum(by_cls.get(c, 0) for c in ROAD_CLASSES)
+print(f'  major (ROAD_CLASSES) {major:.1f} km = about {round(major*2)} pieces of 500 m')
+
+# named streets tagged residential/unclassified that may really be main roads
+susp = [(round(km_inside(w['pts']), 2), w['highway'], w['name'], w['lanes']) for w in all_ways
+        if w['highway'] in ('residential', 'unclassified') and w['name'] and km_inside(w['pts']) > 0.3]
+susp.sort(reverse=True)
+print('Longest named streets tagged residential/unclassified (check if any are main roads):')
+for r in susp[:15]: print('  ', r)
+
+ways = [w for w in all_ways if w['highway'].replace('_link', '') in ROAD_CLASSES]
 lines = merge_ways(ways)
 routes = cut_routes(lines, route_km=ROUTE_KM)
 if BOTH_DIRECTIONS:
