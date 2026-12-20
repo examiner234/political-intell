@@ -51,4 +51,12 @@ for k, v in rep.items():
 assert A.youtube_id("https://www.youtube.com/embed/dQw4w9WgXcQ?x") == "dQw4w9WgXcQ"
 k2, idx = A.parse_sitemap(b'<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><sitemap><loc>a</loc></sitemap></sitemapindex>')
 assert k2 == "index" and idx[0]["loc"] == "a"
+people = list(csv.DictReader(open(os.path.join(os.path.dirname(__file__), "data", "people_ap_tg.tsv"), encoding="utf-8"), delimiter="\t"))
+LI = A.build_leader_index(people, [m["mandal"] for m in mrows] + [m["district"] for m in mrows] + [p["latest_constituency"] for p in people])
+assert A.find_leaders(LI, ["మంత్రి పొంగులేటికి వినతిపత్రం అందజేస్తున్న నాయకులు"]) == ["Ponguleti Srinivasa Reddy (TG-0572)"]
+assert A.find_leaders(LI, ["పొంగులేటి మాట్లాడుతున్న దృశ్యం"]) == ["Ponguleti Srinivasa Reddy (TG-0572)"]
+assert A.find_leaders(LI, ["కేసీఆర్‌ను కలిసిన నేతలు"]) == ["K. Chandrashekar Rao (TG-0382)"]
+assert A.find_leaders(LI, ["విరిగిపడిన వేపచెట్టు కొమ్మ"]) == []
+assert A.find_leaders(LI, [], A.slug_tokens("cm-revanth-reddy-pays-tribute-to-lasya-nandita")) == ["Anumula Revanth Reddy (TG-0491)", "G. Lasya Nanditha (TG-0489)"]
+assert A.find_leaders(LI, [], A.slug_tokens("the-farmer-lied")) == []
 print("ok")

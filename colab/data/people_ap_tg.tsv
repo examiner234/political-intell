@@ -1,0 +1,1880 @@
+person_id	name	state	latest_party	latest_constituency
+AP-0001	Bendalam Ashok	Andhra Pradesh	TDP	Ichchapuram
+AP-0002	Piriya Vijaya	Andhra Pradesh	YSRCP	Ichchapuram
+AP-0003	Gouthu Sireesha	Andhra Pradesh	TDP	Palasa
+AP-0004	Seediri Appalaraju	Andhra Pradesh	YSRCP	Palasa
+AP-0005	Kinjarapu Atchannaidu	Andhra Pradesh	TDP	Tekkali
+AP-0006	Duvvada Srinivas	Andhra Pradesh	YSRCP	Tekkali
+AP-0007	Mamidi Govinda Rao	Andhra Pradesh	TDP	Pathapatnam
+AP-0008	Reddy Shanthi	Andhra Pradesh	YSRCP	Pathapatnam
+AP-0009	Gondu Shankar	Andhra Pradesh	TDP	Srikakulam
+AP-0010	Dharmana Prasada Rao	Andhra Pradesh	YSRCP	Srikakulam
+AP-0011	Koona Ravi Kumar	Andhra Pradesh	TDP	Amadalavalasa
+AP-0012	Thammineni Seetharam	Andhra Pradesh	YSRCP	Amadalavalasa
+AP-0013	Nadukuditi Eswara Rao	Andhra Pradesh	BJP	Etcherla
+AP-0014	Gorle Kiran Kumar	Andhra Pradesh	YSRCP	Etcherla
+AP-0015	Baggu Ramanamurthy	Andhra Pradesh	TDP	Narasannapeta
+AP-0016	Dharmana Krishna Das	Andhra Pradesh	YSRCP	Narasannapeta
+AP-0017	Kondru Murali Mohan	Andhra Pradesh	TDP	Rajam (SC)
+AP-0018	Tale Rajesh	Andhra Pradesh	YSRCP	Rajam (SC)
+AP-0019	Nimmaka Jaya Krishna	Andhra Pradesh	JSP	Palakonda (ST)
+AP-0020	Viswasarayi Kalavathi	Andhra Pradesh	YSRCP	Palakonda (ST)
+AP-0021	Jagadeeswari Thoyaka	Andhra Pradesh	TDP	Kurupam (ST)
+AP-0022	Pamula Pushpa Sreevani	Andhra Pradesh	YSRCP	Kurupam (ST)
+AP-0023	Bonela Vijaya Chandra	Andhra Pradesh	TDP	Parvathipuram (SC)
+AP-0024	Alajangi Jogarao	Andhra Pradesh	YSRCP	Parvathipuram (SC)
+AP-0025	Gummidi Sandhyarani	Andhra Pradesh	TDP	Salur (ST)
+AP-0026	Peedika Rajanna Dora	Andhra Pradesh	YSRCP	Salur (ST)
+AP-0027	R. V. S. C. K. Ranga Rao	Andhra Pradesh	TDP	Bobbili
+AP-0028	S. V. C. Appala Naidu	Andhra Pradesh	YSRCP	Bobbili
+AP-0029	Kimidi Kalavenkata Rao	Andhra Pradesh	TDP	Cheepurupalli
+AP-0030	Botcha Satyanarayana	Andhra Pradesh	YSRCP	Cheepurupalli
+AP-0031	Kondapalli Srinivas	Andhra Pradesh	TDP	Gajapathinagaram
+AP-0032	Botcha Appalanarasayya	Andhra Pradesh	YSRCP	Gajapathinagaram
+AP-0033	Lokam Naga Madhavi	Andhra Pradesh	JSP	Nellimarla
+AP-0034	Baddukonda Appala Naidu	Andhra Pradesh	YSRCP	Nellimarla
+AP-0035	Pusapati Aditi Vijayalakshmi	Andhra Pradesh	TDP	Vizianagaram
+AP-0036	Kolagatla Veerabhadra Swamy	Andhra Pradesh	YSRCP	Vizianagaram
+AP-0037	Kolla Lalitha Kumari	Andhra Pradesh	TDP	Srungavarapukota
+AP-0038	Kadubandi Srinivasa Rao	Andhra Pradesh	YSRCP	Srungavarapukota
+AP-0039	Ganta Srinivasa Rao	Andhra Pradesh	TDP	Bhimili
+AP-0040	Muttamsetti Srinivasa Rao	Andhra Pradesh	YSRCP	Bhimili
+AP-0041	Velagapudi Ramakrishna Babu	Andhra Pradesh	TDP	Visakhapatnam East
+AP-0042	M. V. V. Satyanarayana	Andhra Pradesh	YSRCP	Visakhapatnam East
+AP-0043	Vamsi Krishna Srinivasa Yadav	Andhra Pradesh	JSP	Visakhapatnam South
+AP-0044	Vasupalli Ganesh Kumar	Andhra Pradesh	YSRCP	Visakhapatnam South
+AP-0045	Penmetsa Vishnu Kumar Raju	Andhra Pradesh	BJP	Visakhapatnam North
+AP-0046	Kammila Kannaparaju	Andhra Pradesh	YSRCP	Visakhapatnam North
+AP-0047	P. G. V. R. Naidu	Andhra Pradesh	TDP	Visakhapatnam West
+AP-0048	Adari Anand Kumar	Andhra Pradesh	YSRCP	Visakhapatnam West
+AP-0049	Palla Srinivas Rao Yadav	Andhra Pradesh	TDP	Gajuwaka
+AP-0050	Gudivada Amarnath	Andhra Pradesh	YSRCP	Gajuwaka
+AP-0051	K. S. N. Sanyasi Raju	Andhra Pradesh	TDP	Chodavaram
+AP-0052	Karanam Dharmasri	Andhra Pradesh	YSRCP	Chodavaram
+AP-0053	Bandaru Satyanarayana Murthy	Andhra Pradesh	TDP	Madugula
+AP-0054	Eerli Anuradha	Andhra Pradesh	YSRCP	Madugula
+AP-0055	Regam Matyalingam	Andhra Pradesh	YSRCP	Araku Valley (ST)
+AP-0056	Pangi Rajarao	Andhra Pradesh	BJP	Araku Valley (ST)
+AP-0057	Matsyarasa Visweswara Raju	Andhra Pradesh	YSRCP	Paderu (ST)
+AP-0058	Giddi Eswari	Andhra Pradesh	TDP	Paderu (ST)
+AP-0059	Konathala Ramakrishna	Andhra Pradesh	JSP	Anakapalle
+AP-0060	Malasala Bharath Kumar	Andhra Pradesh	YSRCP	Anakapalle
+AP-0061	Panchakarla Ramesh Babu	Andhra Pradesh	JSP	Pendurthi
+AP-0062	Annamreddy Adeep Raj	Andhra Pradesh	YSRCP	Pendurthi
+AP-0063	Sundarapu Vijay Kumar	Andhra Pradesh	JSP	Elamanchili
+AP-0064	Kanna Babu	Andhra Pradesh	YSRCP	Elamanchili
+AP-0065	Vangalapudi Anitha	Andhra Pradesh	TDP	Payakaraopet (SC)
+AP-0066	Kambala Jogulu	Andhra Pradesh	YSRCP	Payakaraopet (SC)
+AP-0067	Chintakayala Ayyanna Patrudu	Andhra Pradesh	TDP	Narsipatnam
+AP-0068	Uma Shankar Ganesh	Andhra Pradesh	YSRCP	Narsipatnam
+AP-0069	Yanamala Divya	Andhra Pradesh	TDP	Tuni
+AP-0070	Dadisetty Raja	Andhra Pradesh	YSRCP	Tuni
+AP-0071	Varupula Satya Prabha	Andhra Pradesh	TDP	Prathipadu (Kakinada)
+AP-0072	Varupula Subbarao	Andhra Pradesh	YSRCP	Prathipadu (Kakinada)
+AP-0073	Pawan Kalyan	Andhra Pradesh	JSP	Pithapuram
+AP-0074	Vanga Geetha	Andhra Pradesh	YSRCP	Pithapuram
+AP-0075	Pantham Venkateswara Rao	Andhra Pradesh	JSP	Kakinada Rural
+AP-0076	Kurasala Kannababu	Andhra Pradesh	YSRCP	Kakinada Rural
+AP-0077	Nimmakayala Chinarajappa	Andhra Pradesh	TDP	Peddapuram
+AP-0078	Davuluru Dora Babu	Andhra Pradesh	YSRCP	Peddapuram
+AP-0079	Nallamilli Ramakrishna Reddy	Andhra Pradesh	BJP	Anaparthy
+AP-0080	Sathi Suryanarayana Reddy	Andhra Pradesh	YSRCP	Anaparthy
+AP-0081	Vanamadi Venkateswara Rao	Andhra Pradesh	TDP	Kakinada City
+AP-0082	Dwarampudi Chandrasekhar Reddy	Andhra Pradesh	YSRCP	Kakinada City
+AP-0083	Vasamsetti Subhash	Andhra Pradesh	TDP	Ramachandrapuram
+AP-0084	Pilli Surya Prakash	Andhra Pradesh	YSRCP	Ramachandrapuram
+AP-0085	Datla Subbaraju	Andhra Pradesh	TDP	Mummidivaram
+AP-0086	Ponnada Venkata Satish Kumar	Andhra Pradesh	YSRCP	Mummidivaram
+AP-0087	Aithabathula Anandarao	Andhra Pradesh	TDP	Amalapuram (SC)
+AP-0088	Pinipe Viswarup	Andhra Pradesh	YSRCP	Amalapuram (SC)
+AP-0089	Deva Varaprasad	Andhra Pradesh	JSP	Razole (SC)
+AP-0090	Gollapalli Surya Rao	Andhra Pradesh	YSRCP	Razole (SC)
+AP-0091	Giddi Satyanarayana	Andhra Pradesh	JSP	Gannavaram (SC)
+AP-0092	Vipparthi Venugopal Rao	Andhra Pradesh	YSRCP	Gannavaram (SC)
+AP-0093	Bandaru Satyananda Rao	Andhra Pradesh	TDP	Kothapeta
+AP-0094	Chirla Jaggi Reddy	Andhra Pradesh	YSRCP	Kothapeta
+AP-0095	V. Jogeswara Rao	Andhra Pradesh	TDP	Mandapeta
+AP-0096	Thota Trimurthulu	Andhra Pradesh	YSRCP	Mandapeta
+AP-0097	Bathula Balaramakrishna	Andhra Pradesh	JSP	Rajanagaram
+AP-0098	Jakkampudi Raja	Andhra Pradesh	YSRCP	Rajanagaram
+AP-0099	Adireddy Srinivas	Andhra Pradesh	TDP	Rajahmundry City
+AP-0100	Margani Bharat	Andhra Pradesh	YSRCP	Rajahmundry City
+AP-0101	Gorantla Butchaiah Chowdary	Andhra Pradesh	TDP	Rajahmundry Rural
+AP-0102	C. S. Venugopala Krishna	Andhra Pradesh	YSRCP	Rajahmundry Rural
+AP-0103	Jyothula Nehru	Andhra Pradesh	TDP	Jaggampeta
+AP-0104	Thota Narasimham	Andhra Pradesh	YSRCP	Jaggampeta
+AP-0105	Miryala Sirisha Devi	Andhra Pradesh	TDP	Rampachodavaram (ST)
+AP-0106	Nagulapalli Dhanalakshmi	Andhra Pradesh	YSRCP	Rampachodavaram (ST)
+AP-0107	Muppidi Venkateswara Rao	Andhra Pradesh	TDP	Kovvur (SC)
+AP-0108	Talari Venkat Rao	Andhra Pradesh	YSRCP	Kovvur (SC)
+AP-0109	Kandula Durgesh	Andhra Pradesh	JSP	Nidadavole
+AP-0110	Geddam Srinivas Naidu	Andhra Pradesh	YSRCP	Nidadavole
+AP-0111	Satyanarayana Pithani	Andhra Pradesh	TDP	Achanta
+AP-0112	C. Sri Ranganadha Raju	Andhra Pradesh	YSRCP	Achanta
+AP-0113	Nimmala Ramanaidu	Andhra Pradesh	TDP	Palakollu
+AP-0114	Gudala Sri Hari Gopala Rao	Andhra Pradesh	YSRCP	Palakollu
+AP-0115	Bommidi Narayana Nayakar	Andhra Pradesh	JSP	Narasapuram
+AP-0116	Mudunuri Prasad Raju	Andhra Pradesh	YSRCP	Narasapuram
+AP-0117	Pulaparthi Ramanjaneyulu	Andhra Pradesh	JSP	Bhimavaram
+AP-0118	Grandhi Srinivas	Andhra Pradesh	YSRCP	Bhimavaram
+AP-0119	K. Raghurama Krishna Raju	Andhra Pradesh	TDP	Undi
+AP-0120	P. V. L. Narasimha Raju	Andhra Pradesh	YSRCP	Undi
+AP-0121	Arimilli Radha Krishna	Andhra Pradesh	TDP	Tanuku
+AP-0122	Karumuri Venkata Nageswara Rao	Andhra Pradesh	YSRCP	Tanuku
+AP-0123	Bolisetti Srinivas	Andhra Pradesh	JSP	Tadepalligudem
+AP-0124	Kottu Satyanarayana	Andhra Pradesh	YSRCP	Tadepalligudem
+AP-0125	Dharmaraju Patsamatla	Andhra Pradesh	JSP	Unguturu
+AP-0126	Puppala Vasubabu	Andhra Pradesh	YSRCP	Unguturu
+AP-0127	Chintamaneni Prabhakar	Andhra Pradesh	TDP	Denduluru
+AP-0128	Kotaru Abbaya Chowdary	Andhra Pradesh	YSRCP	Denduluru
+AP-0129	Radha Krishnayya Badeti	Andhra Pradesh	TDP	Eluru
+AP-0130	Alla Kali Krishna Srinivas	Andhra Pradesh	YSRCP	Eluru
+AP-0131	Maddipati Venkata Raju	Andhra Pradesh	TDP	Gopalapuram (SC)
+AP-0132	Taneti Vanitha	Andhra Pradesh	YSRCP	Gopalapuram (SC)
+AP-0133	Chirri Balaraju	Andhra Pradesh	JSP	Polavaram (ST)
+AP-0134	Tellam Rajyalakshmi	Andhra Pradesh	YSRCP	Polavaram (ST)
+AP-0135	Roshan Kumar Songa	Andhra Pradesh	TDP	Chintalapudi (SC)
+AP-0136	Kambham Vijayaraju	Andhra Pradesh	YSRCP	Chintalapudi (SC)
+AP-0137	Kolikapudi Srinivasa Rao	Andhra Pradesh	TDP	Tiruvuru (SC)
+AP-0138	Nallagatla Swamy Das	Andhra Pradesh	YSRCP	Tiruvuru (SC)
+AP-0139	Kolusu Parthasarathy	Andhra Pradesh	TDP	Nuzvid
+AP-0140	Meka Venkata Pratap Apparao	Andhra Pradesh	YSRCP	Nuzvid
+AP-0141	Yarlagadda Venkata Rao	Andhra Pradesh	TDP	Gannavaram (Krishna)
+AP-0142	Vallabhaneni Vamsi Mohan	Andhra Pradesh	YSRCP	Gannavaram (Krishna)
+AP-0143	Venigandla Ramu	Andhra Pradesh	TDP	Gudivada
+AP-0144	Kodali Sri Venkateswara Rao	Andhra Pradesh	YSRCP	Gudivada
+AP-0145	Kamineni Srinivas	Andhra Pradesh	BJP	Kaikalur
+AP-0146	Dulam Nageswara Rao	Andhra Pradesh	YSRCP	Kaikalur
+AP-0147	Kagitha Krishna Prasad	Andhra Pradesh	TDP	Pedana
+AP-0148	Uppala Ramu	Andhra Pradesh	YSRCP	Pedana
+AP-0149	Kollu Ravindra	Andhra Pradesh	TDP	Machilipatnam
+AP-0150	Perni Krishnamurthy	Andhra Pradesh	YSRCP	Machilipatnam
+AP-0151	Mandali Buddha Prasad	Andhra Pradesh	JSP	Avanigadda
+AP-0152	Simhadri Ramesh Babu	Andhra Pradesh	YSRCP	Avanigadda
+AP-0153	Varla Kumar Raja	Andhra Pradesh	TDP	Pamarru (SC)
+AP-0154	Kaile Anil Kumar	Andhra Pradesh	YSRCP	Pamarru (SC)
+AP-0155	Bode Prasad	Andhra Pradesh	TDP	Penamaluru
+AP-0156	Jogi Ramesh	Andhra Pradesh	YSRCP	Penamaluru
+AP-0157	Sujana Chowdary	Andhra Pradesh	BJP	Vijayawada West
+AP-0158	Shaik Asif	Andhra Pradesh	YSRCP	Vijayawada West
+AP-0159	Bonda Umamaheswara Rao	Andhra Pradesh	TDP	Vijayawada Central
+AP-0160	Vellampalli Srinivas	Andhra Pradesh	YSRCP	Vijayawada Central
+AP-0161	Gadde Rama Mohan	Andhra Pradesh	TDP	Vijayawada East
+AP-0162	Devineni Avinash	Andhra Pradesh	YSRCP	Vijayawada East
+AP-0163	V. V. Krishna Prasad	Andhra Pradesh	TDP	Mylavaram
+AP-0164	Sarnala Tirupathi Rao Yadav	Andhra Pradesh	YSRCP	Mylavaram
+AP-0165	Tangirala Sowmya	Andhra Pradesh	TDP	Nandigama (SC)
+AP-0166	Monditoka Jagan Mohana Rao	Andhra Pradesh	YSRCP	Nandigama (SC)
+AP-0167	Rajagopal Sreeram	Andhra Pradesh	TDP	Jaggayyapeta
+AP-0168	Samineni Udaya Bhanu	Andhra Pradesh	YSRCP	Jaggayyapeta
+AP-0169	Bhashyam Praveen	Andhra Pradesh	TDP	Pedakurapadu
+AP-0170	Namburu Sankar Rao	Andhra Pradesh	YSRCP	Pedakurapadu
+AP-0171	Tenali Sravan Kumar	Andhra Pradesh	TDP	Tadikonda (SC)
+AP-0172	Mekathoti Sucharitha	Andhra Pradesh	YSRCP	Tadikonda (SC)
+AP-0173	Nara Lokesh	Andhra Pradesh	TDP	Mangalagiri
+AP-0174	Murugudu Lavanya	Andhra Pradesh	YSRCP	Mangalagiri
+AP-0175	Dhulipalla Narendra Kumar	Andhra Pradesh	TDP	Ponnuru
+AP-0176	Ambati Murali	Andhra Pradesh	YSRCP	Ponnuru
+AP-0177	Nakka Ananda Babu	Andhra Pradesh	TDP	Vemuru (SC)
+AP-0178	Varikuti Ashok Babu	Andhra Pradesh	YSRCP	Vemuru (SC)
+AP-0179	Anagani Satya Prasad	Andhra Pradesh	TDP	Repalle
+AP-0180	Evuru Ganesh	Andhra Pradesh	YSRCP	Repalle
+AP-0181	Nadendla Manohar	Andhra Pradesh	JSP	Tenali
+AP-0182	Annabathuni Siva Kumar	Andhra Pradesh	YSRCP	Tenali
+AP-0183	V. Narendra Varma Raju	Andhra Pradesh	TDP	Bapatla
+AP-0184	Kona Raghupathi	Andhra Pradesh	YSRCP	Bapatla
+AP-0185	Burla Ramanjaneyulu	Andhra Pradesh	TDP	Prathipadu (Guntur) (SC)
+AP-0186	Balasani Kiran Kumar	Andhra Pradesh	YSRCP	Prathipadu (Guntur) (SC)
+AP-0187	Galla Madhavi	Andhra Pradesh	TDP	Guntur West
+AP-0188	Vidadala Rajini	Andhra Pradesh	YSRCP	Guntur West
+AP-0189	Mohammed Naseer Ahmed	Andhra Pradesh	TDP	Guntur East
+AP-0190	Shaik Noori Fathima	Andhra Pradesh	YSRCP	Guntur East
+AP-0191	Prathipati Pulla Rao	Andhra Pradesh	TDP	Chilakaluripet
+AP-0192	K. Manohar Naidu	Andhra Pradesh	YSRCP	Chilakaluripet
+AP-0193	Chadalavada Aravinda Babu	Andhra Pradesh	TDP	Narasaraopet
+AP-0194	Gopireddy Srinivasa Reddy	Andhra Pradesh	YSRCP	Narasaraopet
+AP-0195	Kanna Lakshminaraya	Andhra Pradesh	TDP	Sattenapalle
+AP-0196	Ambati Rambabu	Andhra Pradesh	YSRCP	Sattenapalle
+AP-0197	G. V. Anjaneyulu	Andhra Pradesh	TDP	Vinukonda
+AP-0198	Bolla Brahma Naidu	Andhra Pradesh	YSRCP	Vinukonda
+AP-0199	Yarapathineni Srinivasa Rao	Andhra Pradesh	TDP	Gurajala
+AP-0200	Kasu Mahesh Reddy	Andhra Pradesh	YSRCP	Gurajala
+AP-0201	Julakanti Brahmananda Reddy	Andhra Pradesh	TDP	Macherla
+AP-0202	P. Rama Krishna Reddy	Andhra Pradesh	YSRCP	Macherla
+AP-0203	Tatiparthi Chandrasekhar	Andhra Pradesh	YSRCP	Yerragondapalem (SC)
+AP-0204	Guduri Erixion Babu	Andhra Pradesh	TDP	Yerragondapalem (SC)
+AP-0205	Buchepalli Siva Prasad Reddy	Andhra Pradesh	YSRCP	Darsi
+AP-0206	Gottipati Lakshmi	Andhra Pradesh	TDP	Darsi
+AP-0207	Yeluri Sambasiva Rao	Andhra Pradesh	TDP	Parchur
+AP-0208	Yadam Balaji	Andhra Pradesh	YSRCP	Parchur
+AP-0209	Gottipati Ravikumar	Andhra Pradesh	TDP	Addanki
+AP-0210	Panem Hanimi Reddy	Andhra Pradesh	YSRCP	Addanki
+AP-0211	Madduluri Malakondaiah Yadav	Andhra Pradesh	TDP	Chirala
+AP-0212	Karanam Venkatesh	Andhra Pradesh	YSRCP	Chirala
+AP-0213	B. N. Vijay Kumar	Andhra Pradesh	TDP	Santhanuthalapadu (SC)
+AP-0214	Merugu Nagarjuna	Andhra Pradesh	YSRCP	Santhanuthalapadu (SC)
+AP-0215	Damacharla Janardhana Rao	Andhra Pradesh	TDP	Ongole
+AP-0216	Balineni Srinivasa Reddy	Andhra Pradesh	YSRCP	Ongole
+AP-0217	Inturi Nageswara Rao	Andhra Pradesh	TDP	Kandukur
+AP-0218	B. Madhu Sudhan Yadav	Andhra Pradesh	YSRCP	Kandukur
+AP-0219	D. S. B. Veeranjaneya Swamy	Andhra Pradesh	TDP	Kondapi (SC)
+AP-0220	Audimulapu Suresh	Andhra Pradesh	YSRCP	Kondapi (SC)
+AP-0221	Kandula Narayana Reddy	Andhra Pradesh	TDP	Markapuram
+AP-0222	Anna Rambabu	Andhra Pradesh	YSRCP	Markapuram
+AP-0223	Muthumula Ashok Reddy	Andhra Pradesh	TDP	Giddalur
+AP-0224	K. P. Nagarjuna Reddy	Andhra Pradesh	YSRCP	Giddalur
+AP-0225	Mukku Ugra Narasimha Reddy	Andhra Pradesh	TDP	Kanigiri
+AP-0226	Daddala Narayana Yadav	Andhra Pradesh	YSRCP	Kanigiri
+AP-0227	D. V. Krishna Reddy	Andhra Pradesh	TDP	Kavali
+AP-0228	R. Pratap Kumar Reddy	Andhra Pradesh	YSRCP	Kavali
+AP-0229	Anam Ramanarayana Reddy	Andhra Pradesh	TDP	Atmakur
+AP-0230	Mekapati Vikram Reddy	Andhra Pradesh	YSRCP	Atmakur
+AP-0231	Vemireddy Prashanti Reddy	Andhra Pradesh	TDP	Kovur
+AP-0232	N. Prasanna Kumar Reddy	Andhra Pradesh	YSRCP	Kovur
+AP-0233	Ponguru Narayana	Andhra Pradesh	TDP	Nellore City
+AP-0234	Mohammad Khaleel	Andhra Pradesh	YSRCP	Nellore City
+AP-0235	Kotamreddy Sridhar Reddy	Andhra Pradesh	TDP	Nellore Rural
+AP-0236	Adala Prabhakara Reddy	Andhra Pradesh	YSRCP	Nellore Rural
+AP-0237	S. Chandra Mohan Reddy	Andhra Pradesh	TDP	Sarvepalli
+AP-0238	Kakani Govardhan Reddy	Andhra Pradesh	YSRCP	Sarvepalli
+AP-0239	Pasam Sunil Kumar	Andhra Pradesh	TDP	Gudur (SC)
+AP-0240	Meruga Murali	Andhra Pradesh	YSRCP	Gudur (SC)
+AP-0241	Nelavala Vijayasree	Andhra Pradesh	TDP	Sullurpeta (SC)
+AP-0242	Kiliveti Sanjeevaiah	Andhra Pradesh	YSRCP	Sullurpeta (SC)
+AP-0243	Kurugondla Ramakrishna	Andhra Pradesh	TDP	Venkatagiri
+AP-0244	Nedurumalli Ramkumar Reddy	Andhra Pradesh	YSRCP	Venkatagiri
+AP-0245	Kakarla Suresh	Andhra Pradesh	TDP	Udayagiri
+AP-0246	Mekapati Rajagopal Reddy	Andhra Pradesh	YSRCP	Udayagiri
+AP-0247	Dasari Sudha	Andhra Pradesh	YSRCP	Badvel (SC)
+AP-0248	Bojja Roshanna	Andhra Pradesh	BJP	Badvel (SC)
+AP-0249	Akepati Amarnath Reddy	Andhra Pradesh	YSRCP	Rajampet
+AP-0250	Bala Subramanyam Sugavasi	Andhra Pradesh	TDP	Rajampet
+AP-0251	Reddeppagari Madhavi	Andhra Pradesh	TDP	Kadapa
+AP-0252	Amzath Basha Shaik Bepari	Andhra Pradesh	YSRCP	Kadapa
+AP-0253	Arava Sreedhar	Andhra Pradesh	JSP	Kodur (SC)
+AP-0254	Koramutla Srinivasulu	Andhra Pradesh	YSRCP	Kodur (SC)
+AP-0255	Mandipalli Ramprasad Reddy	Andhra Pradesh	TDP	Rayachoti
+AP-0256	Gadikota Srikanth Reddy	Andhra Pradesh	YSRCP	Rayachoti
+AP-0257	Y. S. Jagan Mohan Reddy	Andhra Pradesh	YSRCP	Pulivendla
+AP-0258	Mareddy Ravindranatha Reddy	Andhra Pradesh	TDP	Pulivendla
+AP-0259	Putha Krishna Chaitanya Reddy	Andhra Pradesh	TDP	Kamalapuram
+AP-0260	Pochimareddy Ravindranath Reddy	Andhra Pradesh	YSRCP	Kamalapuram
+AP-0261	C. Adinarayana Reddy	Andhra Pradesh	BJP	Jammalamadugu
+AP-0262	Mule Sudheer Reddy	Andhra Pradesh	YSRCP	Jammalamadugu
+AP-0263	Nandyala Varada Rajula Reddy	Andhra Pradesh	TDP	Proddatur
+AP-0264	Rachamallu Siva Prasad Reddy	Andhra Pradesh	YSRCP	Proddatur
+AP-0265	Putta Sudhakar Yadav	Andhra Pradesh	TDP	Mydukur
+AP-0266	Settipalli Raghurami Reddy	Andhra Pradesh	YSRCP	Mydukur
+AP-0267	Bhuma Akhila Priya	Andhra Pradesh	TDP	Allagadda
+AP-0268	Gangula Brijendra Reddy	Andhra Pradesh	YSRCP	Allagadda
+AP-0269	Budda Raja Sekhara Reddy	Andhra Pradesh	TDP	Srisailam
+AP-0270	Silpa Chakrapani Reddy	Andhra Pradesh	YSRCP	Srisailam
+AP-0271	Githa Jayasurya	Andhra Pradesh	TDP	Nandikotkur (SC)
+AP-0272	Dara Sudheer	Andhra Pradesh	YSRCP	Nandikotkur (SC)
+AP-0273	T. G. Bharath	Andhra Pradesh	TDP	Kurnool
+AP-0274	A. Mohammad Imtiaz Ahmed	Andhra Pradesh	YSRCP	Kurnool
+AP-0275	Gowru Charitha Reddy	Andhra Pradesh	TDP	Panyam
+AP-0276	Katasani Ramabhupal Reddy	Andhra Pradesh	YSRCP	Panyam
+AP-0277	N. M. D. Farooq	Andhra Pradesh	TDP	Nandyal
+AP-0278	Silpa Ravichandra Kishore Reddy	Andhra Pradesh	YSRCP	Nandyal
+AP-0279	B. C. Janardhan Reddy	Andhra Pradesh	TDP	Banaganapalle
+AP-0280	Katasani Rami Reddy	Andhra Pradesh	YSRCP	Banaganapalle
+AP-0281	K. J. Prakasha Reddy	Andhra Pradesh	TDP	Dhone
+AP-0282	Buggana Rajendranath Reddy	Andhra Pradesh	YSRCP	Dhone
+AP-0283	K. E. Shyam Babu	Andhra Pradesh	TDP	Pattikonda
+AP-0284	Kangati Sreedevi	Andhra Pradesh	YSRCP	Pattikonda
+AP-0285	Boggula Dastagiri	Andhra Pradesh	TDP	Kodumur (SC)
+AP-0286	Audimulapu Sateesh	Andhra Pradesh	YSRCP	Kodumur (SC)
+AP-0287	Jaya Nageswara Reddy	Andhra Pradesh	TDP	Yemmiganur
+AP-0288	Butta Renuka	Andhra Pradesh	YSRCP	Yemmiganur
+AP-0289	Y. Balanagi Reddy	Andhra Pradesh	YSRCP	Mantralayam
+AP-0290	Raghavendra Reddy	Andhra Pradesh	TDP	Mantralayam
+AP-0291	P. V. Parthasarathi	Andhra Pradesh	BJP	Adoni
+AP-0292	Y. Sai Prasad Reddy	Andhra Pradesh	YSRCP	Adoni
+AP-0293	Busine Virupakshi	Andhra Pradesh	YSRCP	Alur
+AP-0294	B. Veerabhadra Gowd	Andhra Pradesh	TDP	Alur
+AP-0295	Kalava Srinivasulu	Andhra Pradesh	TDP	Rayadurg
+AP-0296	Mettu Govinda Reddy	Andhra Pradesh	YSRCP	Rayadurg
+AP-0297	Payyavula Keshav	Andhra Pradesh	TDP	Uravakonda
+AP-0298	Y. Visweswara Reddy	Andhra Pradesh	YSRCP	Uravakonda
+AP-0299	Gummanuru Jayaram	Andhra Pradesh	TDP	Guntakal
+AP-0300	Y. Venkatarama Reddy	Andhra Pradesh	YSRCP	Guntakal
+AP-0301	J. C. Ashmit Reddy	Andhra Pradesh	TDP	Tadipatri
+AP-0302	Kethireddy Pedda Reddy	Andhra Pradesh	YSRCP	Tadipatri
+AP-0303	Bandaru Sravani Sree	Andhra Pradesh	TDP	Singanamala (SC)
+AP-0304	M. Veeranjaneyulu	Andhra Pradesh	YSRCP	Singanamala (SC)
+AP-0305	D. Venkateswara Prasad	Andhra Pradesh	TDP	Anantapur Urban
+AP-0306	Anantha Venkatarami Reddy	Andhra Pradesh	YSRCP	Anantapur Urban
+AP-0307	Amilineni Surendra Babu	Andhra Pradesh	TDP	Kalyandurg
+AP-0308	Talari Rangaiah	Andhra Pradesh	YSRCP	Kalyandurg
+AP-0309	Paritala Sunitha	Andhra Pradesh	TDP	Raptadu
+AP-0310	Thopudurthi Prakash Reddy	Andhra Pradesh	YSRCP	Raptadu
+AP-0311	M. S. Raju	Andhra Pradesh	TDP	Madakasira (SC)
+AP-0312	Eera Lakkappa	Andhra Pradesh	YSRCP	Madakasira (SC)
+AP-0313	Nandamuri Balakrishna	Andhra Pradesh	TDP	Hindupur
+AP-0314	T. N. Deepika	Andhra Pradesh	YSRCP	Hindupur
+AP-0315	S. Savitha	Andhra Pradesh	TDP	Penukonda
+AP-0316	K. V. Ushashri Charan	Andhra Pradesh	YSRCP	Penukonda
+AP-0317	Palle Sindhura Reddy	Andhra Pradesh	TDP	Puttaparthi
+AP-0318	Duddukunta Sreedhar Reddy	Andhra Pradesh	YSRCP	Puttaparthi
+AP-0319	Y. Satya Kumar Yadav	Andhra Pradesh	BJP	Dharmavaram
+AP-0320	Kethireddy Venkatarami Reddy	Andhra Pradesh	YSRCP	Dharmavaram
+AP-0321	Kandikunta Venkata Prasad	Andhra Pradesh	TDP	Kadiri
+AP-0322	B. S. Maqbool Ahmed	Andhra Pradesh	YSRCP	Kadiri
+AP-0323	Peddireddy Dwarkanatha Reddy	Andhra Pradesh	YSRCP	Thamballapalle
+AP-0324	Jaya Chandra Reddy	Andhra Pradesh	TDP	Thamballapalle
+AP-0325	Nallari Kishore Kumar Reddy	Andhra Pradesh	TDP	Pileru
+AP-0326	Chintala Ramachandra Reddy	Andhra Pradesh	YSRCP	Pileru
+AP-0327	Shahjahan Basha	Andhra Pradesh	TDP	Madanapalle
+AP-0328	Nissar Ahmed	Andhra Pradesh	YSRCP	Madanapalle
+AP-0329	P. Ramachandra Reddy	Andhra Pradesh	YSRCP	Punganur
+AP-0330	Challa Ramachandra Reddy	Andhra Pradesh	TDP	Punganur
+AP-0331	P. V. Mani Prasad	Andhra Pradesh	TDP	Chandragiri
+AP-0332	Chevireddy Mohith Reddy	Andhra Pradesh	YSRCP	Chandragiri
+AP-0333	Arani Srinivasulu	Andhra Pradesh	JSP	Tirupati
+AP-0334	Bhumana Abhinay Reddy	Andhra Pradesh	YSRCP	Tirupati
+AP-0335	B. V. Sudhir Reddy	Andhra Pradesh	TDP	Srikalahasti
+AP-0336	Biyyapu Madhusudhan Reddy	Andhra Pradesh	YSRCP	Srikalahasti
+AP-0337	Koneti Adimulam	Andhra Pradesh	TDP	Sathyavedu (SC)
+AP-0338	Nukatoti Rajesh	Andhra Pradesh	YSRCP	Sathyavedu (SC)
+AP-0339	Gali Bhanu Prakash	Andhra Pradesh	TDP	Nagari
+AP-0340	R. K. Roja	Andhra Pradesh	YSRCP	Nagari
+AP-0341	V. M. Thomas	Andhra Pradesh	TDP	Gangadhara Nellore (SC)
+AP-0342	Kalattur Krupa Lakshmi	Andhra Pradesh	YSRCP	Gangadhara Nellore (SC)
+AP-0343	Gurajala Jagan Mohan	Andhra Pradesh	TDP	Chittoor
+AP-0344	M. Vijayananda Reddy	Andhra Pradesh	YSRCP	Chittoor
+AP-0345	Kalikiri Murali Mohan	Andhra Pradesh	TDP	Puthalapattu (SC)
+AP-0346	M. Sunil Kumar	Andhra Pradesh	YSRCP	Puthalapattu (SC)
+AP-0347	N. Amarnath Reddy	Andhra Pradesh	TDP	Palamaner
+AP-0348	N. Venkate Gowda	Andhra Pradesh	YSRCP	Palamaner
+AP-0349	N. Chandrababu Naidu	Andhra Pradesh	TDP	Kuppam
+AP-0350	K. R. J. Bharath	Andhra Pradesh	YSRCP	Kuppam
+TG-0351	Palvai Harish Babu	Telangana	BJP	Sirpur
+TG-0352	Koneru Konappa	Telangana	BRS (TRS)	Sirpur
+TG-0353	Gaddam Vivekanand	Telangana	INC	Chennur (SC)
+TG-0354	Balka Suman	Telangana	BRS (TRS)	Chennur (SC)
+TG-0355	Gaddam Vinod	Telangana	INC	Bellampalli (SC)
+TG-0356	Durgam Chinnaiah	Telangana	BRS (TRS)	Bellampalli (SC)
+TG-0357	Kokkirala Premsagar Rao	Telangana	INC	Mancherial
+TG-0358	Verabelli Raghunath	Telangana	BJP	Mancherial
+TG-0359	Kova Laxmi	Telangana	BRS (TRS)	Asifabad (ST)
+TG-0360	Ajmera Shyam	Telangana	INC	Asifabad (ST)
+TG-0361	Vedma Bhojju	Telangana	INC	Khanapur (ST)
+TG-0362	Johnson Naik Bhukya	Telangana	BRS (TRS)	Khanapur (ST)
+TG-0363	Payal Shanker	Telangana	BJP	Adilabad
+TG-0364	Jogu Ramanna	Telangana	BRS (TRS)	Adilabad
+TG-0365	Anil Jadhav	Telangana	BRS (TRS)	Boath (ST)
+TG-0366	Soyam Bapu Rao	Telangana	BJP	Boath (ST)
+TG-0367	Alleti Maheshwar Reddy	Telangana	BJP	Nirmal
+TG-0368	Allola Indrakaran Reddy	Telangana	BRS (TRS)	Nirmal
+TG-0369	Rama Rao Pawar	Telangana	BJP	Mudhole
+TG-0370	Gaddigari Vittal Reddy	Telangana	BRS (TRS)	Mudhole
+TG-0371	Paidi Rakesh Reddy	Telangana	BJP	Armur
+TG-0372	Prodduturi Vinay Kumar Reddy	Telangana	INC	Armur
+TG-0373	P. Sudarshan Reddy	Telangana	INC	Bodhan
+TG-0374	Mohammed Shakil Aamir	Telangana	BRS (TRS)	Bodhan
+TG-0375	Thota Laxmi Kantha Rao	Telangana	INC	Jukkal (SC)
+TG-0376	Hanmant Shinde	Telangana	BRS (TRS)	Jukkal (SC)
+TG-0377	Pocharam Srinivas Reddy	Telangana	BRS (TRS)	Banswada
+TG-0378	Eanugu Ravinder Reddy	Telangana	INC	Banswada
+TG-0379	K. Madan Mohan Rao	Telangana	INC	Yellareddy
+TG-0380	Jajala Surendar	Telangana	BRS (TRS)	Yellareddy
+TG-0381	K. V. Ramana Reddy	Telangana	BJP	Kamareddy
+TG-0382	K. Chandrashekar Rao	Telangana	BRS (TRS)	Kamareddy
+TG-0383	Dhanpal Suryanarayana Gupta	Telangana	BJP	Nizamabad Urban
+TG-0384	Mohammed Ali Shabbir	Telangana	INC	Nizamabad Urban
+TG-0385	Rekulapally Bhoopathi Reddy	Telangana	INC	Nizamabad Rural
+TG-0386	Bajireddy Goverdhan	Telangana	BRS (TRS)	Nizamabad Rural
+TG-0387	Vemula Prashanth Reddy	Telangana	BRS (TRS)	Balkonda
+TG-0388	Muthyala Sunil Kumar	Telangana	INC	Balkonda
+TG-0389	Kalvakuntla Sanjay	Telangana	BRS (TRS)	Korutla
+TG-0390	Dharmapuri Arvind	Telangana	BJP	Nizamabad
+TG-0391	M. Sanjay Kumar	Telangana	BRS (TRS)	Jagtial
+TG-0392	T. Jeevan Reddy	Telangana	INC	Nizamabad
+TG-0393	Adluri Laxman Kumar	Telangana	INC	Dharmapuri (SC)
+TG-0394	Koppula Eshwar	Telangana	BRS (TRS)	Dharmapuri (SC)
+TG-0395	Makkan Singh Raj Thakur	Telangana	INC	Ramagundam
+TG-0396	Korukanti Chandar Patel	Telangana	BRS (TRS)	Ramagundam
+TG-0397	Duddilla Sridhar Babu	Telangana	INC	Manthani
+TG-0398	Putta Madhukar	Telangana	BRS (TRS)	Manthani
+TG-0399	Chinthakunta Vijaya Ramana Rao	Telangana	INC	Peddapalli
+TG-0400	Dasari Manohar Reddy	Telangana	BRS (TRS)	Peddapalli
+TG-0401	Gangula Kamalakar	Telangana	BRS (TRS)	Karimnagar
+TG-0402	Bandi Sanjay Kumar	Telangana	BJP	Karimnagar
+TG-0403	Medipally Satyam	Telangana	INC	Choppadandi (SC)
+TG-0404	Sunke Ravi Shankar	Telangana	BRS (TRS)	Choppadandi (SC)
+TG-0405	Aadi Srinivas	Telangana	INC	Vemulawada
+TG-0406	Chalimeda Lakshmi Narasimha Rao	Telangana	BRS (TRS)	Vemulawada
+TG-0407	K. T. Rama Rao	Telangana	BRS (TRS)	Sircilla
+TG-0408	K. K. Mahender Reddy	Telangana	INC	Sircilla
+TG-0409	Kavvampally Satyanarayana	Telangana	INC	Manakondur (SC)
+TG-0410	Erupula Balakishan	Telangana	BRS (TRS)	Manakondur (SC)
+TG-0411	Padi Kaushik Reddy	Telangana	BRS (TRS)	Huzurabad
+TG-0412	Etela Rajender	Telangana	BJP	Malkajgiri
+TG-0413	Ponnam Prabhakar	Telangana	INC	Husnabad (SC)
+TG-0414	Voditela Satish Kumar	Telangana	BRS (TRS)	Husnabad (SC)
+TG-0415	Thanneeru Harish Rao	Telangana	BRS (TRS)	Siddipet
+TG-0416	Pujala Hari Krishna	Telangana	INC	Siddipet
+TG-0417	Mynampally Rohith	Telangana	INC	Medak
+TG-0418	Padma Devender Reddy	Telangana	BRS (TRS)	Medak
+TG-0419	Patlolla Sanjeeva Reddy	Telangana	INC	Narayankhed
+TG-0420	Mahareddy Bhupal Reddy	Telangana	BRS (TRS)	Narayankhed
+TG-0421	C. Damodar Raja Narasimha	Telangana	INC	Andole (SC)
+TG-0422	Chanti Karanthi Kiran	Telangana	BRS (TRS)	Andole (SC)
+TG-0423	Vakiti Sunitha Laxma Reddy	Telangana	BRS (TRS)	Narsapur
+TG-0424	Aavula Raji Reddy	Telangana	INC	Narsapur
+TG-0425	Koninty Manik Rao	Telangana	BRS (TRS)	Zahirabad (SC)
+TG-0426	A. Chandrasekhar Rao	Telangana	INC	Zahirabad (SC)
+TG-0427	Chinta Prabhakar	Telangana	BRS (TRS)	Sangareddy
+TG-0428	Jagga Reddy	Telangana	INC	Sangareddy
+TG-0429	Gudem Mahipal Reddy	Telangana	BRS (TRS)	Patancheru
+TG-0430	Kata Srinivas Goud	Telangana	INC	Patancheru
+TG-0431	Kotha Prabhakar Reddy	Telangana	BRS (TRS)	Dubbak
+TG-0432	Raghunandan Rao	Telangana	BJP	Medak
+TG-0433	Chamakura Malla Reddy	Telangana	BRS (TRS)	Medchal
+TG-0434	Thotakura Vajresh Yadav	Telangana	INC	Medchal
+TG-0435	Marri Rajasekhar Reddy	Telangana	BRS (TRS)	Malkajgiri
+TG-0436	Mynampally Hanumanth Rao	Telangana	INC	Malkajgiri
+TG-0437	K. P. Vivekanand	Telangana	BRS (TRS)	Quthbullapur
+TG-0438	Kuna Srisailam Goud	Telangana	BJP	Quthbullapur
+TG-0439	Madhavaram Krishna Rao	Telangana	BRS (TRS)	Kukatpally
+TG-0440	Bandi Ramesh	Telangana	INC	Kukatpally
+TG-0441	Bandari Lakshma Reddy	Telangana	BRS (TRS)	Uppal
+TG-0442	Mandumula Parameshwar Reddy	Telangana	INC	Uppal
+TG-0443	Malreddy Ranga Reddy	Telangana	INC	Ibrahimpatnam
+TG-0444	Manchireddy Kishan Reddy	Telangana	BRS (TRS)	Ibrahimpatnam
+TG-0445	Devireddy Sudheer Reddy	Telangana	BRS (TRS)	L. B. Nagar
+TG-0446	Sama Ranga Reddy	Telangana	BJP	L. B. Nagar
+TG-0447	Sabitha Indra Reddy	Telangana	BRS (TRS)	Maheshwaram
+TG-0448	Andela Sriramulu Yadav	Telangana	BJP	Maheshwaram
+TG-0449	T. Prakash Goud	Telangana	BRS (TRS)	Rajendranagar
+TG-0450	Thokala Srinivas Reddy	Telangana	BJP	Rajendranagar
+TG-0451	Arekapudi Gandhi	Telangana	BRS (TRS)	Serilingampally
+TG-0452	Jagadeeswar Goud	Telangana	INC	Serilingampally
+TG-0453	Kale Yadaiah	Telangana	BRS (TRS)	Chevella (SC)
+TG-0454	Beem Bharath Pamena	Telangana	INC	Chevella (SC)
+TG-0455	Tammannagari Ram Mohan Reddy	Telangana	INC	Pargi
+TG-0456	K. Mahesh Reddy	Telangana	BRS (TRS)	Pargi
+TG-0457	Gaddam Prasad Kumar	Telangana	INC	Vicarabad (SC)
+TG-0458	Methuku Anand	Telangana	BRS (TRS)	Vicarabad (SC)
+TG-0459	B. Manohar Reddy	Telangana	INC	Tandur
+TG-0460	Pilot Rohith Reddy	Telangana	BRS (TRS)	Tandur
+TG-0461	Muta Gopal	Telangana	BRS (TRS)	Musheerabad
+TG-0462	Anjan Kumar Yadav	Telangana	INC	Musheerabad
+TG-0463	Ahmed Bin Abdullah Balala	Telangana	AIMIM	Malakpet
+TG-0464	Shaik Akbar	Telangana	INC	Malakpet
+TG-0465	Kaleru Venkatesh	Telangana	BRS (TRS)	Amberpet
+TG-0466	Chenaboyanna Krishna Yadav	Telangana	BJP	Amberpet
+TG-0467	Danam Nagender	Telangana	INC	Secunderabad
+TG-0468	P. Vijaya Reddy	Telangana	INC	Khairatabad
+TG-0469	Maganti Gopinath	Telangana	BRS (TRS)	Jubilee Hills
+TG-0470	Mohammed Azharuddin	Telangana	INC	Jubilee Hills
+TG-0471	Talasani Srinivas Yadav	Telangana	BRS (TRS)	Sanathnagar
+TG-0472	Marri Shashidhar Reddy	Telangana	BJP	Sanathnagar
+TG-0473	Mohammad Majid Hussain	Telangana	AIMIM	Nampally
+TG-0474	Mohammed Feroz Khan	Telangana	INC	Nampally
+TG-0475	Kausar Mohiuddin	Telangana	AIMIM	Karwan
+TG-0476	Amar Singh	Telangana	BJP	Karwan
+TG-0477	T. Raja Singh	Telangana	BJP	Goshamahal
+TG-0478	Nand Kishore Vyas	Telangana	BRS (TRS)	Goshamahal
+TG-0479	Mir Zulfeqar Ali	Telangana	AIMIM	Charminar
+TG-0480	Megha Rani Agarwal	Telangana	BJP	Charminar
+TG-0481	Akbaruddin Owaisi	Telangana	AIMIM	Chandrayangutta
+TG-0482	Muppi Seetharam Reddy	Telangana	BRS (TRS)	Chandrayangutta
+TG-0483	Jaffer Hussain	Telangana	AIMIM	Yakutpura
+TG-0484	Amjed Ullah Khan	Telangana	MBT	Yakutpura
+TG-0485	Mohammed Mubeen	Telangana	AIMIM	Bahadurpura
+TG-0486	Mir Inayath Ali Baqri	Telangana	BRS (TRS)	Bahadurpura
+TG-0487	T. Padma Rao Goud	Telangana	BRS (TRS)	Secunderabad
+TG-0488	Adam Santosh Kumar	Telangana	INC	Secunderabad
+TG-0489	G. Lasya Nanditha	Telangana	BRS (TRS)	Secunderabad Cantt. (SC)
+TG-0490	Sri Ganesh Narayan	Telangana	BJP	Secunderabad Cantt. (SC)
+TG-0491	Anumula Revanth Reddy	Telangana	INC	Kodangal
+TG-0492	Patnam Narender Reddy	Telangana	BRS (TRS)	Kodangal
+TG-0493	Chittem Parnika Reddy	Telangana	INC	Narayanpet
+TG-0494	S. Rajender Reddy	Telangana	BRS (TRS)	Narayanpet
+TG-0495	Yennam Srinivas Reddy	Telangana	INC	Mahbubnagar
+TG-0496	V. Srinivas Goud	Telangana	BRS (TRS)	Mahbubnagar
+TG-0497	Janampalli Anirudh Reddy	Telangana	INC	Jadcherla
+TG-0498	Charlakola Laxma Rreddy	Telangana	BRS (TRS)	Jadcherla
+TG-0499	Gavinolla Madhusudan Reddy	Telangana	INC	Devarkadra
+TG-0500	Alla Venkateswar Reddy	Telangana	BRS (TRS)	Devarkadra
+TG-0501	Vakiti Srihari	Telangana	INC	Makthal
+TG-0502	Chittem Ram Mohan Reddy	Telangana	BRS (TRS)	Makthal
+TG-0503	Tudi Megha Reddy	Telangana	INC	Wanaparthy
+TG-0504	Singireddy Niranjan Reddy	Telangana	BRS (TRS)	Wanaparthy
+TG-0505	Bandla Krishna Mohan Reddy	Telangana	BRS (TRS)	Gadwal
+TG-0506	Saritha Thirupathaiah	Telangana	INC	Gadwal
+TG-0507	Vijayudu	Telangana	BRS (TRS)	Alampur (SC)
+TG-0508	S. A. Sampath Kumar	Telangana	INC	Alampur (SC)
+TG-0509	Kuchkulla Rajesh Reddy	Telangana	INC	Nagarkurnool
+TG-0510	Marri Janardhan Reddy	Telangana	BRS (TRS)	Nagarkurnool
+TG-0511	Chikkudu Vamshi Krishna	Telangana	INC	Achampet (SC)
+TG-0512	Guvvala Balaraju	Telangana	BRS (TRS)	Achampet (SC)
+TG-0513	Kasireddy Narayan Reddy	Telangana	INC	Kalwakurthy
+TG-0514	Talloju Achary	Telangana	BJP	Kalwakurthy
+TG-0515	K. Shankaraiah	Telangana	INC	Shadnagar
+TG-0516	Yelganamoni Anjaiah	Telangana	BRS (TRS)	Shadnagar
+TG-0517	Jupally Krishna Rao	Telangana	INC	Kollapur
+TG-0518	Beeram Harshavardhan Reddy	Telangana	BRS (TRS)	Kollapur
+TG-0519	Nenavath Balu Naik	Telangana	INC	Devarakonda (ST)
+TG-0520	Ravindra Kumar Ramavath	Telangana	BRS (TRS)	Devarakonda (ST)
+TG-0521	Kunduru Jayaveer Reddy	Telangana	INC	Nagarjuna Sagar
+TG-0522	Nomula Bhagath Kumar	Telangana	BRS (TRS)	Nagarjuna Sagar
+TG-0523	Bathula Laxma Reddy	Telangana	INC	Miryalaguda
+TG-0524	Nallamothu Bhaskar Rao	Telangana	BRS (TRS)	Miryalaguda
+TG-0525	Nalamada Uttam Kumar Reddy	Telangana	INC	Huzurnagar
+TG-0526	Shanampudi Saidireddy	Telangana	BJP	Nalgonda
+TG-0527	Nalamada Padmavathi Reddy	Telangana	INC	Kodad
+TG-0528	Bollam Mallaiah Yadav	Telangana	BRS (TRS)	Kodad
+TG-0529	Guntakandla Jagadish Reddy	Telangana	BRS (TRS)	Suryapet
+TG-0530	Damodar Reddy Ramreddy	Telangana	INC	Suryapet
+TG-0531	Komatireddy Venkat Reddy	Telangana	INC	Nalgonda
+TG-0532	Kancharla. Bhupal Reddy	Telangana	BRS (TRS)	Nalgonda
+TG-0533	Komatireddy Raj Gopal Reddy	Telangana	INC	Munugode
+TG-0534	Kusukuntla Prabhakar Reddy	Telangana	BRS (TRS)	Munugode
+TG-0535	Kumbam Anil Kumar Reddy	Telangana	INC	Bhongir
+TG-0536	Pailla Shekar Reddy	Telangana	BRS (TRS)	Bhongir
+TG-0537	Vemula Veeresham	Telangana	INC	Nakrekal (SC)
+TG-0538	Chirumarthy Lingaiah	Telangana	BRS (TRS)	Nakrekal (SC)
+TG-0539	Mandula Samuel	Telangana	INC	Thungathurthi (SC)
+TG-0540	Gadari Kishore	Telangana	BRS (TRS)	Thungathurthi (SC)
+TG-0541	Beerla Ilaiah	Telangana	INC	Alair
+TG-0542	Gongidi Sunitha	Telangana	BRS (TRS)	Alair
+TG-0543	Palla Rajeshwar Reddy	Telangana	BRS (TRS)	Jangaon
+TG-0544	Kommuri Pratap Reddy	Telangana	INC	Jangaon
+TG-0545	Kadiyam Srihari	Telangana	BRS (TRS)	Ghanpur Station (SC)
+TG-0546	Singhapuram Indira	Telangana	INC	Ghanpur Station (SC)
+TG-0547	Mamidala Yashaswini Reddy	Telangana	INC	Palakurthi
+TG-0548	Errabelli Dayakar Rao	Telangana	BRS (TRS)	Palakurthi
+TG-0549	Jatoth Ram Chander Naik	Telangana	INC	Dornakal (ST)
+TG-0550	Dharamsoth Redya Naik	Telangana	BRS (TRS)	Dornakal (ST)
+TG-0551	Murali Naik Bhukya	Telangana	INC	Mahabubabad (ST)
+TG-0552	Banoth Shankar Naik	Telangana	BRS (TRS)	Mahabubabad (ST)
+TG-0553	Donthi Madhava Reddy	Telangana	INC	Narsampet
+TG-0554	Revuri Prakash Reddy	Telangana	INC	Parkal
+TG-0555	Challa. Dharma Reddy.	Telangana	BRS (TRS)	Parkal
+TG-0556	Naini Rajender Reddy	Telangana	INC	Warangal West
+TG-0557	Dasyam Vinay Bhasker	Telangana	BRS (TRS)	Warangal West
+TG-0558	Konda Surekha	Telangana	INC	Warangal East
+TG-0559	Errabelli Pradeep Kumar Rao	Telangana	BJP	Warangal East
+TG-0560	K. R. Nagaraj	Telangana	INC	Waradhanapet (SC)
+TG-0561	Aroori Ramesh	Telangana	BJP	Warangal (SC)
+TG-0562	Gandra Satyanarayana Rao	Telangana	INC	Bhupalpalle
+TG-0563	Gandra Venkata Ramana Reddy	Telangana	BRS (TRS)	Bhupalpalle
+TG-0564	Seethakka	Telangana	INC	Mulug (ST)
+TG-0565	Bade Nagajyothi	Telangana	BRS (TRS)	Mulug (ST)
+TG-0566	Payam Venkateswarlu	Telangana	INC	Pinapaka (ST)
+TG-0567	Rega Kantha Rao	Telangana	BRS (TRS)	Pinapaka (ST)
+TG-0568	Koram Kanakaiah	Telangana	INC	Yellandu (ST)
+TG-0569	Banoth Hari Priya	Telangana	BRS (TRS)	Yellandu (ST)
+TG-0570	Tummala Nageswara Rao	Telangana	INC	Khammam
+TG-0571	Puvvada Ajay Kumar	Telangana	BRS (TRS)	Khammam
+TG-0572	Ponguleti Srinivasa Reddy	Telangana	INC	Palair
+TG-0573	Kandala Upender Reddy	Telangana	BRS (TRS)	Palair
+TG-0574	Mallu Bhatti Vikramarka	Telangana	INC	Madhira (SC)
+TG-0575	Lingala Kamal Raju	Telangana	BRS (TRS)	Madhira (SC)
+TG-0576	Ramdas Maloth	Telangana	INC	Wyra (ST)
+TG-0577	Banoth Madanlal	Telangana	BRS (TRS)	Wyra (ST)
+TG-0578	Matta Ragamayee	Telangana	INC	Sathupalli (SC)
+TG-0579	Sandra Venkata Veeraiah	Telangana	BRS (TRS)	Sathupalli (SC)
+TG-0580	Kunamneni Sambasiva Rao	Telangana	CPI	Kothagudem
+TG-0581	Jalagam Venkat Rao	Telangana	AIFB	Kothagudem
+TG-0582	Jare Adinarayana	Telangana	INC	Aswaraopeta (ST)
+TG-0583	Mecha Nageswara Rao	Telangana	BRS (TRS)	Aswaraopeta (ST)
+TG-0584	Tellam Venkata Rao	Telangana	BRS (TRS)	Bhadrachalam (ST)
+TG-0585	Podem Veeraiah	Telangana	INC	Bhadrachalam (ST)
+AP-0586	Gumma Thanuja Rani	Andhra Pradesh	YSRCP	Araku (ST)
+AP-0587	Kothapalli Geetha	Andhra Pradesh	BJP	Araku (ST)
+AP-0588	K. Ram Mohan Naidu	Andhra Pradesh	TDP	Srikakulam
+AP-0589	Perada Tilak	Andhra Pradesh	YSRCP	Srikakulam
+AP-0590	Appala Naidu Kalisetti	Andhra Pradesh	TDP	Vizianagaram
+AP-0591	Bellana Chandra Sekhar	Andhra Pradesh	YSRCP	Vizianagaram
+AP-0592	Mathukumilli Bharat	Andhra Pradesh	TDP	Visakhapatnam
+AP-0593	Botcha Jhansi Lakshmi	Andhra Pradesh	YSRCP	Visakhapatnam
+AP-0594	C. M. Ramesh	Andhra Pradesh	BJP	Anakapalle
+AP-0595	Budi Mutyala Naidu	Andhra Pradesh	YSRCP	Anakapalle
+AP-0596	Tangella Uday Srinivas	Andhra Pradesh	JSP	Kakinada
+AP-0597	Chalamalasetti Sunil	Andhra Pradesh	YSRCP	Kakinada
+AP-0598	Ganti Harish Madhur	Andhra Pradesh	TDP	Amalapuram (SC)
+AP-0599	Rapaka Vara Prasada Rao	Andhra Pradesh	YSRCP	Amalapuram (SC)
+AP-0600	Daggubati Purandeswari	Andhra Pradesh	BJP	Rajahmundry
+AP-0601	Guduri Srinivas	Andhra Pradesh	YSRCP	Rajahmundry
+AP-0602	Bhupathi Srinivasa Varma	Andhra Pradesh	BJP	Narasapuram
+AP-0603	Guduri Umabala	Andhra Pradesh	YSRCP	Narasapuram
+AP-0604	Putta Mahesh Kumar	Andhra Pradesh	TDP	Eluru
+AP-0605	Karumuri Sunilkumar Yadav	Andhra Pradesh	YSRCP	Eluru
+AP-0606	Vallabhaneni Balashowry	Andhra Pradesh	JSP	Machilipatnam
+AP-0607	Simhadri Chandrasekhar Rao	Andhra Pradesh	YSRCP	Machilipatnam
+AP-0608	Kesineni Sivanath	Andhra Pradesh	TDP	Vijayawada
+AP-0609	Kesineni Srinivas	Andhra Pradesh	YSRCP	Vijayawada
+AP-0610	Chandra Sekhar Pemmasani	Andhra Pradesh	TDP	Guntur
+AP-0611	Kilari Venkata Rosaiah	Andhra Pradesh	YSRCP	Guntur
+AP-0612	Lavu Sri Krishna Devarayalu	Andhra Pradesh	TDP	Narasaraopet
+AP-0613	Poluboina Anilkumar Yadav	Andhra Pradesh	YSRCP	Narasaraopet
+AP-0614	Krishna Prasad Tenneti	Andhra Pradesh	TDP	Bapatla (SC)
+AP-0615	Nandigam Suresh	Andhra Pradesh	YSRCP	Bapatla (SC)
+AP-0616	Magunta S. Reddy	Andhra Pradesh	TDP	Ongole
+AP-0617	Chevireddy Bhaskar Reddy	Andhra Pradesh	YSRCP	Ongole
+AP-0618	Byreddy Shabari	Andhra Pradesh	TDP	Nandyal
+AP-0619	Pocha Brahmananda Reddy	Andhra Pradesh	YSRCP	Nandyal
+AP-0620	Bastipati Nagaraju	Andhra Pradesh	TDP	Kurnool
+AP-0621	B. Y. Ramaiah	Andhra Pradesh	YSRCP	Kurnool
+AP-0622	Ambika G. L Valmiki	Andhra Pradesh	TDP	Anantapur
+AP-0623	M. Sankaranarayana	Andhra Pradesh	YSRCP	Anantapur
+AP-0624	B. K. Parthasarathi	Andhra Pradesh	TDP	Hindupur
+AP-0625	J. Shantha	Andhra Pradesh	YSRCP	Hindupur
+AP-0626	Y. S. Avinash Reddy	Andhra Pradesh	YSRCP	Kadapa
+AP-0627	Chadipiralla Bhupesh Reddy	Andhra Pradesh	TDP	Kadapa
+AP-0628	Vemireddy Prabhakar Reddy	Andhra Pradesh	TDP	Nellore
+AP-0629	V. Vijaysai Reddy	Andhra Pradesh	YSRCP	Nellore
+AP-0630	Maddila Gurumoorthy	Andhra Pradesh	YSRCP	Tirupati (SC)
+AP-0631	Velagapalli Varaprasad Rao	Andhra Pradesh	BJP	Tirupati (SC)
+AP-0632	P. V. Midhun Reddy	Andhra Pradesh	YSRCP	Rajampet
+AP-0633	Kiran Kumar Reddy	Andhra Pradesh	BJP	Rajampet
+AP-0634	Daggumalla Prasada Rao	Andhra Pradesh	TDP	Chittoor (SC)
+AP-0635	N. Reddeppa	Andhra Pradesh	YSRCP	Chittoor (SC)
+TG-0636	G. Nagesh	Telangana	BJP	Adilabad (ST)
+TG-0637	Atram Suguna	Telangana	INC	Adilabad (ST)
+TG-0638	Gaddam Vamsi Krishna	Telangana	INC	Peddapalli (SC)
+TG-0639	Gomasa Srinivas	Telangana	BJP	Peddapalli (SC)
+TG-0640	Velichala Rajender Rao	Telangana	INC	Karimnagar
+TG-0641	Suresh Kumar Shetkar	Telangana	INC	Zahirabad
+TG-0642	B. B. Patil	Telangana	BJP	Zahirabad
+TG-0643	Neelam Madhu	Telangana	INC	Medak
+TG-0644	P. Sunitha Mahender Reddy	Telangana	INC	Malkajgiri
+TG-0645	G. Kishan Reddy	Telangana	BJP	Secunderabad
+TG-0646	Asaduddin Owaisi	Telangana	AIMIM	Hyderabad
+TG-0647	Kompella Madhavi Latha	Telangana	BJP	Hyderabad
+TG-0648	Konda Vishweshwar	Telangana	BJP	Chevella
+TG-0649	G. Ranjith Reddy	Telangana	INC	Chevella
+TG-0650	D. K. Aruna	Telangana	BJP	Mahabubnagar
+TG-0651	Challa Vamshi Chand Reddy	Telangana	INC	Mahabubnagar
+TG-0652	Mallu Ravi	Telangana	INC	Nagarkurnool (SC)
+TG-0653	Pothuganti Bharath Prasad	Telangana	BJP	Nagarkurnool (SC)
+TG-0654	Kunduru Raghuveer	Telangana	INC	Nalgonda
+TG-0655	Chamala Kiran Kumar	Telangana	INC	Bhongir
+TG-0656	Boora Narsaiah Goud	Telangana	BJP	Bhongir
+TG-0657	Kadiyam Kavya	Telangana	INC	Warangal (SC)
+TG-0658	Balram Naik	Telangana	INC	Mahabubabad (ST)
+TG-0659	Kavitha Maloth	Telangana	BRS (TRS)	Mahabubabad (ST)
+TG-0660	R. Raghuram Reddy	Telangana	INC	Khammam
+TG-0661	Nama Nageswara Rao	Telangana	BRS (TRS)	Khammam
+AP-0662	Piriya Sairaj	Andhra Pradesh	YSRCP	Ichchapuram
+AP-0663	Kalamata Venkata Ramana Murthy	Andhra Pradesh	TDP	Pathapatnam
+AP-0664	Gunda Lakshmi Devi	Andhra Pradesh	TDP	Srikakulam
+AP-0665	T. V. V. T. Narasimha Priya	Andhra Pradesh	TDP	Kurupam (ST)
+AP-0666	Bobbili Chiranjeevulu	Andhra Pradesh	TDP	Parvathipuram (SC)
+AP-0667	R. P. Bhanj Deo	Andhra Pradesh	TDP	Salur (ST)
+AP-0668	R. V. Sujay Krishna Ranga Rao	Andhra Pradesh	TDP	Bobbili
+AP-0669	Botsa Satyanarayana	Andhra Pradesh	YSRCP	Local Authorities: Visakhapatnam
+AP-0670	Kimidi Nagarjuna	Andhra Pradesh	TDP	Cheepurupalli
+AP-0671	B. Appalanarasayya	Andhra Pradesh	YSRCP	Gajapathinagaram
+AP-0672	Kondapalli Appala Naidu	Andhra Pradesh	TDP	Gajapathinagaram
+AP-0673	Pathivada Narayanaswamy Naidu	Andhra Pradesh	TDP	Nellimarla
+AP-0674	Veera Bhadra Swamy Kolagatla	Andhra Pradesh	YSRCP	Vizianagaram
+AP-0675	Avanthi Srinivas	Andhra Pradesh	YSRCP	Bhimili
+AP-0676	Sabbam Hari	Andhra Pradesh	TDP	Bhimili
+AP-0677	Akkaramani Vijaya Nirmala	Andhra Pradesh	YSRCP	Visakhapatnam East
+AP-0678	Dronamraju Srinivasa Rao	Andhra Pradesh	YSRCP	Visakhapatnam South
+AP-0679	Malla Vijay Prasad	Andhra Pradesh	YSRCP	Visakhapatnam West
+AP-0680	Tippala Nagireddy	Andhra Pradesh	YSRCP	Gajuwaka
+AP-0681	Gavireddi Ramanaidu	Andhra Pradesh	TDP	Madugula
+AP-0682	Chetti Palguna	Andhra Pradesh	YSRCP	Araku Valley (ST)
+AP-0683	Donnu Dora Siyyari	Andhra Pradesh	AIFB	Araku Valley (ST)
+AP-0684	Kottagulli Bhagya Lakshmi	Andhra Pradesh	YSRCP	Paderu (ST)
+AP-0685	Peela Govinda Satyanarayana	Andhra Pradesh	TDP	Anakapalle
+AP-0686	Golla Babu Rao	Andhra Pradesh	YSRCP	
+AP-0687	B. Bangaraiah	Andhra Pradesh	TDP	Payakaraopet (SC)
+AP-0688	Petla Uma Sankara Ganesh	Andhra Pradesh	YSRCP	Narsipatnam
+AP-0689	Dadisetti Raja	Andhra Pradesh	YSRCP	Tuni
+AP-0690	Yanamala Rama Krishnudu	Andhra Pradesh	TDP	Tuni
+AP-0691	Parvatha Purnachandra Prasad	Andhra Pradesh	YSRCP	Prathipadu
+AP-0692	Varupula Raja	Andhra Pradesh	TDP	Prathipadu
+AP-0693	Dorababu Pendem	Andhra Pradesh	YSRCP	Pithapuram
+AP-0694	S. V. S. N. Varma	Andhra Pradesh	TDP	Pithapuram
+AP-0695	Pilli Anantha Lakshmi	Andhra Pradesh	TDP	Kakinada Rural
+AP-0696	Thota Saraswathi Vani	Andhra Pradesh	YSRCP	Peddapuram
+AP-0697	Dwarampudi Chandra Sekhara Reddy	Andhra Pradesh	YSRCP	Kakinada City
+AP-0698	C. S. Venugopalakrishna	Andhra Pradesh	YSRCP	Ramachandrapuram
+AP-0699	Bonthu Rajeswara Rao	Andhra Pradesh	YSRCP	Razole (SC)
+AP-0700	Kondeti Chittibabu	Andhra Pradesh	YSRCP	Gannavaram (SC)
+AP-0701	Nelapudi Stalinbabu	Andhra Pradesh	TDP	Gannavaram (SC)
+AP-0702	Pilli Subhash Chandra Bose	Andhra Pradesh	YSRCP	
+AP-0703	Pendurthi Venkatesh	Andhra Pradesh	TDP	Rajanagaram
+AP-0704	Adireddy Bhavani	Andhra Pradesh	TDP	Rajahmundry City
+AP-0705	Routhu Surya Prakasa Rao	Andhra Pradesh	YSRCP	Rajahmundry City
+AP-0706	Akula Veerraju	Andhra Pradesh	YSRCP	Rajahmundry Rural
+AP-0707	Jyothula Chantibabu	Andhra Pradesh	YSRCP	Jaggampeta
+AP-0708	Vanthala Rajeswari	Andhra Pradesh	TDP	Rampachodavaram (ST)
+AP-0709	Burugupalli Sesharao	Andhra Pradesh	TDP	Nidadavole
+AP-0710	C. Satyanarayana Murthy	Andhra Pradesh	YSRCP	Palakollu
+AP-0711	Mudunuri Prasada Raju	Andhra Pradesh	YSRCP	Narasapuram
+AP-0712	Mantena Ramaraju	Andhra Pradesh	TDP	Undi
+AP-0713	Eli Venkata Madhusudhanarao	Andhra Pradesh	TDP	Tadepalligudem
+AP-0714	Puppala Srinivasarao	Andhra Pradesh	YSRCP	Unguturu
+AP-0715	Ganni Veeranjaneyulu	Andhra Pradesh	TDP	Unguturu
+AP-0716	Alla Nani	Andhra Pradesh	YSRCP	Eluru
+AP-0717	Badeti Bujji	Andhra Pradesh	TDP	Eluru
+AP-0718	Tellam Balaraju	Andhra Pradesh	YSRCP	Polavaram (ST)
+AP-0719	Boragam Srinivasulu	Andhra Pradesh	TDP	Polavaram (ST)
+AP-0720	Vunnamatla Rakada Eliza	Andhra Pradesh	YSRCP	Chintalapudi (SC)
+AP-0721	Karra Raja Rao	Andhra Pradesh	TDP	Chintalapudi (SC)
+AP-0722	Kokkiligadda Rakshana Nidhi	Andhra Pradesh	YSRCP	Tiruvuru (SC)
+AP-0723	Kothapalli Samuel Jawahar	Andhra Pradesh	TDP	Tiruvuru (SC)
+AP-0724	Muddaraboina Venkateswara Rao	Andhra Pradesh	TDP	Nuzvid
+AP-0725	Kodali Nani	Andhra Pradesh	YSRCP	Gudivada
+AP-0726	Jayamangala Venkata Ramana	Andhra Pradesh	TDP	Kaikalur
+AP-0727	Perni Nani	Andhra Pradesh	YSRCP	Machilipatnam
+AP-0728	Uppuleti Kalpana	Andhra Pradesh	TDP	Pamarru (SC)
+AP-0729	Shabana Musarat Khatoon	Andhra Pradesh	TDP	Vijayawada West
+AP-0730	Malladi Vishnu	Andhra Pradesh	YSRCP	Vijayawada Central
+AP-0731	Boppana Bhava Kumar	Andhra Pradesh	YSRCP	Vijayawada East
+AP-0732	Devineni Uma Maheswara Rao	Andhra Pradesh	TDP	Mylavaram
+AP-0733	Namburu Sankara Rao	Andhra Pradesh	YSRCP	Pedakurapadu
+AP-0734	Kommalapati Sridhar	Andhra Pradesh	TDP	Pedakurapadu
+AP-0735	Undavalli Sridevi	Andhra Pradesh	YSRCP	Tadikonda (SC)
+AP-0736	Alla Rama Krishna Reddy	Andhra Pradesh	YSRCP	Mangalagiri
+AP-0737	Mopidevi Venkataramana	Andhra Pradesh	YSRCP	
+AP-0738	Alapati Rajendra Prasad	Andhra Pradesh	TDP	Graduates: Krishna–Guntur
+AP-0739	Annam Satish Prabhakar	Andhra Pradesh	TDP	Bapatla
+AP-0740	Mekathoti Sucharita	Andhra Pradesh	YSRCP	Prathipadu (Guntur) (SC)
+AP-0741	Dokka Manikya Vara Prasad	Andhra Pradesh	TDP	Prathipadu (Guntur) (SC)
+AP-0742	Maddali Giridhar Rao	Andhra Pradesh	TDP	Guntur West
+AP-0743	Chandragiri Yesuratnam	Andhra Pradesh	YSRCP	Elected by Members of the Legislative Assembly
+AP-0744	Mohammad Musthafa Shaik	Andhra Pradesh	YSRCP	Guntur East
+AP-0745	Kodela Siva Prasada Rao	Andhra Pradesh	TDP	Sattenapalle
+AP-0746	Pinnelli Ramakrishna Reddy	Andhra Pradesh	YSRCP	Macherla
+AP-0747	Annapureddy Anji Reddy	Andhra Pradesh	TDP	Macherla
+AP-0748	Budala Ajitha Rao	Andhra Pradesh	TDP	Yerragondapalem (SC)
+AP-0749	Maddisetty Venugopal	Andhra Pradesh	YSRCP	Darsi
+AP-0750	Kadiri Baburao	Andhra Pradesh	TDP	Darsi
+AP-0751	Daggubati Venkateswara Rao	Andhra Pradesh	YSRCP	Parchur
+AP-0752	Chenchu Garataiah Bachina	Andhra Pradesh	YSRCP	Addanki
+AP-0753	Karanam Balaram Krishna Murthy	Andhra Pradesh	TDP	Chirala
+AP-0754	Amanchi Krishna Mohan	Andhra Pradesh	YSRCP	Chirala
+AP-0755	T. J. R. Sudhakar Babu	Andhra Pradesh	YSRCP	Santhanuthalapadu (SC)
+AP-0756	Manugunta Maheedhar Reddy	Andhra Pradesh	YSRCP	Kandukur
+AP-0757	Pothula Rama Rao	Andhra Pradesh	TDP	Kandukur
+AP-0758	Madasi Venkaiah	Andhra Pradesh	YSRCP	Kondapi (SC)
+AP-0759	Kunduru Nagarjuna Reddy	Andhra Pradesh	YSRCP	Markapuram
+AP-0760	Burra Madhusudan Yadav	Andhra Pradesh	YSRCP	Kanigiri
+AP-0761	Katamreddy Vishnu Vardhan Reddy	Andhra Pradesh	TDP	Kavali
+AP-0762	Mekapati Goutham Reddy	Andhra Pradesh	YSRCP	Atmakur
+AP-0763	Bollineni Krishnaiah	Andhra Pradesh	TDP	Atmakur
+AP-0764	Polam Reddy Srinivasulu Reddy	Andhra Pradesh	TDP	Kovur
+AP-0765	Anil Kumar Poluboina	Andhra Pradesh	YSRCP	Nellore City
+AP-0766	Abdul Aziz Shaik	Andhra Pradesh	TDP	Nellore Rural
+AP-0767	Pasim Sunil Kumar	Andhra Pradesh	TDP	Gudur (SC)
+AP-0768	Parasa Venkata Rathnaiah	Andhra Pradesh	TDP	Sullurpeta (SC)
+AP-0769	Mekapati Chandrasekhar Reddy	Andhra Pradesh	YSRCP	Udayagiri
+AP-0770	Bollineni Venkata Ramarao	Andhra Pradesh	TDP	Udayagiri
+AP-0771	G. Venkata Subbaiah	Andhra Pradesh	YSRCP	Badvel (SC)
+AP-0772	Obulapuram Raja Sekhar	Andhra Pradesh	TDP	Badvel (SC)
+AP-0773	Meda Venkata Mallikarjuna Reddy	Andhra Pradesh	YSRCP	Rajampet
+AP-0774	Bathyala Changal Rayudu	Andhra Pradesh	TDP	Rajampet
+AP-0775	Ameer Babu Nawabjan	Andhra Pradesh	TDP	Kadapa
+AP-0776	Koramutla Sreenivasulu	Andhra Pradesh	YSRCP	Kodur (SC)
+AP-0777	Panthagani Narasimha Prasad	Andhra Pradesh	TDP	Kodur (SC)
+AP-0778	R. Ramesh Kumar Reddy	Andhra Pradesh	TDP	Rayachoti
+AP-0779	Singareddy Satish Reddy	Andhra Pradesh	TDP	Pulivendla
+AP-0780	Putha Narasimha Reddy	Andhra Pradesh	TDP	Kamalapuram
+AP-0781	P. Rama Subba Reddy	Andhra Pradesh	YSRCP	Local Authorities: Kadapa
+AP-0782	Mallela Linga Reddy	Andhra Pradesh	TDP	Proddatur
+AP-0783	Budda Rajasekhar Reddy	Andhra Pradesh	TDP	Srisailam
+AP-0784	Thoguru Arthur	Andhra Pradesh	YSRCP	Nandikotkur (SC)
+AP-0785	Bandi Jayaraju	Andhra Pradesh	TDP	Nandikotkur (SC)
+AP-0786	Abdul Hafeez Khan	Andhra Pradesh	YSRCP	Kurnool
+AP-0787	Katasani Rambhupal Reddy	Andhra Pradesh	YSRCP	Panyam
+AP-0788	Bhuma Brahmananda Reddy	Andhra Pradesh	TDP	Nandyal
+AP-0789	K. E. Prathap	Andhra Pradesh	TDP	Dhone
+AP-0790	K. E. Shyam Kumar	Andhra Pradesh	TDP	Pattikonda
+AP-0791	Jaradoddi Sudhakar	Andhra Pradesh	YSRCP	Kodumur (SC)
+AP-0792	K. Chennakesava Reddy	Andhra Pradesh	YSRCP	Yemmiganur
+AP-0793	Palakurthi Thikka Reddy	Andhra Pradesh	TDP	Mantralayam
+AP-0794	Konka Meenakshi Naidu	Andhra Pradesh	TDP	Adoni
+AP-0795	Gummanur Jayaram	Andhra Pradesh	YSRCP	Alur
+AP-0796	Kotla Sujathamma	Andhra Pradesh	TDP	Alur
+AP-0797	Kapu Ramachandra Reddy	Andhra Pradesh	YSRCP	Rayadurg
+AP-0798	R. Jitendra Gowd	Andhra Pradesh	TDP	Guntakal
+AP-0799	Jonnalagadda Padmavathy	Andhra Pradesh	YSRCP	Singanamala (SC)
+AP-0800	V. Prabhakar Chowdary	Andhra Pradesh	TDP	Anantapur Urban
+AP-0801	Madineni Umamaheswara Naidu	Andhra Pradesh	TDP	Kalyandurg
+AP-0802	Paritala Sreeram	Andhra Pradesh	TDP	Raptadu
+AP-0803	M. Thippeswamy	Andhra Pradesh	YSRCP	Madakasira (SC)
+AP-0804	K. Eranna	Andhra Pradesh	TDP	Madakasira (SC)
+AP-0805	Shaik Mohammed Iqbal	Andhra Pradesh	YSRCP	Hindupur
+AP-0806	Malagundla Sankaranarayana	Andhra Pradesh	YSRCP	Penukonda
+AP-0807	Palle Raghunatha Reddy	Andhra Pradesh	TDP	Puttaparthi
+AP-0808	Gonuguntla Suryanarayana	Andhra Pradesh	TDP	Dharmavaram
+AP-0809	P. V. Sidda Reddy	Andhra Pradesh	YSRCP	Kadiri
+AP-0810	Peddireddy Dwarakanatha Reddy	Andhra Pradesh	YSRCP	Thamballapalle
+AP-0811	G. Shankar	Andhra Pradesh	TDP	Thamballapalle
+AP-0812	M. Nawaz Basha	Andhra Pradesh	YSRCP	Madanapalle
+AP-0813	Dommalapati Ramesh	Andhra Pradesh	TDP	Madanapalle
+AP-0814	N. Anesha Reddy	Andhra Pradesh	TDP	Punganur
+AP-0815	Pulivarthi Nani	Andhra Pradesh	TDP	Chandragiri
+AP-0816	Bhumana Karunakar Reddy	Andhra Pradesh	YSRCP	Tirupati
+AP-0817	M. Suguna	Andhra Pradesh	TDP	Tirupati
+AP-0818	Bojjala Sudhir Reddy	Andhra Pradesh	TDP	Srikalahasti
+AP-0819	Jadda Rajasekhar	Andhra Pradesh	TDP	Sathyavedu (SC)
+AP-0820	K. Narayana Swamy	Andhra Pradesh	YSRCP	Gangadhara Nellore (SC)
+AP-0821	Anaganti Harikrishna	Andhra Pradesh	TDP	Gangadhara Nellore (SC)
+AP-0822	A. S. Manohar	Andhra Pradesh	TDP	Chittoor
+AP-0823	M. S. Babu	Andhra Pradesh	YSRCP	Puthalapattu (SC)
+AP-0824	Lalitha Kumari	Andhra Pradesh	TDP	Puthalapattu (SC)
+AP-0825	K. Chandramouli	Andhra Pradesh	YSRCP	Kuppam
+TG-0826	Venkatesh Netha Borlakunta	Telangana	BRS (TRS)	Peddapalle
+TG-0827	Diwakar Rao Nadipelli	Telangana	BRS (TRS)	Mancherial
+TG-0828	Atram Sakku	Telangana	INC	Asifabad (ST)
+TG-0829	Ajmeera Rekha	Telangana	BRS (TRS)	Khanapur (ST)
+TG-0830	Ramesh Rathod	Telangana	INC	Khanapur (ST)
+TG-0831	Payal Shankar	Telangana	BJP	Adilabad
+TG-0832	Rathod Bapu Rao	Telangana	BRS (TRS)	Boath (ST)
+TG-0833	Padakanti Ramadevi	Telangana	BJP	Mudhole
+TG-0834	Asannagari Jeevan Reddy	Telangana	BRS (TRS)	Armur
+TG-0835	Akula Lalitha	Telangana	INC	Armur
+TG-0836	Sudarshan Reddy Podduturi	Telangana	INC	Bodhan
+TG-0837	Hanmanth Shinde	Telangana	BRS (TRS)	Jukkal (SC)
+TG-0838	S. Gangaram	Telangana	INC	Jukkal (SC)
+TG-0839	Kasula Balaraju	Telangana	INC	Banswada
+TG-0840	Jajala Surender	Telangana	INC	Yellareddy
+TG-0841	Gampa Govardhan	Telangana	BRS (TRS)	Kamareddy
+TG-0842	Bigala Ganesh	Telangana	BRS (TRS)	Nizamabad Urban
+TG-0843	Taher Bin Hamdan	Telangana	INC	Nizamabad Urban
+TG-0844	Kalvakuntla Vidya Sagar Rao	Telangana	BRS (TRS)	Koratla
+TG-0845	Juvvadi Narsinga Rao	Telangana	INC	Koratla
+TG-0846	Somarapu Satyanarayana	Telangana	BRS (TRS)	Ramagundam
+TG-0847	Medipally Sathyam	Telangana	INC	Choppadandi (SC)
+TG-0848	Chennamaneni Ramesh	Telangana	BRS (TRS)	Vemulawada
+TG-0849	Rasamayi Balakishan	Telangana	BRS (TRS)	Manakondur (SC)
+TG-0850	Arepalli Mohan	Telangana	INC	Manakondur (SC)
+TG-0851	Vodithela Sathish Kumar	Telangana	BRS (TRS)	Husnabad
+TG-0852	Chada Venkat Reddy	Telangana	CPI	Husnabad
+TG-0853	Bhavani Marikanti	Telangana	TJS	Siddipet
+TG-0854	Ammareddy Gari Upender Reddy	Telangana	INC	Medak
+TG-0855	Chanti Kranthi Kiran	Telangana	BRS (TRS)	Andole (SC)
+TG-0856	Chilumula Madan Reddy	Telangana	BRS (TRS)	Narsapur
+TG-0857	J. Geeta Reddy	Telangana	INC	Zahirabad (SC)
+TG-0858	Turupu Jayaprakash Reddy	Telangana	INC	Sangareddy
+TG-0859	Solipeta Ramalinga Reddy	Telangana	BRS (TRS)	Dubbak
+TG-0860	Maddula Nageshwar Reddy	Telangana	INC	Dubbak
+TG-0861	Vanteru Pratap Reddy	Telangana	INC	Gajwel
+TG-0862	Kicchannagari Laxma Reddy	Telangana	INC	Medchal
+TG-0863	Mynampally Hanumantha Rao	Telangana	BRS (TRS)	Malkajgiri
+TG-0864	Naraparaju Ramchander Rao	Telangana	BJP	Malkajgiri
+TG-0865	K. P. Vivekanand Goud	Telangana	BRS (TRS)	Quthbullapur
+TG-0866	Nandamuri Venkata Suhasini	Telangana	TDP	Kukatpally
+TG-0867	Bethi Subhas Reddy	Telangana	BRS (TRS)	Uppal
+TG-0868	Tulla Veerender Goud	Telangana	TDP	Uppal
+TG-0869	Muddagowni Ram Mohan Goud	Telangana	BRS (TRS)	L. B. Nagar
+TG-0870	Teegala Krishna Reddy	Telangana	BRS (TRS)	Maheshwaram
+TG-0871	Ganesh Renukuntla	Telangana	TDP	Rajendranagar
+TG-0872	V. Ananda Prasad	Telangana	TDP	Serilingampally
+TG-0873	K. S. Ratnam	Telangana	INC	Chevella (SC)
+TG-0874	M. Anil Kumar Yadav	Telangana	INC	
+TG-0875	Mohammed Muzaffar Ali Khan	Telangana	TDP	Malakpet
+TG-0876	Chintala Ramachandra Reddy	Telangana	BJP	Khairatabad
+TG-0877	P. Vishnuvardhan Reddy	Telangana	INC	Jubilee Hills
+TG-0878	Kuna Venkatesh Goud	Telangana	TDP	Sanathnagar
+TG-0879	Prem Singh Rathore	Telangana	BRS (TRS)	Goshamahal
+TG-0880	Mumtaz Ahmed Khan	Telangana	AIMIM	Charminar
+TG-0881	T. Uma Mahendra	Telangana	BJP	Charminar
+TG-0882	Shahejadi Sayyad	Telangana	BJP	Chandrayangutta
+TG-0883	Syed Ahmed Pasha Quadri	Telangana	AIMIM	Yakutpura
+TG-0884	Sama Sunder Reddy	Telangana	BRS (TRS)	Yakutpura
+TG-0885	Mohammad Moazam Khan	Telangana	AIMIM	Bahadurpura
+TG-0886	Kasani Gnaneshwar Mudiraj	Telangana	INC	Secunderabad
+TG-0887	G. Sayanna	Telangana	BRS (TRS)	Secunderabad Cantt. (SC)
+TG-0888	Sarve Satyanarayana	Telangana	INC	Secunderabad Cantt. (SC)
+TG-0889	Patnam Narendra Reddy	Telangana	BRS (TRS)	Kodangal
+TG-0890	K. Shivkumar Reddy	Telangana	BLPF	Narayanpet
+TG-0891	M. Chandra Shekhar	Telangana	TDP	Mahbubnagar
+TG-0892	Charlakota Laxma Reddy	Telangana	BRS (TRS)	Jadcherla
+TG-0893	Alla Venkateshwar Reddy	Telangana	BRS (TRS)	Devarkadra
+TG-0894	Pavan Kumar	Telangana	INC	Devarkadra
+TG-0895	Jalander Reddy	Telangana	IND	Makthal
+TG-0896	Jillela Chinna Reddy	Telangana	INC	Wanaparthy
+TG-0897	V. M. Abraham	Telangana	BRS (TRS)	Alampur (SC)
+TG-0898	Nagam Janardhan Reddy	Telangana	INC	Nagarkurnool
+TG-0899	Gurka Jaipal Yadav	Telangana	BRS (TRS)	Kalwakurthy
+TG-0900	Chowlapally Pratap Reddy	Telangana	INC	Shadnagar
+TG-0901	Nomula Narsimhaiah	Telangana	BRS (TRS)	Nagarjuna Sagar
+TG-0902	Kunduru Jana Reddy	Telangana	INC	Nagarjuna Sagar
+TG-0903	R. Krishnaiah	Telangana	INC	Miryalaguda
+TG-0904	Chirumarthi Lingaiah	Telangana	INC	Nakrekal (SC)
+TG-0905	Addanki Dayakar	Telangana	INC	Elected by Members of the Legislative Assembly
+TG-0906	Budida Bikshamaiah Goud	Telangana	INC	Alair
+TG-0907	Muthireddy Yadagiri Reddy	Telangana	BRS (TRS)	Jangaon
+TG-0908	Ponnala Lakshmaiah	Telangana	INC	Jangaon
+TG-0909	T. Rajaiah	Telangana	BRS (TRS)	Ghanpur Station (SC)
+TG-0910	Indira Singapuram	Telangana	INC	Ghanpur Station (SC)
+TG-0911	Janga Ragavareddy	Telangana	INC	Palakurthi
+TG-0912	Jatoth Ram Chandru Naik	Telangana	INC	Dornakal
+TG-0913	Banoth Shankar Nayak	Telangana	BRS (TRS)	Mahabubabad (ST)
+TG-0914	Nannapuneni Narender	Telangana	BRS (TRS)	Warangal East
+TG-0915	Vaddiraju Ravi Chandra	Telangana	BRS (TRS)	
+TG-0916	Devaiah Pagidipati	Telangana	TJS	Waradhanapet (SC)
+TG-0917	Gandra Sathyanarayana Rao	Telangana	AIFB	Bhupalpalle
+TG-0918	Dansari Anasuya	Telangana	INC	Mulug (ST)
+TG-0919	Azmeera Chandulal	Telangana	BRS (TRS)	Mulug (ST)
+TG-0920	Haripriya Banoth	Telangana	INC	Yellandu (ST)
+TG-0921	Thummala Nageswara Rao	Telangana	BRS (TRS)	Palair
+TG-0922	Lavudya Ramulu	Telangana	IND	Wyra (ST)
+TG-0923	Pidamarthi Ravi	Telangana	BRS (TRS)	Sathupalli (SC)
+TG-0924	Vanama Venkateswara Rao	Telangana	INC	Kothagudem
+TG-0925	Thati Venkateswarlu	Telangana	BRS (TRS)	Aswaraopeta (ST)
+AP-0926	Goddeti Madhavi	Andhra Pradesh	YSRCP	Araku (ST)
+AP-0927	Kishore Chandra Deo	Andhra Pradesh	TDP	Araku (ST)
+AP-0928	Ashok Gajapathi Raju	Andhra Pradesh	TDP	Vizianagaram
+AP-0929	Beesetti Venkata Satyavathi	Andhra Pradesh	YSRCP	Anakapalle
+AP-0930	Chalamalasetty Sunil	Andhra Pradesh	TDP	Kakinada
+AP-0931	Chinta Anuradha	Andhra Pradesh	YSRCP	Amalapuram (SC)
+AP-0932	Maganti Roopa	Andhra Pradesh	TDP	Rajahmundry
+AP-0933	Raghu Rama Krishna Raju	Andhra Pradesh	YSRCP	Narasapuram
+AP-0934	V. V. Siva Rama Raju	Andhra Pradesh	TDP	Narasapuram
+AP-0935	Kotagiri Sridhar	Andhra Pradesh	YSRCP	Eluru
+AP-0936	Maganti Venkateswara Rao	Andhra Pradesh	TDP	Eluru
+AP-0937	Konakalla Narayana Rao	Andhra Pradesh	TDP	Machilipatnam
+AP-0938	Kesineni Nani	Andhra Pradesh	TDP	Vijayawada
+AP-0939	Prasad V. Potluri	Andhra Pradesh	YSRCP	Vijayawada
+AP-0940	Galla Jayadev	Andhra Pradesh	TDP	Guntur
+AP-0941	Modugula Venugopala Reddy	Andhra Pradesh	YSRCP	Guntur
+AP-0942	Rayapati Sambasiva Rao	Andhra Pradesh	TDP	Narasaraopet
+AP-0943	Malyadri Sriram	Andhra Pradesh	TDP	Bapatla (SC)
+AP-0944	Sidda Raghava Rao	Andhra Pradesh	TDP	Ongole
+AP-0945	Mandra Sivananda Reddy	Andhra Pradesh	TDP	Nandyal
+AP-0946	Sanjeev Kumar	Andhra Pradesh	YSRCP	Kurnool
+AP-0947	J. C. Pavan Reddy	Andhra Pradesh	TDP	Anantapur
+AP-0948	Kuruva Gorantla Madhav	Andhra Pradesh	YSRCP	Hindupur
+AP-0949	Kristappa Nimmala	Andhra Pradesh	TDP	Hindupur
+AP-0950	Y. Adinarayana Reddy	Andhra Pradesh	TDP	Kadapa
+AP-0951	Beeda Mastan Rao	Andhra Pradesh	TDP	Nellore
+AP-0952	Balli Durga Prasad Rao	Andhra Pradesh	YSRCP	Tirupati (SC)
+AP-0953	Panabaka Lakshmi	Andhra Pradesh	TDP	Tirupati (SC)
+AP-0954	D. A. Sathya Prabha	Andhra Pradesh	TDP	Rajampet
+AP-0955	Naramalli Sivaprasad	Andhra Pradesh	TDP	Chittoor (SC)
+TG-0956	Agam Chandrasekhar	Telangana	INC	Peddapalle
+TG-0957	B. Vinod Kumar	Telangana	BRS (TRS)	Karimnagar
+TG-0958	Kalvakuntla Kavitha	Telangana	BRS (TRS)	Nizamabad
+TG-0959	Madan Mohan Rao	Telangana	INC	Zahirabad
+TG-0960	Anil Kumar Gali	Telangana	INC	Medak
+TG-0961	Talasani Sai Kiran Yadav	Telangana	BRS (TRS)	Secundrabad
+TG-0962	Dr. Bhagavanth Rao	Telangana	BJP	Hyderabad
+TG-0963	Manne Srinivas Reddy	Telangana	BRS (TRS)	Mahbubnagar
+TG-0964	Pothuganti Ramulu	Telangana	BRS (TRS)	Nagarkurnool
+TG-0965	Vemireddy Narasimha Reddy	Telangana	BRS (TRS)	Nalgonda
+TG-0966	Pasunuri Dayakar	Telangana	BRS (TRS)	Warangal
+TG-0967	Dommati Sambaiah	Telangana	INC	Warangal
+TG-0968	Renuka Chowdhury	Telangana	INC	
+TG-0969	Kaveti Sammaiah	Telangana	BRS (TRS)	Sirpur
+TG-0970	Nallala Odelu	Telangana	BRS (TRS)	Chennur (SC)
+TG-0971	Gaddam Vinod Kumar	Telangana	INC	Chennur (SC)
+TG-0972	Gunda Mallesh	Telangana	CPI	Bellampalli (SC)
+TG-0973	Gaddam Aravinda Reddy	Telangana	INC	Mancherial
+TG-0974	Rathod Ritesh	Telangana	TDP	Khanapur (ST)
+TG-0975	Kuchadi Sriharirao	Telangana	BRS (TRS)	Nirmal
+TG-0976	K. R. Suresh Reddy	Telangana	BRS (TRS)	
+TG-0977	Mir Majaz Ali Shaik	Telangana	AIMIM	Nizamabad Urban
+TG-0978	Dharmapuri Srinivaas	Telangana	INC	Nizamabad Rural
+TG-0979	Anil Kumar Eravathri	Telangana	INC	Balkonda
+TG-0980	T. Bhanu Prasad Rao	Telangana	INC	Local Authorities: Karimnagar
+TG-0981	Bodige Shobha	Telangana	BRS (TRS)	Choppadandi (SC)
+TG-0982	Suddala Devaiah	Telangana	INC	Choppadandi (SC)
+TG-0983	Konduru Ravinder Rao	Telangana	INC	Sircilla
+TG-0984	Kethiri Sudarshan Reddy	Telangana	INC	Huzurabad
+TG-0985	Aligireddy Praveen Reddy	Telangana	INC	Husnabad
+TG-0986	Taduri Srinivas Goud	Telangana	INC	Siddipet
+TG-0987	Vijayashanti	Telangana	INC	Medak
+TG-0988	Patlolla Kishta Reddy	Telangana	INC	Narayankhed
+TG-0989	Babu Mohan	Telangana	BRS (TRS)	Andole (SC)
+TG-0990	M. Sapanadev	Telangana	TDP	Patancheru
+TG-0991	Cheruku Muthyam Reddy	Telangana	INC	Dubbak
+TG-0992	M. Sudheer Reddy	Telangana	BRS (TRS)	Medchal
+TG-0993	Thotakura Jangaiah Yadav	Telangana	TDP	Medchal
+TG-0994	C. Kanaka Reddy	Telangana	BRS (TRS)	Malkajgiri
+TG-0995	K. Hanmanth Reddy	Telangana	BRS (TRS)	Quthbullapur
+TG-0996	G. Padma Rao	Telangana	BRS (TRS)	Kukatpally
+TG-0997	N. V. S. S. Prabhakar	Telangana	BJP	Uppal
+TG-0998	Malreddy Ramreddy	Telangana	IND	Ibrahimpatnam
+TG-0999	B. Gnaneshwar	Telangana	INC	Rajendranagar
+TG-1000	Komaragoni Shanker	Telangana	BRS (TRS)	Serilingampally
+TG-1001	K. Harishwar Reddy	Telangana	BRS (TRS)	Pargi
+TG-1002	B. Sanjeeva Rao	Telangana	BRS (TRS)	Vikarabad
+TG-1003	Malkud Narayan Rao	Telangana	INC	Tandur
+TG-1004	K. Laxman	Telangana	BJP	Musheerabad
+TG-1005	B. Venkat Reddy	Telangana	BJP	Malakpet
+TG-1006	Aedla Sudhakar Reddy	Telangana	BRS (TRS)	Amberpet
+TG-1007	V. Naveen Yadav	Telangana	AIMIM	Jubilee Hills
+TG-1008	Dande Vittal	Telangana	INC	Local Authorities: Adilabad
+TG-1009	Baddam Bal Reddy	Telangana	BJP	Karwan
+TG-1010	Mukesh Goud	Telangana	INC	Goshamahal
+TG-1011	M. A. Basith	Telangana	TDP	Charminar
+TG-1012	Khayam Khan	Telangana	MBT	Chandrayangutta
+TG-1013	Chermani Roop Raj	Telangana	BJP	Yakutpura
+TG-1014	Mohammed Abdul Rahman	Telangana	TDP	Bahadurpura
+TG-1015	Gajjela Nagesh	Telangana	BRS (TRS)	Secunderabad Cantt.
+TG-1016	Gurunath Reddy	Telangana	BRS (TRS)	Kodangal
+TG-1017	K. Shivakumar Reddy	Telangana	BRS (TRS)	Narayanpet
+TG-1018	Yelkoti Yella Reddy	Telangana	BRS (TRS)	Makthal
+TG-1019	G. Chinna Reddy	Telangana	INC	Wanaparthy
+TG-1020	Kuchakulla Damodar Reddy	Telangana	INC	Nagarkurnool
+TG-1021	Bheelya Naik Kethavath	Telangana	TDP	Devarakonda (ST)
+TG-1022	Alugubelli Amarender Reddy	Telangana	BRS (TRS)	Miryalaguda
+TG-1023	Kasoju Shankaramma	Telangana	BRS (TRS)	Huzurnagar
+TG-1024	Sankineni Venkateshwer Rao	Telangana	IND	Suryapet
+TG-1025	Palvai Sravanthi Reddy	Telangana	IND	Munugode
+TG-1026	Jitta Bala Krishna Reddy	Telangana	Other	Bhongir
+TG-1027	Thatikonda Rajaiah	Telangana	BRS (TRS)	Ghanpur Station (SC)
+TG-1028	Gunde Vijaya Rama Rao	Telangana	INC	Ghanpur Station (SC)
+TG-1029	Dugyala Shrinivas Rao	Telangana	INC	Palakurthi
+TG-1030	D. S. Redya Naik	Telangana	INC	Dornakal
+TG-1031	Satyavathi Rathod	Telangana	BRS (TRS)	Dornakal
+TG-1032	Sahoder Reddy Muddasani	Telangana	BRS (TRS)	Parkal
+TG-1033	Swarna Errabelli	Telangana	INC	Warangal West
+TG-1034	Basavaraju Saraiah	Telangana	INC	Nominated by Governor
+TG-1035	Kondeti Shridhar	Telangana	INC	Waradhanapet (SC)
+TG-1036	S. Madhusudhana Chary	Telangana	BRS (TRS)	Nominated by Governor
+TG-1037	N. Shankar	Telangana	INC	Pinapaka (ST)
+TG-1038	Ramireddy Venkatareddy	Telangana	INC	Palair
+TG-1039	Maddineni Swarna Kumari	Telangana	TDP	Palair
+TG-1040	Banoth Balaji	Telangana	TDP	Wyra (ST)
+TG-1041	Matta Dayanand Vijay Kumar	Telangana	YSRCP	Sathupalli (SC)
+TG-1042	Sunnam Rajaiah	Telangana	CPI(M)	Bhadrachalam (ST)
+TG-1043	K. P. R. K. Phaneeswaramma	Telangana	TDP	Bhadrachalam (ST)
+AP-1044	Nartu Rama Rao	Andhra Pradesh	YSRCP	Ichchapuram
+AP-1045	Gouthu Syam Sunder Sivaji	Andhra Pradesh	TDP	Palasa
+AP-1046	Babu Rao Vajja	Andhra Pradesh	YSRCP	Palasa
+AP-1047	Vijaya Ramaraju Setrucharla	Andhra Pradesh	TDP	Pathapatnam
+AP-1048	K. Pratibha Bharati	Andhra Pradesh	TDP	Rajam
+AP-1049	Pushpasreevani Pamula	Andhra Pradesh	YSRCP	Kurupam
+AP-1050	J. T. V. V. Thodaramala	Andhra Pradesh	TDP	Kurupam
+AP-1051	Jammana Prasanna Kumar	Andhra Pradesh	YSRCP	Parvathipuram
+AP-1052	Thentu Lakshmu Naidu	Andhra Pradesh	TDP	Bobbili
+AP-1053	Kimidi Mrunalini	Andhra Pradesh	TDP	Cheepurupalli
+AP-1054	P. V. V. Suryanarayana Raju	Andhra Pradesh	YSRCP	Elected by Members of the Legislative Assembly
+AP-1055	Meesala Geetha	Andhra Pradesh	TDP	Vizianagaram
+AP-1056	Rongali Jagannadham	Andhra Pradesh	YSRCP	Srungavarapukota
+AP-1057	Karri Sita Ramu	Andhra Pradesh	YSRCP	Bheemili
+AP-1058	Vamsi Krishna Srinivas	Andhra Pradesh	YSRCP	Visakhapatnam East
+AP-1059	Kola Guruvulu	Andhra Pradesh	YSRCP	Visakhapatnam South
+AP-1060	Chokkakula Venkata Rao	Andhra Pradesh	YSRCP	Visakhapatnam North
+AP-1061	Dadi Ratnakar	Andhra Pradesh	YSRCP	Visakhapatnam West
+AP-1062	Kidari Sarveswara Rao	Andhra Pradesh	YSRCP	Araku Valley
+AP-1063	Siveri Soma	Andhra Pradesh	TDP	Araku Valley
+AP-1064	Goddeti Demudu	Andhra Pradesh	CPI	Paderu
+AP-1065	Konathala Raghunath	Andhra Pradesh	YSRCP	Anakapalle
+AP-1066	Gandi Babji	Andhra Pradesh	YSRCP	Pendurthi
+AP-1067	Pragada Nageswara Rao	Andhra Pradesh	YSRCP	Elamanchili
+AP-1068	Changala Venkata Rao	Andhra Pradesh	YSRCP	Payakaraopeta
+AP-1069	Varapula Subbarao	Andhra Pradesh	YSRCP	Prathipadu
+AP-1070	P. S. Satyanarayana Murthy	Andhra Pradesh	TDP	Prathipadu
+AP-1071	Thota Subbarao Naidu	Andhra Pradesh	YSRCP	Peddapuram
+AP-1072	D. Chandrasekhara Reddy	Andhra Pradesh	YSRCP	Kakinada City
+AP-1073	G. V. Sai Srinivasa Rao	Andhra Pradesh	YSRCP	Mummidivaram
+AP-1074	Pulaparthy Narayana Murthy	Andhra Pradesh	TDP	Gannavaram (SC)
+AP-1075	Girajala Venkata Swamy Naidu	Andhra Pradesh	YSRCP	Mandapeta
+AP-1076	Jakkampudi Vijaya Lakshmi	Andhra Pradesh	YSRCP	Rajanagaram
+AP-1077	Akula Satyanarayana	Andhra Pradesh	BJP	Rajahmundry City
+AP-1078	Bommana Raj Kumar	Andhra Pradesh	YSRCP	Rajahmundry City
+AP-1079	Seethamsetti Venkateswara Rao	Andhra Pradesh	TDP	Rampachodavaram (ST)
+AP-1080	S. Rajiv Krishna	Andhra Pradesh	YSRCP	Nidadavole
+AP-1081	Bandaru Madhava Naidu	Andhra Pradesh	TDP	Narasapuram
+AP-1082	Kothapalli Subbarayudu	Andhra Pradesh	YSRCP	Narasapuram
+AP-1083	Pathapati Sarraju	Andhra Pradesh	YSRCP	Undi
+AP-1084	Cheerla Radha Krishna	Andhra Pradesh	YSRCP	Tanuku
+AP-1085	Pydikondala Manikyala Rao	Andhra Pradesh	BJP	Tadepalligudem
+AP-1086	T. P. G. Satyanarayana	Andhra Pradesh	YSRCP	Tadepalligudem
+AP-1087	Badeti Kota Rama Rao	Andhra Pradesh	TDP	Eluru
+AP-1088	Modiyam Srinivasa Rao	Andhra Pradesh	TDP	Polavaram (ST)
+AP-1089	Peethala Sujatha	Andhra Pradesh	TDP	Chintalapudi (SC)
+AP-1090	Burla Devi Priya	Andhra Pradesh	YSRCP	Chintalapudi (SC)
+AP-1091	Dutta Ramachandra Rao	Andhra Pradesh	YSRCP	Gannavaram (Krishna)
+AP-1092	Raavi Venkateswara Rao	Andhra Pradesh	TDP	Gudivada
+AP-1093	Rama Prasad Uppala	Andhra Pradesh	YSRCP	Kaikalur
+AP-1094	Kagitha Venkat Rao	Andhra Pradesh	TDP	Pedana
+AP-1095	Buragadda Vedavyas	Andhra Pradesh	YSRCP	Pedana
+AP-1096	Perni Venkataramaiah	Andhra Pradesh	YSRCP	Machilipatnam
+AP-1097	Varla Ramaiah	Andhra Pradesh	TDP	Nominated by Governor
+AP-1098	Kukkala Vidyasagar	Andhra Pradesh	YSRCP	Penamaluru
+AP-1099	Jaleel Khan	Andhra Pradesh	YSRCP	Vijayawada West
+AP-1100	Punuru Gowtham Redd	Andhra Pradesh	YSRCP	Vijayawada Central
+AP-1101	Vangaveeti Radha Krishna	Andhra Pradesh	YSRCP	Vijayawada East
+AP-1102	Tangirala Prabhakara Rao	Andhra Pradesh	TDP	Nandigama (SC)
+AP-1103	Heni Christina Kathera	Andhra Pradesh	YSRCP	Tadikonda (SC)
+AP-1104	Ganji Chiranjeevi	Andhra Pradesh	TDP	Mangalagiri
+AP-1105	Raavi Venkata Ramana	Andhra Pradesh	YSRCP	Ponnur
+AP-1106	Ravela Kishore Babu	Andhra Pradesh	TDP	Prathipadu (Guntur) (SC)
+AP-1107	Lella Appi Reddy	Andhra Pradesh	YSRCP	Nominated by Governor
+AP-1108	Marri Rajasekhar	Andhra Pradesh	YSRCP	Chilakaluripet
+AP-1109	Nalabothu Venkata Rao	Andhra Pradesh	BJP	Narasaraopet
+AP-1110	Nannapaneni Sudha	Andhra Pradesh	YSRCP	Vinukonda
+AP-1111	Janga Krishna Murthy	Andhra Pradesh	YSRCP	Gurazala
+AP-1112	Kommareddy Chalama Reddy	Andhra Pradesh	TDP	Macherla
+AP-1113	David Raju Palaparthi	Andhra Pradesh	YSRCP	Yerragondapalem (SC)
+AP-1114	Gottipati Bharath Kumar	Andhra Pradesh	YSRCP	Parchur
+AP-1115	Pothula Suneetha	Andhra Pradesh	TDP	Chirala
+AP-1116	Divi Siva Ram	Andhra Pradesh	TDP	Kandukur
+AP-1117	Jupudi Prabhakara Rao	Andhra Pradesh	YSRCP	Kondapi (SC)
+AP-1118	Janke Venkata Reddy	Andhra Pradesh	YSRCP	Markapuram
+AP-1119	Burra Madhu Sudhan Yadav	Andhra Pradesh	YSRCP	Kanigiri
+AP-1120	Beeda Masthan Rao	Andhra Pradesh	TDP	
+AP-1121	Guturu Murali Kanna Babu	Andhra Pradesh	TDP	Atmakur
+AP-1122	M. Sridhara Krishna Reddy	Andhra Pradesh	TDP	Nellore City
+AP-1123	Sannapureddy Suresh Reddy	Andhra Pradesh	BJP	Nellore Rural
+AP-1124	Bathala Radha Jyothsna Latha	Andhra Pradesh	TDP	Gudur (SC)
+AP-1125	Kommi Lakshmaiah Naidu	Andhra Pradesh	YSRCP	Venkatagiri
+AP-1126	P. Chandra Sekhar Reddy	Andhra Pradesh	IND	Teachers: Prakasam–Nellore–Chittoor
+AP-1127	Thiriveedi Jayaramulu	Andhra Pradesh	YSRCP	Badvel (SC)
+AP-1128	N. D. Vijaya Jyothi	Andhra Pradesh	TDP	Badvel (SC)
+AP-1129	Durgaprasad Rao Sudha	Andhra Pradesh	TDP	Kadapa
+AP-1130	Obili Subbaramaiah	Andhra Pradesh	TDP	Kodur (SC)
+AP-1131	Nandyala Varada Rajulu Reddy	Andhra Pradesh	TDP	Proddatur
+AP-1132	Bhuma Shobha Nagi Reddy	Andhra Pradesh	YSRCP	Allagadda
+AP-1133	Gangula Prabhakara Reddy	Andhra Pradesh	TDP	Allagadda
+AP-1134	Isaiah Yakkaladevi	Andhra Pradesh	YSRCP	Nandikotkur (SC)
+AP-1135	Labbi Venkata Swamy	Andhra Pradesh	TDP	Nandikotkur (SC)
+AP-1136	S. V. Mohan Reddy	Andhra Pradesh	YSRCP	Kurnool
+AP-1137	T G Venkatesh	Andhra Pradesh	BJP	
+AP-1138	Silpa Mohan Reddy	Andhra Pradesh	TDP	Nandyal
+AP-1139	K. E. Krishnamurthy	Andhra Pradesh	TDP	Pattikonda
+AP-1140	Kotla Hari Chakrapani Reddy	Andhra Pradesh	YSRCP	Pattikonda
+AP-1141	M. Mani Gandhi	Andhra Pradesh	YSRCP	Kodumur (SC)
+AP-1142	Madharapu Renuka	Andhra Pradesh	BJP	Kodumur (SC)
+AP-1143	K. Jagan Mohan Reddy	Andhra Pradesh	YSRCP	Yemmiganur
+AP-1144	Y. Venkatarami Reddy	Andhra Pradesh	YSRCP	Guntakal
+AP-1145	J. C. Prabhakar Reddy	Andhra Pradesh	TDP	Tadpatri
+AP-1146	V. R. Rami Reddy	Andhra Pradesh	YSRCP	Tadpatri
+AP-1147	B. Yamini Bala	Andhra Pradesh	TDP	Singanamala (SC)
+AP-1148	B. Gurunatha Reddy	Andhra Pradesh	YSRCP	Anantapur Urban
+AP-1149	Hanumantharaya Chowdary	Andhra Pradesh	TDP	Kalyandurg
+AP-1150	Boya Thippe Swamy	Andhra Pradesh	YSRCP	Kalyandurg
+AP-1151	B. Naveen Nischal	Andhra Pradesh	YSRCP	Hindupur
+AP-1152	C. Somasekhara Reddy	Andhra Pradesh	YSRCP	Puttaparthi
+AP-1153	Attar Chand Basha	Andhra Pradesh	YSRCP	Kadiri
+AP-1154	A. V. Praveen Kumar Reddy	Andhra Pradesh	YSRCP	Thamballapalle
+AP-1155	D. Thippa Reddy	Andhra Pradesh	YSRCP	Madanapalle
+AP-1156	C. Narasimha Reddy	Andhra Pradesh	BJP	Madanapalle
+AP-1157	M. Venkataramana Raju	Andhra Pradesh	TDP	Punganur
+AP-1158	Galla Aruna Kumari	Andhra Pradesh	TDP	Chandragiri
+AP-1159	M. Venkataramana	Andhra Pradesh	TDP	Tirupati
+AP-1160	Bojjala Gopala Krishna Reddy	Andhra Pradesh	TDP	Srikalahasti
+AP-1161	Talari Aditya	Andhra Pradesh	TDP	Satyavedu (SC)
+AP-1162	G. M. Krishnama Naidu	Andhra Pradesh	TDP	Nagari
+AP-1163	Kuthuhalam Gummadi	Andhra Pradesh	TDP	Gangadhara Nellore (SC)
+AP-1164	R. V. Subash Chandra Bose	Andhra Pradesh	TDP	Palamaner
+AP-1165	Krishna Chandra Mouli	Andhra Pradesh	YSRCP	Kuppam
+TG-1166	Dr. Naresh Jadhav	Telangana	INC	Adilabad
+TG-1167	G. Vivekanand	Telangana	INC	Peddapalli
+TG-1168	Madhu Goud Yaskhi	Telangana	INC	Nizamabad
+TG-1169	Shravan Reddy	Telangana	INC	Medak
+TG-1170	Bandaru Dattatreya	Telangana	BJP	Secunderabad
+TG-1171	K. Vishweshwar Reddy	Telangana	BRS (TRS)	Chevella
+TG-1172	P. Kartik Reddy	Telangana	INC	Chevella
+TG-1173	A. P. Jithender Reddy	Telangana	BRS (TRS)	Mahabubnagar
+TG-1174	Jaipal Reddy	Telangana	INC	Mahabubnagar
+TG-1175	Nandi Yellaiah	Telangana	INC	Nagarkurnool
+TG-1176	Manda Jagannath	Telangana	BRS (TRS)	Nagarkurnool
+TG-1177	Gutha Sukender Reddy	Telangana	INC	Elected by Members of the Legislative Assembly
+TG-1178	Tera Chinnapa Reddy	Telangana	TDP	Nalgonda
+TG-1179	K. Raj Gopal Reddy	Telangana	INC	Bhongir
+TG-1180	Siricilla Rajaiah	Telangana	INC	Warangal
+TG-1181	Sitaram Naik	Telangana	BRS (TRS)	Mahabubabad
+TG-1182	P. Srinivasa Reddy	Telangana	YSRCP	Khammam
+AP-1183	Gummadi Sandhya Rani	Andhra Pradesh	TDP	Araku
+AP-1184	Ravu Venkata Swetha	Andhra Pradesh	YSRCP	Vizianagaram
+AP-1185	Kambhampati Hari Babu	Andhra Pradesh	BJP	Visakhapatnam
+AP-1186	Y. S. Vijayamma	Andhra Pradesh	YSRCP	Visakhapatnam
+AP-1187	Pandula Ravindra Babu	Andhra Pradesh	TDP	Amalapuram
+AP-1188	Pinipe Viswarupu	Andhra Pradesh	YSRCP	Amalapuram
+AP-1189	Murali Mohan	Andhra Pradesh	TDP	Rajahmundry
+AP-1190	Boddu Chowdary	Andhra Pradesh	YSRCP	Rajahmundry
+AP-1191	Gokaraju Ganga Raju	Andhra Pradesh	BJP	Narasapuram
+AP-1192	Vanka Ravindranath	Andhra Pradesh	YSRCP	Narasapuram
+AP-1193	Thota Chandra Sekhar	Andhra Pradesh	YSRCP	Eluru
+AP-1194	Koneru Rajendra Prasad	Andhra Pradesh	YSRCP	Vijayawada
+AP-1195	Alla Ayodhya Rami Reddy	Andhra Pradesh	YSRCP	
+AP-1196	Varikuti Amruthapani	Andhra Pradesh	YSRCP	Bapatla
+AP-1197	Y. V. Subba Reddy	Andhra Pradesh	YSRCP	
+AP-1198	S. P. Y. Reddy	Andhra Pradesh	YSRCP	Nandyal
+AP-1199	B. T. Naidu	Andhra Pradesh	TDP	Kurnool
+AP-1200	J. C. Diwakar Reddy	Andhra Pradesh	TDP	Anantapur
+AP-1201	Reddeppagari S. Reddy	Andhra Pradesh	TDP	Kadapa
+AP-1202	Mekapati Rajamohan Reddy	Andhra Pradesh	YSRCP	Nellore
+AP-1203	Karumanchi Jayaram	Andhra Pradesh	BJP	Tirupati
+AP-1204	G. Samanyakiran	Andhra Pradesh	YSRCP	Chittoor
+TG-1205	Chilumula Shankar	Telangana	INC	Bellampalli (SC)
+TG-1206	Pendram Gopi	Telangana	BRS (TRS)	Asifabad (ST)
+TG-1207	Rathod Suman	Telangana	TDP	Khanapur (ST)
+TG-1208	Ajmeera Hari Naik	Telangana	INC	Khanapur (ST)
+TG-1209	Chilkuri Ramchandra Reddy	Telangana	INC	Adilabad
+TG-1210	Samudrala Venugopal Chary	Telangana	TDP	Mudhole
+TG-1211	Aleti Annapurna Devi	Telangana	TDP	Armur
+TG-1212	S. Savithri	Telangana	INC	Jukkal (SC)
+TG-1213	B. Janardhan Goud	Telangana	INC	Yellareddy
+TG-1214	Endela Lakshminarayana	Telangana	BJP	Nizamabad Urban
+TG-1215	M. Venkateshwara Rao	Telangana	TDP	Nizamabad Rural
+TG-1216	Shanigaram Srinivas Reddy	Telangana	INC	Balkonda
+TG-1217	L. Ramana	Telangana	TDP	Jagtial
+TG-1218	Kausika Harinath	Telangana	PRP	Ramagundam
+TG-1219	Mukunda Reddy Geetla	Telangana	INC	Peddapalle
+TG-1220	C. Lakshmi Narasimha Rao	Telangana	INC	Karimnagar
+TG-1221	Gunukonda Babu	Telangana	INC	Choppadandi (SC)
+TG-1222	Voraganti Anand	Telangana	BRS (TRS)	Manakondur (SC)
+TG-1223	V. Krishna Mohan Rao	Telangana	INC	Huzurabad
+TG-1224	V. Lakshmikantha Rao	Telangana	BRS (TRS)	
+TG-1225	Anjaiah Byri	Telangana	INC	Siddipet
+TG-1226	P. Shashidhar Reddy	Telangana	INC	Medak
+TG-1227	M. Vijayapal Reddy	Telangana	PRP	Narayankhed
+TG-1228	Chilumula Krishna Reddy	Telangana	CPI	Narsapur
+TG-1229	Y. Narotham	Telangana	TDP	Zahirabad (SC)
+TG-1230	T. Nandeshwar Goud	Telangana	INC	Patancheru
+TG-1231	Tumkunta Narsa Reddy	Telangana	INC	Gajwel
+TG-1232	Kichannagari Laxma Reddy	Telangana	INC	Medchal
+TG-1233	Nakka Prabhakar Goud	Telangana	TDP	Medchal
+TG-1234	A. Rajender	Telangana	INC	Malkajgiri
+TG-1235	Jaya Prakash Narayana	Telangana	LSP	Kukatpally
+TG-1236	Vaddepalli Narsing Rao	Telangana	INC	Kukatpally
+TG-1237	B. Raji Reddy	Telangana	INC	Uppal
+TG-1238	M. Yadagiri Reddy	Telangana	BRS (TRS)	Uppal
+TG-1239	S. V. Krishna Prasad	Telangana	TDP	L. B. Nagar
+TG-1240	Bikshapathi Yadav	Telangana	INC	Serilingampally
+TG-1241	Movva Satyanarayana	Telangana	TDP	Serilingampally
+TG-1242	A. Chandrasekhar	Telangana	BRS (TRS)	Vicarabad (SC)
+TG-1243	Malkud Ramesh	Telangana	INC	Tandur
+TG-1244	T. Manemma	Telangana	INC	Musheerabad
+TG-1245	Mohammed Fareeduddin	Telangana	INC	Amberpet
+TG-1246	Vijaya Rama Rao	Telangana	TDP	Khairatabad
+TG-1247	Mohammed Saleem	Telangana	TDP	Jubilee Hills
+TG-1248	Md. Virasat Rasool Khan	Telangana	AIMIM	Nampally
+TG-1249	Mohammed Muqteda Khan	Telangana	AIMIM	Karwan
+TG-1250	Devara Karunakar	Telangana	BJP	Karwan
+TG-1251	Ali Bin Ibrahim Masqati	Telangana	TDP	Charminar
+TG-1252	Hamza Bin Omer Al Jabri	Telangana	MBT	Yakutpura
+TG-1253	Mir Ahmed Ali	Telangana	CPI	Bahadurpura
+TG-1254	Jayasudha	Telangana	INC	Secunderabad
+TG-1255	P. Shankar Rao	Telangana	INC	Secunderabad Cantt. (SC)
+TG-1256	Sugappa	Telangana	INC	Narayanpet
+TG-1257	N. Rajeshwar Reddy	Telangana	IND	Mahbubnagar
+TG-1258	Syed Ibrahim	Telangana	BRS (TRS)	Mahbubnagar
+TG-1259	M. Chandra Shekar	Telangana	TDP	Jadcherla
+TG-1260	Seetha Dayakar Reddy	Telangana	TDP	Devarkadra
+TG-1261	Swarna Sudhakar	Telangana	INC	Devarkadra
+TG-1262	K. Dhayakar Reddy	Telangana	TDP	Makthal
+TG-1263	Ravula Chandra Sekar Reddy	Telangana	TDP	Wanaparthy
+TG-1264	Prasanna Kumar	Telangana	TDP	Alampur (SC)
+TG-1265	Yadma Kista Reddy	Telangana	INC	Kalwakurthy
+TG-1266	C. Jagadeeswar Rao	Telangana	TDP	Kollapur
+TG-1267	Julakanti Ranga Reddy	Telangana	CPI(M)	Miryalaguda
+TG-1268	Gangadhar Tirunagaru	Telangana	INC	Miryalaguda
+TG-1269	G. Jagadish Reddy	Telangana	BRS (TRS)	Huzurnagar
+TG-1270	Vanepally Chander Rao	Telangana	TDP	Kodad
+TG-1271	Mahaboob Jani	Telangana	INC	Kodad
+TG-1272	P. Chandrasekhar Reddy	Telangana	BRS (TRS)	Suryapet
+TG-1273	Nandyala Narsimha Reddy	Telangana	CPI(M)	Nalgonda
+TG-1274	Vujjini Yadagiri Rao	Telangana	CPI	Munugode
+TG-1275	Palvai Govardhan Reddy	Telangana	INC	Munugode
+TG-1276	Uma Madhava Reddy	Telangana	TDP	Bhongir
+TG-1277	Mamidi Sarvaiah	Telangana	CPI(M)	Nakrekal (SC)
+TG-1278	Motkupalli Narasimhulu	Telangana	TDP	Thungathurthi (SC)
+TG-1279	Gudipati Narsaiah	Telangana	INC	Thungathurthi (SC)
+TG-1280	Kallem Yadagiri Reddy	Telangana	BRS (TRS)	Alair
+TG-1281	Bikshapathy Moluguri	Telangana	BRS (TRS)	Parkal
+TG-1282	Kondapalli Dayasagar Rao	Telangana	INC	Warangal West
+TG-1283	Abbaiah Vooke	Telangana	TDP	Yellandu (ST)
+TG-1284	Tammineni Veerabhadram	Telangana	CPI(M)	Palair
+TG-1285	Banoth Chandravathi	Telangana	CPI	Wyra (ST)
+TG-1286	B. Ramachandra Nayak	Telangana	INC	Wyra (ST)
+TG-1287	Chandrasekhar Sambhani	Telangana	INC	Sathupalli (SC)
+TG-1288	Mithrasena Vaggela	Telangana	INC	Aswaraopeta (ST)
+TG-1289	Payam Venkaiah	Telangana	CPI(M)	Aswaraopeta (ST)
+TG-1290	Kunja Satyavathi	Telangana	INC	Bhadrachalam (ST)
+AP-1291	Juttu Jagannaikulu	Andhra Pradesh	INC	Palasa
+AP-1292	Revatipathi Korla	Andhra Pradesh	INC	Tekkali
+AP-1293	A. Suryanarayana Gunda	Andhra Pradesh	TDP	Srikakulam
+AP-1294	Boddepalli Satyavathi	Andhra Pradesh	INC	Amadalavalasa
+AP-1295	Meesala Neelakantam	Andhra Pradesh	INC	Etcherla
+AP-1296	Nayana S. Reddy	Andhra Pradesh	TDP	Etcherla
+AP-1297	Baggu Lakshmana Rao	Andhra Pradesh	TDP	Narasannapeta
+AP-1298	Nimmaka Sugreevulu	Andhra Pradesh	INC	Palakonda (ST)
+AP-1299	Nimmaka Gopalarao	Andhra Pradesh	TDP	Palakonda (ST)
+AP-1300	J. T . R. V. Vara Thodaramala	Andhra Pradesh	INC	Kurupam (ST)
+AP-1301	Nimmaka Jayaraju	Andhra Pradesh	PRP	Kurupam (ST)
+AP-1302	Savarapu Jayamani	Andhra Pradesh	INC	Parvathipuram (SC)
+AP-1303	Gadde Baburao	Andhra Pradesh	TDP	Cheepurupalli
+AP-1304	Aruna Padala	Andhra Pradesh	TDP	Gajapathinagaram
+AP-1305	Appalanaidu Baddukonda	Andhra Pradesh	INC	Nellimarla
+AP-1306	A. K. Venkata Joginaidu	Andhra Pradesh	INC	Srungavarapukota
+AP-1307	N. R. Anjaneya Raju	Andhra Pradesh	TDP	Bhimili
+AP-1308	Thynala Vijaya Kumar	Andhra Pradesh	INC	Visakhapatnam North
+AP-1309	Shirin Rahman Shaik	Andhra Pradesh	PRP	Visakhapatnam North
+AP-1310	Malla Vijaya Prasad	Andhra Pradesh	INC	Visakhapatnam West
+AP-1311	Chinthalapudi Venkataramaiah	Andhra Pradesh	PRP	Gajuwaka
+AP-1312	A. Rama Murthy Naidu	Andhra Pradesh	INC	Madugula
+AP-1313	Vanjangi Kanthamma	Andhra Pradesh	INC	Araku Valley (ST)
+AP-1314	Pasupuleti Balaraju	Andhra Pradesh	INC	Paderu (ST)
+AP-1315	G. Venkata Nageswara Rao	Andhra Pradesh	PRP	Elamanchili
+AP-1316	Bolem Muthyala Papa	Andhra Pradesh	INC	Narsipatnam
+AP-1317	V. V. Krishnam Raju Sriraja	Andhra Pradesh	INC	Tuni
+AP-1318	N. Venkateswara Rao	Andhra Pradesh	INC	Kakinada Rural
+AP-1319	Pantam Gandhi Mohan	Andhra Pradesh	PRP	Peddapuram
+AP-1320	Boddu Bhaskara Ramarao	Andhra Pradesh	TDP	Peddapuram
+AP-1321	Nallamilli Seshareddy	Andhra Pradesh	INC	Anaparthy
+AP-1322	Gollala Mamidada Reddy	Andhra Pradesh	PRP	Anaparthy
+AP-1323	Bandana Hari	Andhra Pradesh	PRP	Kakinada City
+AP-1324	N. Srinivasa Raju	Andhra Pradesh	TDP	Mummidivaram
+AP-1325	Chinta Krishna Murthy	Andhra Pradesh	PRP	Amalapuram (SC)
+AP-1326	N. Krishna Mallik	Andhra Pradesh	PRP	Razole (SC)
+AP-1327	Pamula Rajeswari Devi	Andhra Pradesh	INC	Gannavaram (SC)
+AP-1328	Chowdary Vvss	Andhra Pradesh	PRP	Mandapeta
+AP-1329	Chandana Ramesh	Andhra Pradesh	TDP	Rajahmundry Rural
+AP-1330	Ravanam Swami Naidu	Andhra Pradesh	PRP	Rajahmundry Rural
+AP-1331	K. V. Satyanarayana Reddy	Andhra Pradesh	INC	Rampachodavaram (ST)
+AP-1332	Chinnam Babu Ramesh	Andhra Pradesh	TDP	Rampachodavaram (ST)
+AP-1333	T. V. Rama Rao	Andhra Pradesh	TDP	Kovvur (SC)
+AP-1334	Koyye Moshenu Raju	Andhra Pradesh	YSRCP	Nominated by Governor
+AP-1335	Karri Radha Krishna Reddy	Andhra Pradesh	TDP	Achanta
+AP-1336	Bangaru Usha Rani	Andhra Pradesh	INC	Palakollu
+AP-1337	Konidela Chiranjeevi	Andhra Pradesh	PRP	Palakollu
+AP-1338	Pulaparthy Ramanjaneyulu	Andhra Pradesh	INC	Bhimavaram
+AP-1339	Y. T. Raja	Andhra Pradesh	TDP	Tanuku
+AP-1340	E. V. Madhusudhanarao	Andhra Pradesh	PRP	Tadepalligudem
+AP-1341	Vatti Vasant Kumar	Andhra Pradesh	INC	Unguturu
+AP-1342	Ganni Laxmi Kantam	Andhra Pradesh	TDP	Unguturu
+AP-1343	Kothari Ramachandra Rao	Andhra Pradesh	INC	Denduluru
+AP-1344	Usha Tigiripalli	Andhra Pradesh	INC	Gopalapuram (SC)
+AP-1345	Punem Singanna Dora	Andhra Pradesh	TDP	Polavaram (ST)
+AP-1346	Maddala Rajesh Kumar	Andhra Pradesh	INC	Chintalapudi (SC)
+AP-1347	Dirisam Padma Jyothi	Andhra Pradesh	INC	Tiruvuru (SC)
+AP-1348	Chinnam Rama Kotaiah	Andhra Pradesh	TDP	Nuzvid
+AP-1349	D. V. Bala Vardhana Rao	Andhra Pradesh	TDP	Gannavaram (Krishna)
+AP-1350	P. Venkateswara Rao	Andhra Pradesh	INC	Gudivada
+AP-1351	Ambati Brahmanaiah	Andhra Pradesh	TDP	Avanigadda
+AP-1352	D. Y. Das	Andhra Pradesh	INC	Pamarru (SC)
+AP-1353	C. Venkateswara Rao	Andhra Pradesh	TDP	Penamaluru
+AP-1354	Mallika Begum	Andhra Pradesh	INC	Vijayawada West
+AP-1355	Vangaveeti Radhakrishna	Andhra Pradesh	PRP	Vijayawada Central
+AP-1356	Yalamanchili Ravi	Andhra Pradesh	PRP	Vijayawada East
+AP-1357	Devineni Nehru	Andhra Pradesh	INC	Vijayawada East
+AP-1358	Appasani Sandeep	Andhra Pradesh	INC	Mylavaram
+AP-1359	Velupla Parameswara Rao	Andhra Pradesh	INC	Nandigama (SC)
+AP-1360	Noorjahan	Andhra Pradesh	INC	Pedakurapadu
+AP-1361	Kandru Kamala	Andhra Pradesh	INC	Mangalagiri
+AP-1362	Tammisetty Janaki Devi	Andhra Pradesh	PRP	Mangalagiri
+AP-1363	Marupudi Leeladhara Rao	Andhra Pradesh	INC	Ponnuru
+AP-1364	Gade Venkata Reddy	Andhra Pradesh	INC	Bapatla
+AP-1365	Chirala Govardhana Reddy	Andhra Pradesh	TDP	Bapatla
+AP-1366	Kanna Lakshminarayana	Andhra Pradesh	INC	Guntur West
+AP-1367	Chukkapalli Ramesh	Andhra Pradesh	TDP	Guntur West
+AP-1368	Mastan Vali	Andhra Pradesh	INC	Guntur East
+AP-1369	Shaik Showkat	Andhra Pradesh	TDP	Guntur East
+AP-1370	Kasu Venkata Krishna Reddy	Andhra Pradesh	INC	Narasaraopet
+AP-1371	Yarram Venkateswarareddy	Andhra Pradesh	INC	Sattenapalle
+AP-1372	Nimmakayala Raja Narayana	Andhra Pradesh	TDP	Sattenapalle
+AP-1373	Narendra Nath Chebrolu	Andhra Pradesh	INC	Vinukonda
+AP-1374	Ala Venkateswarlu	Andhra Pradesh	INC	Gurajala
+AP-1375	Mannam Venkata Ramana	Andhra Pradesh	TDP	Darsi
+AP-1376	Gottipati Narasimha Rao	Andhra Pradesh	TDP	Parchur
+AP-1377	Janjanam Srinivasarao	Andhra Pradesh	TDP	Chirala
+AP-1378	Jala Anjaiah	Andhra Pradesh	CPI(M)	Santhanuthalapadu (SC)
+AP-1379	Edara Hari Babu	Andhra Pradesh	TDP	Ongole
+AP-1380	Gurrala Venkata Seshu	Andhra Pradesh	INC	Kondapi
+AP-1381	Kunduru Pedda Kondareddy	Andhra Pradesh	INC	Markapuram
+AP-1382	Byraboina Chandrasekhar	Andhra Pradesh	INC	Giddalur
+AP-1383	S. Madhu Sudhana Rao	Andhra Pradesh	IND	Kanigiri
+AP-1384	K. Vishnuvardhan Reddy	Andhra Pradesh	INC	Kavali
+AP-1385	Anam Vivekananda Reddy	Andhra Pradesh	INC	Nellore Rural
+AP-1386	Anam Venkata Ramana Reddy	Andhra Pradesh	PRP	Nellore Rural
+AP-1387	Panabaka Krishnaiah	Andhra Pradesh	INC	Gudur (SC)
+AP-1388	Vinnamala Saraswathi	Andhra Pradesh	INC	Sullurpeta (SC)
+AP-1389	Nedurumalli Rajyalakshmi	Andhra Pradesh	INC	Venkatagiri
+AP-1390	Kambam Vijaya Rami Reddy	Andhra Pradesh	TDP	Udayagiri
+AP-1391	P. M. Kamalamma	Andhra Pradesh	INC	Badvel (SC)
+AP-1392	Lakkineni Chennaiah	Andhra Pradesh	TDP	Badvel (SC)
+AP-1393	K. Madan Mohan Reddy	Andhra Pradesh	TDP	Rajampet
+AP-1394	Ahamadullah Mohammad Syed	Andhra Pradesh	INC	Kadapa
+AP-1395	Kandula Sivananda Reddy	Andhra Pradesh	TDP	Kadapa
+AP-1396	Ajay Babu Benjimin	Andhra Pradesh	TDP	Kodur (SC)
+AP-1397	Sugavasi Palakondrayudu	Andhra Pradesh	TDP	Rayachoti
+AP-1398	Y. S. Rajasekhara Reddy	Andhra Pradesh	INC	Pulivendla
+AP-1399	Gandluru Veera Siva Reddy	Andhra Pradesh	INC	Kamalapuram
+AP-1400	Lingaareddy Mallela	Andhra Pradesh	TDP	Proddatur
+AP-1401	D. L Ravindra Reddy	Andhra Pradesh	INC	Mydukur
+AP-1402	Raghuramireddy Settipalli	Andhra Pradesh	TDP	Mydukur
+AP-1403	Gangula Prathap Reddy	Andhra Pradesh	INC	Allagadda
+AP-1404	Earasu Prathap Reddy	Andhra Pradesh	INC	Srisailam
+AP-1405	Chimme Bitchanna	Andhra Pradesh	TDP	Nandikotkur (SC)
+AP-1406	M. Abdul Gafoor	Andhra Pradesh	CPI(M)	Kurnool
+AP-1407	Byreddy Rajasekhar Reddy	Andhra Pradesh	TDP	Panyam
+AP-1408	Challa Rama Krsihna Reddy	Andhra Pradesh	INC	Banaganapalle
+AP-1409	K. E. Prabhakar	Andhra Pradesh	TDP	Pattikonda
+AP-1410	S. V. Chandra Mohan Reddy	Andhra Pradesh	INC	Pattikonda
+AP-1411	Parigela Murali Krishna	Andhra Pradesh	INC	Kodumur (SC)
+AP-1412	B. V. Mohan Reddy	Andhra Pradesh	TDP	Yemmiganur
+AP-1413	Dalavai Ramaiah	Andhra Pradesh	INC	Mantralayam
+AP-1414	Patil Neeraja Reddy	Andhra Pradesh	INC	Alur
+AP-1415	Kotrike Madhusudan Gupta	Andhra Pradesh	INC	Guntakal
+AP-1416	Sainath Goud Ramagowni	Andhra Pradesh	TDP	Guntakal
+AP-1417	Peram Nagi Reddy	Andhra Pradesh	TDP	Tadpatri
+AP-1418	Sake Sailajanath	Andhra Pradesh	INC	Singanamala (SC)
+AP-1419	Pamidi Shamanthakamani	Andhra Pradesh	TDP	Singanamala (SC)
+AP-1420	Mahalakshmi Sreenivasulu	Andhra Pradesh	TDP	Anantapur Urban
+AP-1421	Raghu Veera Reddy	Andhra Pradesh	INC	Kalyandurg
+AP-1422	K. Sudhakar	Andhra Pradesh	INC	Madakasira (SC)
+AP-1423	P. Abdul Ghani	Andhra Pradesh	TDP	Hindupur
+AP-1424	K. T. Sreedhar	Andhra Pradesh	INC	Penukonda
+AP-1425	Kadapala Mohan Reddy	Andhra Pradesh	INC	Puttaparthi
+AP-1426	G. Suryanarayana	Andhra Pradesh	IND	Dharmavaram
+AP-1427	Battala Venkataramana	Andhra Pradesh	INC	Kadiri
+AP-1428	Nallari Kiran Kumar Reddy	Andhra Pradesh	INC	Pileru
+AP-1429	Imtiyaz Ahmed Shaik	Andhra Pradesh	TDP	Pileru
+AP-1430	M. Shajahan Basha	Andhra Pradesh	INC	Madanapalle
+AP-1431	R. Krishna Sagar Reddy	Andhra Pradesh	TDP	Madanapalle
+AP-1432	Roja Selvamani	Andhra Pradesh	TDP	Chandragiri
+AP-1433	S. C. V. Naidu	Andhra Pradesh	INC	Srikalahasti
+AP-1434	H. Hemalatha	Andhra Pradesh	TDP	Satyavedu (SC)
+AP-1435	Chenga Reddy Reddyvari	Andhra Pradesh	INC	Nagari
+AP-1436	Gummadi Kuthuhalamma	Andhra Pradesh	INC	Gangadhara Nellore (SC)
+AP-1437	Gandhi	Andhra Pradesh	TDP	Gangadhara Nellore (SC)
+AP-1438	C. K. Jayachandra Reddy	Andhra Pradesh	INC	Chittoor
+AP-1439	P. Ravi	Andhra Pradesh	INC	Puthalapattu (SC)
+AP-1440	R. Reddeppa Reddy	Andhra Pradesh	INC	Palamaner
+AP-1441	M. Subramanyam Reddy	Andhra Pradesh	INC	Kuppam
+AP-1442	Agarwal Naresh Kumar	Andhra Pradesh	INC	Ichchapuram
+AP-1443	Yakambari Dakkata	Andhra Pradesh	TDP	Ichchapuram
+AP-1444	Juttu Jagannayakulu	Andhra Pradesh	INC	Sompeta
+AP-1445	Appayya Dora Hanumanthu	Andhra Pradesh	INC	Tekkali
+AP-1446	L. L. Naidu	Andhra Pradesh	TDP	Tekkali
+AP-1447	Duvvada Vani	Andhra Pradesh	INC	Harishchandrapuram
+AP-1448	Kalamata Mohana Rao	Andhra Pradesh	TDP	Pathapatnam
+AP-1449	Gorle Haribabu Naidu	Andhra Pradesh	INC	Pathapatnam
+AP-1450	Gomango Janni Minathi	Andhra Pradesh	INC	Kothuru (ST)
+AP-1451	Nimmaka Gopala Rao	Andhra Pradesh	TDP	Kothuru (ST)
+AP-1452	Kolaka Lakshmana Murthy	Andhra Pradesh	CPI(M)	Naguru (ST)
+AP-1453	Satrucharla Vijaya Rama Raju	Andhra Pradesh	INC	Parvathipuram
+AP-1454	Dwarapureddy Jagadeeswara Rao	Andhra Pradesh	TDP	Parvathipuram
+AP-1455	Tentu Jaya Prakash	Andhra Pradesh	TDP	Therlam
+AP-1456	Vasi Reddy Varada Rama Rao	Andhra Pradesh	INC	Therlam
+AP-1457	Palavalasa Raja Sekharam	Andhra Pradesh	INC	Vunukuru
+AP-1458	Tompala Rajababu	Andhra Pradesh	INC	Palakonda (SC)
+AP-1459	K. Prathibha Bharathi	Andhra Pradesh	TDP	Etcherla (SC)
+AP-1460	Narayana Appala Naidu Vangapandu	Andhra Pradesh	INC	Gajapathinagaram
+AP-1461	Penumatsa Sambasiva Raju	Andhra Pradesh	INC	Sathivada
+AP-1462	Potnuru Suryanarayana	Andhra Pradesh	TDP	Sathivada
+AP-1463	Pathivada Narayana Swami Naidu	Andhra Pradesh	TDP	Bhogapuram
+AP-1464	Kommuru Appala Swamy	Andhra Pradesh	INC	Bhogapuram
+AP-1465	Seetharamu Karri	Andhra Pradesh	INC	Bheemunipatnam
+AP-1466	D. P. A. N. Raju Rajasagi	Andhra Pradesh	TDP	Bheemunipatnam
+AP-1467	Dronamraju Satyanarayana	Andhra Pradesh	INC	Visakhapatnam-I
+AP-1468	Rangaraju Saripalli	Andhra Pradesh	INC	Visakhapatnam-II
+AP-1469	Palla Simhachalam	Andhra Pradesh	TDP	Visakhapatnam-II
+AP-1470	Tippala Gurumurthy Reddy	Andhra Pradesh	INC	Pendurthi
+AP-1471	Gudivada Nagamani	Andhra Pradesh	TDP	Pendurthi
+AP-1472	Pudi Mangapathirao	Andhra Pradesh	INC	Uttarapalli
+AP-1473	Kolla Appalanaidu	Andhra Pradesh	TDP	Uttarapalli
+AP-1474	D. Khumba Ravibabu	Andhra Pradesh	INC	Srungavarapukota (ST)
+AP-1475	Hymavathi Devi Sobha	Andhra Pradesh	TDP	Srungavarapukota (ST)
+AP-1476	Lake Rajarao	Andhra Pradesh	BSP	Paderu (ST)
+AP-1477	Samida Ravi Sankar	Andhra Pradesh	IND	Paderu (ST)
+AP-1478	Reddy Satyanarayana	Andhra Pradesh	TDP	Madugula
+AP-1479	Balireddy Satya Rao	Andhra Pradesh	INC	Chodavaram
+AP-1480	Dadi Veerabhadra Rao	Andhra Pradesh	TDP	Anakapalli
+AP-1481	Gantela Sumana	Andhra Pradesh	IND	Payakaraopet (SC)
+AP-1482	Datla Venkata Suryanarayanaraju	Andhra Pradesh	IND	Narsipatnam
+AP-1483	Pallala Venkataramana Reddy	Andhra Pradesh	INC	Yellavaram (ST)
+AP-1484	Chitturi Ravindra	Andhra Pradesh	INC	Burugupudi
+AP-1485	Annapurna Pendurthi	Andhra Pradesh	TDP	Burugupudi
+AP-1486	Routhu Suryaprakasa Rao	Andhra Pradesh	INC	Rajahmundry
+AP-1487	Jakkampudi Rammohana Rao	Andhra Pradesh	INC	Kadiam
+AP-1488	Somu Veeraju	Andhra Pradesh	BJP	Kadiam
+AP-1489	Thota Gopala Krishna	Andhra Pradesh	INC	Peddapuram
+AP-1490	Bapanamma Parvatha	Andhra Pradesh	TDP	Prathipadu (East Godavari)
+AP-1491	Koppana Venkata Chandra Mohanrao	Andhra Pradesh	INC	Pithapuram
+AP-1492	Anisetti Bulliabbai Reddy	Andhra Pradesh	INC	Sampara
+AP-1493	Guthula Venkata Satyavani	Andhra Pradesh	TDP	Sampara
+AP-1494	Mutta Gopalakrishna	Andhra Pradesh	INC	Kakinada
+AP-1495	Dommeti Venkateswarulu	Andhra Pradesh	INC	Tallarevu
+AP-1496	Chikkala Ramachandra Rao	Andhra Pradesh	TDP	Tallarevu
+AP-1497	Tetali Ramareddy	Andhra Pradesh	INC	Anaparthy
+AP-1498	Nellamilli Moola Reddy	Andhra Pradesh	TDP	Anaparthy
+AP-1499	Bikkina Krishnarjuna Chowdary	Andhra Pradesh	INC	Alamuru
+AP-1500	Vegulla Jogeswara Rao	Andhra Pradesh	TDP	Alamuru
+AP-1501	Chelli Seshakumari	Andhra Pradesh	TDP	Mummidivaram (SC)
+AP-1502	Gollapalli Suryarao	Andhra Pradesh	INC	Allavaram (SC)
+AP-1503	Pandu Swarupa Rani	Andhra Pradesh	TDP	Allavaram (SC)
+AP-1504	Kudupudi Chittabbai	Andhra Pradesh	IND	Amalapuram
+AP-1505	Metla Satyanarayana Rao	Andhra Pradesh	TDP	Amalapuram
+AP-1506	Ayyaji Vema Manepalli	Andhra Pradesh	BJP	Nagaram (SC)
+AP-1507	Alluri Krishnam Raju	Andhra Pradesh	INC	Razole
+AP-1508	Alluri Venkata Suryanarayana Raju (Pedababu)	Andhra Pradesh	TDP	Razole
+AP-1509	Ch. Satyanarayana Murthy	Andhra Pradesh	TDP	Palacole
+AP-1510	Gunnam Nagababu	Andhra Pradesh	INC	Palacole
+AP-1511	Chellem Anand Prakash	Andhra Pradesh	INC	Achanta (SC)
+AP-1512	Penmetsa Venkata Narasimharaju	Andhra Pradesh	TDP	Bhimavaram
+AP-1513	Kalidindi Ramachandra Raju	Andhra Pradesh	TDP	Undi
+AP-1514	Kunapareddy Veera Raghavendra Rao	Andhra Pradesh	TDP	Penugonda
+AP-1515	Chitturi Bapineedu	Andhra Pradesh	INC	Tanuku
+AP-1516	Cherukuwada Sri Ranganatha Raju	Andhra Pradesh	INC	Attili
+AP-1517	Dandu Sivarama Raju	Andhra Pradesh	TDP	Attili
+AP-1518	Pasala Kanaka Sundara Rao	Andhra Pradesh	TDP	Tadepalligudem
+AP-1519	Immanni Rajeswari	Andhra Pradesh	TDP	Ungutur
+AP-1520	Garapati Sambasiva Rao	Andhra Pradesh	TDP	Dendulur
+AP-1521	Maradani Ranga Rao	Andhra Pradesh	TDP	Eluru
+AP-1522	Maddala Suneeta	Andhra Pradesh	INC	Gopalpuram (SC)
+AP-1523	Koppaka Abbulu	Andhra Pradesh	TDP	Gopalpuram (SC)
+AP-1524	Pendyala Venkata Krishna Rao	Andhra Pradesh	TDP	Kovvur
+AP-1525	G. S. Rao	Andhra Pradesh	INC	Kovvur
+AP-1526	Sunnam Bujji	Andhra Pradesh	TDP	Polavaram (ST)
+AP-1527	Ganta Murali Ramakrishna	Andhra Pradesh	INC	Chintalapudi
+AP-1528	Kotagiri Vidyadhara Rao	Andhra Pradesh	TDP	Chintalapudi
+AP-1529	Nettem Sriraghuram	Andhra Pradesh	TDP	Jaggayyapet
+AP-1530	Vasantha Nageswara Rao	Andhra Pradesh	INC	Nandigama
+AP-1531	Shaik Nasar Vali	Andhra Pradesh	CPI	Vijayawada West
+AP-1532	M. K. Baig	Andhra Pradesh	TDP	Vijayawada West
+AP-1533	Yeleswarapu Naga Kanaka Jagan Mohan Raju	Andhra Pradesh	BJP	Vijayawada East
+AP-1534	Devineni Rajasekhar (Nehru)	Andhra Pradesh	INC	Kankipadu
+AP-1535	Chanamolu Venkata Rao	Andhra Pradesh	INC	Mylavaram
+AP-1536	Vadde Sobhanadreeswara Rao	Andhra Pradesh	TDP	Mylavaram
+AP-1537	Koneru Ranga Rao	Andhra Pradesh	INC	Tiruvuru (SC)
+AP-1538	Kotagiri Hanumantha Rao	Andhra Pradesh	TDP	Nuzvid
+AP-1539	Chalasani Venkateswara Rao	Andhra Pradesh	TDP	Vuyyur
+AP-1540	Eswar Kumar Katari	Andhra Pradesh	INC	Gudivada
+AP-1541	Pinnamaneni Venkateswara Rao	Andhra Pradesh	INC	Mudinepalli
+AP-1542	Yerneni Sitadevi	Andhra Pradesh	TDP	Mudinepalli
+AP-1543	Yerneni Raja Ramachandar	Andhra Pradesh	INC	Kaikalur
+AP-1544	Kammili Vital Rao	Andhra Pradesh	TDP	Kaikalur
+AP-1545	Buragadda Veda Vyas	Andhra Pradesh	INC	Malleswaram
+AP-1546	Kagitha Venkata Rao	Andhra Pradesh	TDP	Malleswaram
+AP-1547	Nandakuditi Narasimha Rao	Andhra Pradesh	TDP	Bandar
+AP-1548	Paturu Ramaiah	Andhra Pradesh	CPI(M)	Nidumolu (SC)
+AP-1549	Buragadda Ramesh Naidu	Andhra Pradesh	TDP	Avanigadda
+AP-1550	Mopidevi Venkata Ramana Rao	Andhra Pradesh	INC	Kuchinapudi
+AP-1551	Kesana Sankara Rao	Andhra Pradesh	TDP	Kuchinapudi
+AP-1552	Devineni Mallikharjuna Rao	Andhra Pradesh	INC	Repalle
+AP-1553	Mummaneni Venkatasubbaiah	Andhra Pradesh	TDP	Repalle
+AP-1554	Satishpaul Raj	Andhra Pradesh	INC	Vemuru
+AP-1555	Gudibandi Venkata Reddy	Andhra Pradesh	INC	Duggirala
+AP-1556	Chandu Sambasiva Rao	Andhra Pradesh	TDP	Duggirala
+AP-1557	Gogineni Uma	Andhra Pradesh	TDP	Tenali
+AP-1558	Mannava Raja Kishore	Andhra Pradesh	INC	Ponnur
+AP-1559	Manthena Anantha Varma	Andhra Pradesh	TDP	Bapatla
+AP-1560	Ravi Venkata Ramana	Andhra Pradesh	INC	Prathipadu (Guntur)
+AP-1561	Makineni Pedarattaiah	Andhra Pradesh	TDP	Prathipadu (Guntur)
+AP-1562	Shaik Subani	Andhra Pradesh	INC	Guntur-I
+AP-1563	S. M. Ziauddin	Andhra Pradesh	TDP	Guntur-I
+AP-1564	Tadisetti Venkat Rao	Andhra Pradesh	INC	Guntur-II
+AP-1565	T. V. Rao	Andhra Pradesh	TDP	Guntur-II
+AP-1566	Murugudu Hanumantha Rao	Andhra Pradesh	YSRCP	Local Authorities: Guntur
+AP-1567	Thammisetty Janaki Devi	Andhra Pradesh	BJP	Mangalagiri
+AP-1568	J. R. Pushpa Raju	Andhra Pradesh	TDP	Tadikonda (SC)
+AP-1569	Veeram Venkateswara Reddy	Andhra Pradesh	INC	Sattenapalli
+AP-1570	Kallam Anji Reddy	Andhra Pradesh	TDP	Sattenapalli
+AP-1571	Doppalapudi Ravathi Rosaiah	Andhra Pradesh	TDP	Pedakurapadu
+AP-1572	Pinelli Lakshma Reddy	Andhra Pradesh	INC	Macherla
+AP-1573	Makkena Mallikarjuna Rao	Andhra Pradesh	INC	Vinukonda
+AP-1574	Gonuguntla Leelavathi	Andhra Pradesh	TDP	Vinukonda
+AP-1575	Marri Rajashekar	Andhra Pradesh	IND	Chilakaluripet
+AP-1576	Konijeti Rosaiah	Andhra Pradesh	INC	Chirala
+AP-1577	Paleti Rama Rao	Andhra Pradesh	TDP	Chirala
+AP-1578	Jagarlamudi Raghava Rao	Andhra Pradesh	INC	Addanki
+AP-1579	Dara Sambaiah	Andhra Pradesh	INC	Santhanuthalapadu (SC)
+AP-1580	Erigineni Thirupathi Naidu	Andhra Pradesh	INC	Kanigiri
+AP-1581	Mukku Kasi Reddy	Andhra Pradesh	TDP	Kanigiri
+AP-1582	Damacharla Anjaneyulu	Andhra Pradesh	TDP	Kondepi
+AP-1583	Vudumula Srinivasulu Reddy	Andhra Pradesh	INC	Cumbum
+AP-1584	Chegireddy Linga Reddy	Andhra Pradesh	TDP	Cumbum
+AP-1585	Buchepalli Subba Reddy	Andhra Pradesh	IND	Darsi
+AP-1586	Kunduru Pedda Konda Reddy	Andhra Pradesh	INC	Markapur
+AP-1587	Pagadala Ramaiah	Andhra Pradesh	INC	Giddalur
+AP-1588	Pidathala Sai Kalpana Reddy	Andhra Pradesh	TDP	Giddalur
+AP-1589	Kambham Vijayarami Reddy	Andhra Pradesh	TDP	Udayagiri
+AP-1590	Magunta Parvathamma	Andhra Pradesh	INC	Kavali
+AP-1591	Madala Janakiram	Andhra Pradesh	TDP	Kavali
+AP-1592	Katamreddy Vishnuvardhan Reddy	Andhra Pradesh	INC	Allur
+AP-1593	Nallapareddy Prasannakumar Reddy	Andhra Pradesh	TDP	Kovur
+AP-1594	Yellasiri Srinivasulu Reddy	Andhra Pradesh	TDP	Rapur
+AP-1595	Sannapareddy Suresh Reddy	Andhra Pradesh	BJP	Nellore
+AP-1596	Patra Prakasa Rao	Andhra Pradesh	INC	Gudur (SC)
+AP-1597	Vukkala Rajeswaramma	Andhra Pradesh	TDP	Gudur (SC)
+AP-1598	Nelavala Subramanyam	Andhra Pradesh	INC	Sulurpet (SC)
+AP-1599	Parasa Venkata Ratnaiah	Andhra Pradesh	TDP	Sulurpet (SC)
+AP-1600	Nedurumalli Rajalakshmi	Andhra Pradesh	INC	Venkatagiri
+AP-1601	Velugoti Bhaskar Sai Krishna Yachendra	Andhra Pradesh	TDP	Venkatagiri
+AP-1602	Kandari Sankar Reddy	Andhra Pradesh	TDP	Puttur
+AP-1603	O. Chandramma	Andhra Pradesh	TDP	Vepanjeri (SC)
+AP-1604	L. Lalitha Kumari	Andhra Pradesh	TDP	Palmaner (SC)
+AP-1605	R. Reddappa Reddy	Andhra Pradesh	INC	Punganur
+AP-1606	Gangarapu Ramdas Chowdary	Andhra Pradesh	IND	Madanpalle
+AP-1607	Kadapa Prabhakar Reddy	Andhra Pradesh	INC	Thamballapalle
+AP-1608	Challapalle Narshimha Reddy	Andhra Pradesh	BJP	Thamballapalle
+AP-1609	G. V. Sreenatha Reddy	Andhra Pradesh	TDP	Pileru
+AP-1610	E. Ramanadham Naidu	Andhra Pradesh	TDP	Chandragiri
+AP-1611	N. V. Prasad	Andhra Pradesh	TDP	Tirupathi
+AP-1612	Gunti Venkateswara Prasad	Andhra Pradesh	INC	Kodur (SC)
+AP-1613	Yerrathota Jayamma	Andhra Pradesh	TDP	Kodur (SC)
+AP-1614	Konduru Prabhavatamma	Andhra Pradesh	INC	Rajampet
+AP-1615	Pasupuleti Brahmaiah	Andhra Pradesh	TDP	Rajampet
+AP-1616	Sugavasi Palakondarayudu	Andhra Pradesh	TDP	Rayachoti
+AP-1617	Minnamreddy Sreelatha	Andhra Pradesh	INC	Rayachoti
+AP-1618	Gadikota Mohan Reddy	Andhra Pradesh	INC	Lakkireddipalli
+AP-1619	Reddeppagari Ramesh Kumar Reddy	Andhra Pradesh	TDP	Lakkireddipalli
+AP-1620	Ahamadulla Mohammad Syed	Andhra Pradesh	INC	Cuddapa
+AP-1621	Devasani Chinna Govinda Reddy	Andhra Pradesh	YSRCP	Elected by Members of the Legislative Assembly
+AP-1622	Konireddy Vijayamma	Andhra Pradesh	TDP	Badvel
+AP-1623	Nandyala Varadarajulu Reddy	Andhra Pradesh	INC	Proddatur
+AP-1624	Ponapureddy Rama Subba Reddy	Andhra Pradesh	TDP	Jammalamadugu
+AP-1625	Putha Narsimha Reddy	Andhra Pradesh	INC	Kamalapuram
+AP-1626	S. V. Satish Kumar Reddy	Andhra Pradesh	TDP	Pulivendla
+AP-1627	Jonna Ramaiah	Andhra Pradesh	INC	Kadiri
+AP-1628	Pamudurthi Ravindra Reddy	Andhra Pradesh	INC	Gorantla
+AP-1629	Kistappa Nimmala	Andhra Pradesh	TDP	Gorantla
+AP-1630	P. Ranganayakulu	Andhra Pradesh	TDP	Hindupur
+AP-1631	Y. T. Prabhakar Reddy	Andhra Pradesh	TDP	Madakasira
+AP-1632	Paritala Ravindra	Andhra Pradesh	TDP	Penukonda
+AP-1633	Gangula Bhanumati	Andhra Pradesh	INC	Penukonda
+AP-1634	B. C. Govindappa	Andhra Pradesh	TDP	Kalyandrug (SC)
+AP-1635	Sugepalli Umadevi	Andhra Pradesh	INC	Kalyandrug (SC)
+AP-1636	Patil Venugopal Reddy	Andhra Pradesh	INC	Rayadrug
+AP-1637	Y. Vishweswara Reddy	Andhra Pradesh	CPI(ML)L	Uravakonda
+AP-1638	N. Neelavathi	Andhra Pradesh	INC	Gooty
+AP-1639	K. C. Narayana	Andhra Pradesh	TDP	Gooty
+AP-1640	B. Narayana Reddy	Andhra Pradesh	INC	Anantapur
+AP-1641	K. M. Rahamthullah	Andhra Pradesh	TDP	Anantapur
+AP-1642	Gonuguntla Jayalakshmamma	Andhra Pradesh	TDP	Dhamavaram
+AP-1643	G. Nagi Reddy	Andhra Pradesh	CPI	Dhamavaram
+AP-1644	Kethireddy Suryapratapa Reddy	Andhra Pradesh	TDP	Tadpatri
+AP-1645	Mulunti Mareppa	Andhra Pradesh	INC	Alur (SC)
+AP-1646	Masala Padmaja	Andhra Pradesh	TDP	Alur (SC)
+AP-1647	G. Krishnamma	Andhra Pradesh	TDP	Adoni
+AP-1648	M. Sikhamani	Andhra Pradesh	INC	Kodumur (SC)
+AP-1649	Akepogu Prabhakar Rao	Andhra Pradesh	TDP	Kodumur (SC)
+AP-1650	Pateelu Neeraja Reddy	Andhra Pradesh	IND	Pattikonda
+AP-1651	Kambalapadu Ediga Prabhakar	Andhra Pradesh	TDP	Dhone
+AP-1652	Challa Ramakrishna Reddy	Andhra Pradesh	INC	Koilkuntla
+AP-1653	Yarrabothula Venkata Reddy	Andhra Pradesh	TDP	Koilkuntla
+AP-1654	Bijjam Parthasarathi Reddy	Andhra Pradesh	TDP	Panyam
+AP-1655	Erasu Prathap Reddy	Andhra Pradesh	INC	Atmakur (Kurnool)
+AP-1656	Budda Sailaja	Andhra Pradesh	TDP	Atmakur (Kurnool)
+TG-1657	P. Ramulu	Telangana	TDP	Achampet (SC)
+TG-1658	Thalloju Achari	Telangana	BJP	Kalwakurthy
+TG-1659	Bakkani Narasimhulu	Telangana	TDP	Shadnagar (SC)
+TG-1660	Charlakola Laxma Reddy	Telangana	BRS (TRS)	Jadcherla
+TG-1661	Puli Veeranna	Telangana	IND	Mahbubnagar
+TG-1662	P. Chandra Sekhar	Telangana	TDP	Mahbubnagar
+TG-1663	Kandoor Lavanya	Telangana	TDP	Wanaparthy
+TG-1664	Katikaneni Madhusudhana Rao	Telangana	TDP	Kollapur
+TG-1665	Challa Venkatrami Reddy	Telangana	BRS (TRS)	Elected by Members of the Legislative Assembly
+TG-1666	Vavilala Suneetha	Telangana	TDP	Alampur
+TG-1667	Ghattu Bheemudu	Telangana	TDP	Gadwal
+TG-1668	Salguti Swarna Sudhakar	Telangana	INC	Amarchinta
+TG-1669	K. Dayakar Reddy	Telangana	TDP	Amarchinta
+TG-1670	Chittem Narsi Reddy	Telangana	INC	Makthal
+TG-1671	Nagurao Namaji	Telangana	TDP	Makthal
+TG-1672	N. M. Anuradha	Telangana	TDP	Kodangal
+TG-1673	A. Chandra Shekar	Telangana	BRS (TRS)	Vicarabad (SC)
+TG-1674	Begari Madhura Veni	Telangana	TDP	Vicarabad (SC)
+TG-1675	Kumtom Ram Reddy	Telangana	Other	Pargi
+TG-1676	Sama Bhoopal Reddy	Telangana	TDP	Chevella
+TG-1677	Masku Narasimha	Telangana	CPI(M)	Ibrahimpatnam (SC)
+TG-1678	Narra Ravi Kumar	Telangana	TDP	Ibrahimpatnam (SC)
+TG-1679	Nayani Narasimha Reddy	Telangana	BRS (TRS)	Musheerabad
+TG-1680	Govind Giri	Telangana	BRS (TRS)	Himayatnagar
+TG-1681	S. Rajeshwar	Telangana	TDP	Sanathnagar
+TG-1682	P. Janardhan Reddy	Telangana	INC	Khairatabad
+TG-1683	Ravula Anjaiah	Telangana	BRS (TRS)	Secunderabad Cantt. (SC)
+TG-1684	Mohammed Abdul Muneem Haji Sait	Telangana	AIMIM	Asafnagar
+TG-1685	M. Mukesh	Telangana	INC	Maharajgunj
+TG-1686	Mohammed Muqtada Khan	Telangana	AIMIM	Karwan
+TG-1687	Mohammed Abdul Gani	Telangana	MBT	Yakutpura
+TG-1688	Tayyaba Tasleem	Telangana	TDP	Charminar
+TG-1689	Devender Goud	Telangana	TDP	Medchal
+TG-1690	Komma Reddy Surender Reddy	Telangana	BRS (TRS)	Medchal
+TG-1691	Jilla Srinivas	Telangana	TDP	Siddipet
+TG-1692	D. Durgaiah	Telangana	TDP	Gajwel (SC)
+TG-1693	K. Satyanarayana	Telangana	BJP	Sangareddy
+TG-1694	Chengal Baganna	Telangana	TDP	Zahirabad
+TG-1695	Kranam Umadevi	Telangana	TDP	Medak
+TG-1696	Mynampally Vani	Telangana	TDP	Ramayampet
+TG-1697	Vasanth Reddy	Telangana	TDP	Balkonda
+TG-1698	Sanigaram Santosh Reddy	Telangana	BRS (TRS)	Armur
+TG-1699	Vuppunoothula Muralidhar Goud	Telangana	BJP	Kamareddy
+TG-1700	Soudagar Gangaram	Telangana	INC	Jukkal (SC)
+TG-1701	Hanmanth Sindhe	Telangana	TDP	Jukkal (SC)
+TG-1702	Abdul Khader	Telangana	TDP	Bodhan
+TG-1703	D. Srinivas	Telangana	INC	Nizamabad
+TG-1704	Satish Pawar	Telangana	TDP	Nizamabad
+TG-1705	Gaddam Ganga Reddy	Telangana	BRS (TRS)	Dichpalli
+TG-1706	Mandava Venkateshwara Rao	Telangana	TDP	Dichpalli
+TG-1707	Narayan Rao	Telangana	BRS (TRS)	Mudhole
+TG-1708	Mashettiwwar Jagadish	Telangana	BJP	Mudhole
+TG-1709	V. Satyanarayan Goud	Telangana	TDP	Nirmal
+TG-1710	Godam Nagesh	Telangana	TDP	Boath (ST)
+TG-1711	Chilukuri Ramchander Reddy	Telangana	INC	Adilabad
+TG-1712	Ajmeera Govind Naik	Telangana	BRS (TRS)	Khanapur (ST)
+TG-1713	Amurajula Sridevi	Telangana	TDP	Asifabad (SC)
+TG-1714	Gone Hanumantha Rao	Telangana	TDP	Luxettipet
+TG-1715	Palavi Rajya Lakshmi	Telangana	TDP	Sirpur
+TG-1716	Boda Janardhan	Telangana	TDP	Chennur (SC)
+TG-1717	Birudu Rajamallu	Telangana	JP	Peddapalle
+TG-1718	Malem Mallesham	Telangana	TDP	Mydaram (SC)
+TG-1719	E. Peddi Reddy	Telangana	TDP	Huzurabad
+TG-1720	Muddasani Damodar Reddy	Telangana	TDP	Kamalapur
+TG-1721	Bomma Venkateshwar	Telangana	IND	Indurthi
+TG-1722	Meneni Satyanarayana	Telangana	INC	Karimnagar
+TG-1723	Gandra Nalini	Telangana	TDP	Karimnagar
+TG-1724	Sana Maruthi	Telangana	TDP	Choppadandi
+TG-1725	Koduri Satyanarayana Goudu	Telangana	INC	Choppadandi
+TG-1726	Juvvadi Rathnakar Rao	Telangana	INC	Buggaram
+TG-1727	Shikari Vishwanatham	Telangana	TDP	Buggaram
+TG-1728	Kommoreddi Ramulu	Telangana	JP	Metpalli
+TG-1729	Chennamaneni Rajeshwara Rao	Telangana	TDP	Sircilla
+TG-1730	Regulapati Papa Rao	Telangana	BRS (TRS)	Sircilla
+TG-1731	Lingaiah Kashipet	Telangana	BRS (TRS)	Narella (SC)
+TG-1732	Mandala Sriramulu	Telangana	TDP	Cheriyal
+TG-1733	Adaboina Basava Reddy	Telangana	TDP	Jangaon
+TG-1734	Dugyala Srinivasa Rao	Telangana	BRS (TRS)	Chennur
+TG-1735	Nemarugommula Sudhakar Rao	Telangana	TDP	Chennur
+TG-1736	Daramsoth Redya Naik	Telangana	INC	Dornakal
+TG-1737	Banoth Jayanth Nath	Telangana	TDP	Dornakal
+TG-1738	Vem Narender Reddy	Telangana	INC	
+TG-1739	Jannareddy Bharath Chand Reddy	Telangana	JP	Mahbubabad
+TG-1740	Kammampati Laxma Reddy	Telangana	BRS (TRS)	Narsampet
+TG-1741	Gundu Sudha Rani	Telangana	TDP	Warangal
+TG-1742	Mandadi Satyanarayana Reddy	Telangana	BRS (TRS)	Hanamkonda
+TG-1743	Dasyam Vinaya Bhasskar	Telangana	IND	Hanamkonda
+TG-1744	Gujjula Premendar Reddy	Telangana	BJP	Shyampet
+TG-1745	Bandari Shara Rani	Telangana	BRS (TRS)	Parkal (SC)
+TG-1746	Danasari Anasuya (Seethakka)	Telangana	TDP	Mulug (ST)
+TG-1747	Sode Ramaiah	Telangana	TDP	Bhadrachalam (ST)
+TG-1748	Thati Venkateswarulu	Telangana	TDP	Burgampahad (ST)
+TG-1749	Koneru Nageswara Rao	Telangana	TDP	Kothagudem
+TG-1750	Katta Venkata Narasaiah	Telangana	CPI(M)	Madhira
+TG-1751	Kondabala Koteswara Rao	Telangana	INC	Madhira
+TG-1752	Sambhani Chandrasheker	Telangana	INC	Palair (SC)
+TG-1753	Balasani Laxminarayana	Telangana	TDP	Khammam
+TG-1754	Ramreddy Venkata Reddy	Telangana	INC	Shujatnagar
+TG-1755	Potla Madhavi	Telangana	TDP	Shujatnagar
+TG-1756	Gummadi Narasaiah	Telangana	IND	Yellandu (ST)
+TG-1757	Kalpanabai Malothu	Telangana	TDP	Yellandu (ST)
+TG-1758	Sankineni Venkateshwar Rao	Telangana	TDP	Tungaturthi
+TG-1759	Vedas Venkaiah	Telangana	INC	Suryapet (SC)
+TG-1760	Palavai Rajani Kumari	Telangana	TDP	Suryapet (SC)
+TG-1761	Venepalli Chander Rao	Telangana	TDP	Kodad
+TG-1762	Julakanti Ranga Rao	Telangana	CPI(M)	Miryalguda
+TG-1763	Poreddy Chandrashekar Reddy	Telangana	TDP	Miryalguda
+TG-1764	Gundeboina Ram Murthy Yadav	Telangana	TDP	Chalakurthi
+TG-1765	Katikam Sathaiah Goud	Telangana	TDP	Nakrekal
+TG-1766	Uppunuthula Purushottam Reddy	Telangana	INC	Ramannapet
+TG-1767	Dasari Mallesham	Telangana	BJP	Ramannapet
+TG-1768	Kududula Nagesh	Telangana	BRS (TRS)	Alair (SC)
+TG-1769	Ale Narendra	Telangana	BRS (TRS)	Bhongir
+TG-1770	Palla Venkat Reddy	Telangana	CPI	Mungode
+TG-1771	Chiluveru Kashinath	Telangana	TDP	Mungode
+TG-1772	Vadthya Shakru Naik	Telangana	TDP	Deverkonda (ST)
+AP-1773	Bommi Israel	Andhra Pradesh	YSRCP	Elected by Members of the Legislative Assembly
+AP-1774	Isaac Basha	Andhra Pradesh	YSRCP	Elected by Members of the Legislative Assembly
+AP-1775	Palavalasa Vikranth	Andhra Pradesh	YSRCP	Elected by Members of the Legislative Assembly
+AP-1776	Mohammed Ruhulla	Andhra Pradesh	YSRCP	Elected by Members of the Legislative Assembly
+AP-1777	Kavali Greeshma	Andhra Pradesh	TDP	Elected by Members of the Legislative Assembly
+AP-1778	Beedha Ravichandra	Andhra Pradesh	TDP	Elected by Members of the Legislative Assembly
+AP-1779	Bendula Thirumala Naidu	Andhra Pradesh	TDP	Elected by Members of the Legislative Assembly
+AP-1780	Panchumarthi Anuradha	Andhra Pradesh	TDP	Elected by Members of the Legislative Assembly
+AP-1781	Chennamsetty Ramachandraiah	Andhra Pradesh	TDP	Elected by Members of the Legislative Assembly
+AP-1782	Konidela Nagendra Rao	Andhra Pradesh	JSP	Elected by Members of the Legislative Assembly
+AP-1783	Pidugu Hariprasad	Andhra Pradesh	JSP	Elected by Members of the Legislative Assembly
+AP-1784	Somu Veerraju	Andhra Pradesh	BJP	Elected by Members of the Legislative Assembly
+AP-1785	Cipai Subramanyam	Andhra Pradesh	YSRCP	Local Authorities: Chitoor
+AP-1786	Kudupudi Suryanarayana Rao	Andhra Pradesh	YSRCP	Local Authorities: East Godavari
+AP-1787	Alampur Madhusudhan	Andhra Pradesh	YSRCP	Local Authorities: Kurnool
+AP-1788	Narthu Ramarao	Andhra Pradesh	YSRCP	Local Authorities: Srikakulam
+AP-1789	Meriga Muralidhar	Andhra Pradesh	YSRCP	Local Authorities: Nellore
+AP-1790	Kavuru Srinivasa Rao	Andhra Pradesh	YSRCP	Local Authorities: West Godavari
+AP-1791	Vanka Raveendranath	Andhra Pradesh	YSRCP	Local Authorities: West Godavari
+AP-1792	Sanipalli Mangamma	Andhra Pradesh	YSRCP	Local Authorities: Anantapur
+AP-1793	Yellareddygari Sivarami Reddy	Andhra Pradesh	YSRCP	Local Authorities: Anantapur
+AP-1794	K. R. J. Bharath	Andhra Pradesh	YSRCP	Local Authorities: Chitoor
+AP-1795	Ananta Satya Udaya Bhaskar	Andhra Pradesh	YSRCP	Local Authorities: East Godavari
+AP-1796	Ummareddy Venkateswarlu	Andhra Pradesh	YSRCP	Local Authorities: Guntur
+AP-1797	Monditoka Arunkumar	Andhra Pradesh	YSRCP	Local Authorities: Krishna
+AP-1798	Talasila Raghuram	Andhra Pradesh	YSRCP	Local Authorities: Krishna
+AP-1799	Tumati Madhava Rao	Andhra Pradesh	YSRCP	Local Authorities: Prakasam
+AP-1800	Varudu Kalyani	Andhra Pradesh	YSRCP	Local Authorities: Visakhapatnam
+AP-1801	Indukuri Raghu Raju	Andhra Pradesh	YSRCP	Local Authorities: Vizianagaram
+AP-1802	Vepada Chiranjeevi Rao	Andhra Pradesh	TDP	Graduates: Srikakulam–Vizianagaram–Visakhapatnam
+AP-1803	Kancharla Srikanth	Andhra Pradesh	TDP	Graduates: Prakasam–Nellore–Chittoor
+AP-1804	B. Rama Gopal Reddy	Andhra Pradesh	TDP	Graduates: Kadapa–Anantapur–Kurnool
+AP-1805	Perabathula Rajasekharam	Andhra Pradesh	TDP	Graduates: East Godavari–West Godavari
+AP-1806	M. V. Rama Chandra Reddy	Andhra Pradesh	IND	Teachers: Kadapa–Anantapur–Kurnool
+AP-1807	Borra Gopi Murthy	Andhra Pradesh	IND	Teachers: East Godavari–West Godavari
+AP-1808	Tamatam Kalpalatha	Andhra Pradesh	IND	Teachers: Krishna–Guntur
+AP-1809	Gade Srinivasulu Naidu	Andhra Pradesh	IND	Teachers: Srikakulam–Vizianagaram–Visakhapatnam
+AP-1810	Kumbha Ravibabu	Andhra Pradesh	YSRCP	Nominated by Governor
+AP-1811	Rajagolla Ramesh Yadav	Andhra Pradesh	YSRCP	Nominated by Governor
+AP-1812	Vadde Dalavayi Ramadevi	Andhra Pradesh	TDP	Nominated by Governor
+TG-1813	Dasoju Sravan Kumar	Telangana	BRS (TRS)	Elected by Members of the Legislative Assembly
+TG-1814	Kurumaiahgari Naveen Kumar	Telangana	BRS (TRS)	Elected by Members of the Legislative Assembly
+TG-1815	Deshapathi Srinivas	Telangana	BRS (TRS)	Elected by Members of the Legislative Assembly
+TG-1816	Banda Prakash	Telangana	BRS (TRS)	Elected by Members of the Legislative Assembly
+TG-1817	Parupati Venkatrama Reddy	Telangana	BRS (TRS)	Elected by Members of the Legislative Assembly
+TG-1818	Thakkellapally Ravindar Rao	Telangana	BRS (TRS)	Elected by Members of the Legislative Assembly
+TG-1819	Vijaya Shanthi Moturi	Telangana	INC	Elected by Members of the Legislative Assembly
+TG-1820	Kethavath Shankar Naik	Telangana	INC	Elected by Members of the Legislative Assembly
+TG-1821	Bomma Mahesh Kumar Goud	Telangana	INC	Elected by Members of the Legislative Assembly
+TG-1822	Balmoor Venkat Narsing Rao	Telangana	INC	Elected by Members of the Legislative Assembly
+TG-1823	Nellikanti Satyam	Telangana	CPI	Elected by Members of the Legislative Assembly
+TG-1824	L. Ramana	Telangana	BRS (TRS)	Local Authorities: Karimnagar
+TG-1825	Vanteri Yadav Reddy	Telangana	BRS (TRS)	Local Authorities: Medak
+TG-1826	Sunkari Raju	Telangana	BRS (TRS)	Local Authorities: Ranga Reddy
+TG-1827	Naveen Kumar Reddy	Telangana	BRS (TRS)	Local Authorities: Mahbubnagar
+TG-1828	Kuchukulla Damodar Reddy	Telangana	INC	Local Authorities: Mahbubnagar
+TG-1829	Tata Madhusudhan	Telangana	BRS (TRS)	Local Authorities: Khammam
+TG-1830	Pochampally Srinivas Reddy	Telangana	BRS (TRS)	Local Authorities: Warangal
+TG-1831	Mankena Koti Reddy	Telangana	BRS (TRS)	Local Authorities: Nalgonda
+TG-1832	Mirza Riyaz Ul Hassan Effendi	Telangana	AIMIM	Local Authorities: Hyderabad
+TG-1833	Mirza Rahmat Baig	Telangana	AIMIM	Local Authorities: Hyderabad
+TG-1834	Teenmar Mallanna	Telangana	Independent	Graduates: Warangal–Khammam–Nalgonda
+TG-1835	Surabhi Vani Devi	Telangana	BRS (TRS)	Graduates: Mahbubnagar–Ranga Reddy–Hyderabad
+TG-1836	Chinnamile Anji Reddy	Telangana	BJP	Graduates: Medak–Nizamabad–Adilabad–Karimnagar
+TG-1837	Pingili Sripal Reddy	Telangana	PRTU	Teachers: Warangal–Khammam–Nalgonda
+TG-1838	Malka Komaraiah	Telangana	BJP	Teachers: Medak–Nizamabad–Adilabad–Karimnagar
+TG-1839	A. Venkata Narayana Reddy	Telangana	BJP	Teachers: Mahbubnagar–Ranga Reddy–Hyderabad
+TG-1840	Mohammad Azharuddin	Telangana	INC	Nominated by Governor
+TG-1841	Boggarapu Dayanand	Telangana	INC	Nominated by Governor
+TG-1842	Goreti Venkanna	Telangana	BRS (TRS)	Nominated by Governor
+TG-1843	M. Kodandaram	Telangana	TJS	Nominated by Governor
+AP-1844	Bhashyam Rama Krishna	Andhra Pradesh	TDP	
+AP-1845	Sana Sathish	Andhra Pradesh	TDP	
+AP-1846	Vijay Chintakayala	Andhra Pradesh	TDP	
+AP-1847	Meda Raghunadha Reddy	Andhra Pradesh	YSRCP	
+AP-1848	S. Niranjan Reddy	Andhra Pradesh	YSRCP	
+AP-1849	R. Krishnaiah	Andhra Pradesh	BJP	
+AP-1850	Paka Venkata Satyanarayana	Andhra Pradesh	BJP	
+AP-1851	Lingamaneni Ramesh	Andhra Pradesh	JSP	
+AP-1852	Sana Sathish Babu	Andhra Pradesh	TDP	
+AP-1853	V. Vijayasai Reddy	Andhra Pradesh	YSRCP	
+AP-1854	Parimal Nathwani	Andhra Pradesh	YSRCP	
+AP-1855	C. M. Ramesh	Andhra Pradesh	BJP	
+AP-1856	Kanakamedala Ravindra Kumar	Andhra Pradesh	TDP	
+AP-1857	Suresh Prabhu	Andhra Pradesh	BJP	
+AP-1858	T. Subbarami Reddy	Andhra Pradesh	INC	
+AP-1859	Mohd. Ali Khan	Andhra Pradesh	INC	
+AP-1860	K. V. P. Ramachandra Rao	Andhra Pradesh	INC	
+AP-1861	Garikapati Mohan Rao	Andhra Pradesh	BJP	
+AP-1862	Thota Seetharama Lakshmi	Andhra Pradesh	TDP	
+AP-1863	K. Keshava Rao	Andhra Pradesh	BRS (TRS)	
+AP-1864	Chiranjeevi	Andhra Pradesh	INC	
+AP-1865	Renuka Chowdary	Andhra Pradesh	INC	
+AP-1866	Rapolu Ananda Bhaskar	Andhra Pradesh	INC	
+AP-1867	Devender Goud	Andhra Pradesh	TDP	
+TG-1868	Abhishek Singhvi	Telangana	INC	
+TG-1869	B. Parthasaradhi Reddy	Telangana	BRS (TRS)	
+TG-1870	D. Damodar Rao	Telangana	BRS (TRS)	
+TG-1871	Vaddiraju Ravichandra	Telangana	BRS (TRS)	
+TG-1872	K. Keshava Rao	Telangana	BRS (TRS)	
+TG-1873	B. Lingaiah Yadav	Telangana	BRS (TRS)	
+TG-1874	Joginapally Santosh Kumar	Telangana	BRS (TRS)	
+TG-1875	D. Srinivas	Telangana	BRS (TRS)	
+TG-1876	Garikapati Mohan Rao	Telangana	BJP	
+TG-1877	K. V. P. Ramachandra Rao	Telangana	INC	
+TG-1878	Rapolu Ananda Bhaskar	Telangana	INC	
+TG-1879	C. M. Ramesh	Telangana	TDP	

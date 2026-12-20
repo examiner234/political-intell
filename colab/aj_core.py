@@ -224,3 +224,123 @@ def structure_report(rows):
         c_desk["no desk code" if not r["desk_tag"] else "desk code"] += 1
     return {"shapes": c_shape, "sections": c_sec, "media": c_media, "scope": c_scope,
             "districts": c_dist, "desk_code": c_desk}
+
+
+# ---------------- Leader names in captions, headlines and slugs ----------------
+# Names are compared by their consonant skeleton, so the Telugu caption "పొంగులేటి" and the
+# English "Ponguleti" both become "pnglt". Only names whose skeleton is long (4+ consonants) and
+# belongs to one person are used, plus a short hand list of well-known short names.
+_TE_CONS = dict(zip("కఖగఘఙచఛజఝఞటఠడఢణతథదధనపఫబభమయరఱలళవశషసహ",
+                    ["k", "kh", "g", "gh", "n", "c", "ch", "j", "jh", "n", "t", "th", "d", "dh", "n", "t", "th", "d",
+                     "dh", "n", "p", "ph", "b", "bh", "m", "y", "r", "r", "l", "l", "v", "s", "s", "s", "h"]))
+_TE_VOW = dict(zip("అఆఇఈఉఊఋఎఏఐఒఓఔ", ["a", "aa", "i", "ii", "u", "uu", "ru", "e", "ee", "ai", "o", "oo", "au"]))
+_TE_MATRA = dict(zip("ాిీుూృెేైొోౌ", ["aa", "i", "ii", "u", "uu", "ru", "e", "ee", "ai", "o", "oo", "au"]))
+
+
+def te_to_latin(text):
+    out, prev_cons = [], False
+    for ch in (text or "").replace("\u200c", "").replace("\u200d", ""):
+        if ch in _TE_CONS:
+            if prev_cons:
+                out.append("a")
+            out.append(_TE_CONS[ch]); prev_cons = True
+        elif ch in _TE_MATRA:
+            out.append(_TE_MATRA[ch]); prev_cons = False
+        elif ch == "\u0c4d":          # virama
+            prev_cons = False
+        elif ch in ("\u0c02", "\u0c01"):  # anusvara
+            if prev_cons: out.append("a")
+            out.append("m"); prev_cons = False
+        elif ch in _TE_VOW:
+            if prev_cons: out.append("a")
+            out.append(_TE_VOW[ch]); prev_cons = False
+        else:
+            if prev_cons: out.append("a")
+            out.append(ch); prev_cons = False
+    if prev_cons:
+        out.append("a")
+    return "".join(out)
+
+
+def skeleton(latin):
+    s = (latin or "").lower()
+    for a, b in (("th", "t"), ("dh", "d"), ("sh", "s"), ("ch", "c"), ("kh", "k"), ("gh", "g"), ("ph", "p"),
+                 ("bh", "b"), ("jh", "j"), ("w", "v"), ("z", "j"), ("q", "k"), ("x", "ks"), ("f", "p"), ("m", "n")):
+        s = s.replace(a, b)
+    s = re.sub(r"[^a-z]", "", s)
+    s = re.sub(r"[aeiouyh]", "", s)
+    return re.sub(r"(.)\1+", r"\1", s)
+
+
+# Well-known short names that the skeleton rule would skip as too short. Edit freely.
+MANUAL_LEADERS = {
+    "K. Chandrashekar Rao": ["కేసీఆర్", "kcr", "కేసీయార్"],
+    "K. T. Rama Rao": ["కేటీఆర్", "ktr", "కేటీయార్"],
+    "Y. S. Jagan Mohan Reddy": ["జగన్", "jagan", "జగన్‌మోహన్‌రెడ్డి", "జగన్‌రెడ్డి"],
+    "N. Chandrababu Naidu": ["చంద్రబాబు", "chandrababu", "babu-naidu"],
+    "Anumula Revanth Reddy": ["రేవంత్", "revanth"],
+    "Thanneeru Harish Rao": ["హరీశ్‌రావు", "హరీష్‌రావు", "హరీశ్ రావు", "హరీష్ రావు", "harish-rao"],
+    "Pawan Kalyan": ["పవన్", "pawan-kalyan", "pawan"],
+    "Nara Lokesh": ["లోకేశ్", "లోకేష్", "lokesh"],
+    "Y. S. Sharmila": ["షర్మిల", "sharmila", "sarmila"],
+    "Kalvakuntla Kavitha": ["కవిత", "kavitha", "kavita"],
+    "Bandi Sanjay Kumar": ["బండి సంజయ్", "bandi-sanjay"],
+    "G. Kishan Reddy": ["కిషన్‌రెడ్డి", "కిషన్ రెడ్డి", "kishan-reddy"],
+}
+
+
+def build_leader_index(people_rows, stop_names=()):
+    """people_rows: dicts with person_id, name, state. stop_names: place names whose skeletons are not
+    to be used as person names. Returns (skeleton -> label, manual list)."""
+    stop = {skeleton(n) for n in stop_names}
+    owners = {}
+    for p in people_rows:
+        toks = [t for t in re.split(r"[^A-Za-z]+", p["name"]) if len(t) > 1]
+        label = f'{p["name"]} ({p["person_id"]})'
+        cands = {skeleton(t) for t in toks if len(skeleton(t)) >= 5}          # one long distinctive word
+        cands |= {skeleton(a + b) for a, b in zip(toks, toks[1:])}           # two words together
+        cands.add(skeleton("".join(toks)))
+        for s in cands:
+            if len(s) >= 5 and s not in stop:
+                owners.setdefault(s, set()).add(label)
+    idx = {s: next(iter(v)) for s, v in owners.items() if len(v) == 1}
+    by_name = {p["name"]: f'{p["name"]} ({p["person_id"]})' for p in people_rows}
+    manual = []
+    for name, aliases in MANUAL_LEADERS.items():
+        label = by_name.get(name, name)
+        for a in aliases:
+            manual.append((a, label))
+    return idx, manual
+
+
+def find_leaders(leader_index, te_texts=(), slug_words=()):
+    idx, manual = leader_index
+    found = []
+    te_words = []
+    for t in te_texts:
+        for w in re.split(r"[\s,.:;!?'\"()\-–—/]+", t or ""):
+            if w:
+                te_words.append(skeleton(te_to_latin(w)))
+    en_words = [skeleton(w) for w in slug_words]
+    for words, slack in ((te_words, 2), (en_words, 0)):
+        # Telugu words may carry an ending (-కి, -ను, -తో): up to 2 extra consonants after the name.
+        # English title words must match exactly.
+        for g in words + [a + b for a, b in zip(words, words[1:])]:
+            if len(g) < 5:
+                continue
+            for k in range(len(g), max(4, len(g) - slack - 1), -1):
+                if g[:k] in idx:
+                    found.append(idx[g[:k]]); break
+    joined_te = " ".join(t or "" for t in te_texts)
+    joined_slug = "-" + "-".join(slug_words) + "-"
+    for alias, label in manual:
+        if re.match(r"^[a-z-]+$", alias):
+            if "-" + alias + "-" in joined_slug:
+                found.append(label)
+        elif alias in joined_te:
+            found.append(label)
+    seen, out = set(), []
+    for f in found:
+        if f not in seen:
+            seen.add(f); out.append(f)
+    return out

@@ -100,4 +100,7 @@ title words, and keeps each story's photo addresses and Telugu captions. Optiona
 India), article pages (Telugu headline, published time, dateline place, full text, YouTube ids), video sitemaps.
 Saves to `MyDrive/political-intell/andhrajyothy/`, resumable. Address rules are in `aj_core.py`
 (checked by `test_aj_core.py`); `build_andhrajyothy_nb.py` regenerates the notebook.
-`data/mandals_ap_tg.csv` is the AP + Telangana mandal list used for mandal hints.
+`data/mandals_ap_tg.csv` is the AP + Telangana mandal list used for mandal hints; `data/people_ap_tg.tsv`
+(from politicians/out/people.tsv) feeds the `leaders` column: politicians named in each photo's Telugu caption or
+the English title words, matched by consonant skeleton. Step 7 writes `leader_photos.csv`, photo addresses whose
+caption names exactly one leader (a label list for face recognition later; no photos are downloaded).

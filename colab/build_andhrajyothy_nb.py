@@ -41,6 +41,10 @@ If Colab disconnects, run all again: finished days are skipped.
 **Where results land:** `MyDrive/political-intell/andhrajyothy/`
 - `items/2026/2026-12.jsonl` ...: one row per story (id, address, date and time, section, state, district,
   newer-district and mandal hints, desk code, photo and Telugu caption).
+- `leaders` column: politicians named in the Telugu photo caption or the English title words, matched to our
+  AP + Telangana candidate list (with person id). A hint, not checked by hand.
+- `leader_photos.csv` (step 7): one row per photo whose caption names exactly one leader, a starting list of
+  labelled photos for face recognition later. Only addresses are saved; no photos are downloaded.
 - `days.jsonl`: one line per finished day (resume log, with counts).
 - `articles/...` (optional step 5): Telugu headline, published time, dateline place, full text, YouTube ids on the page.
 - `videos.jsonl` (optional step 6): entries from the site's video sitemaps.
@@ -67,7 +71,9 @@ ARTICLE_MAX_PER_RUN = 3000
 WP_API_BASES = ["https://www.andhrajyothy.com/wp-json", "https://www.andhrajyothy.com/?rest_route="]
 
 DRIVE_DIR = "/content/drive/MyDrive/political-intell"
-MANDALS_CSV = "https://raw.githubusercontent.com/examiner234/political-intell/""" + BRANCH + r"""/colab/data/mandals_ap_tg.csv"
+RAW = "https://raw.githubusercontent.com/examiner234/political-intell/""" + BRANCH + r"""/colab/data/"
+MANDALS_CSV = RAW + "mandals_ap_tg.csv"
+PEOPLE_TSV = RAW + "people_ap_tg.tsv"        # AP + Telangana MLA/MP candidates, for the leaders column
 SITE = "https://www.andhrajyothy.com"
 """)
 
@@ -130,9 +136,23 @@ def fetch(url, tries=4, want_headers=False):
 try:
     MANDAL_INDEX = build_mandal_index(list(csv.DictReader(io.StringIO(fetch(MANDALS_CSV).decode("utf-8")))))
     print(f"mandal names loaded: {len(MANDAL_INDEX)}")
+    MANDAL_ROWS = list(csv.DictReader(io.StringIO(fetch(MANDALS_CSV).decode("utf-8"))))
 except Exception as e:
-    MANDAL_INDEX = None
+    MANDAL_INDEX, MANDAL_ROWS = None, []
     print("mandal list not loaded, mandal_hint will be empty:", e)
+try:
+    PEOPLE = list(csv.DictReader(io.StringIO(fetch(PEOPLE_TSV).decode("utf-8")), delimiter="\t"))
+    places = [m["mandal"] for m in MANDAL_ROWS] + [m["district"] for m in MANDAL_ROWS] + [p["latest_constituency"] for p in PEOPLE]
+    LEADERS = build_leader_index(PEOPLE, places)
+    print(f"leaders loaded: {len(PEOPLE)} people, {len(LEADERS[0])} name forms")
+except Exception as e:
+    LEADERS = None
+    print("leader list not loaded, leaders column will be empty:", e)
+
+def leaders_for(captions, slug):
+    if not LEADERS:
+        return []
+    return find_leaders(LEADERS, [c for c in captions if c], slug_tokens(slug or ""))
 """)
 
 md(r"""
@@ -286,6 +306,7 @@ while day >= stop:
         seen.add(key)
         c.update({"sitemap_day": d, "lastmod": r.get("lastmod"), "date_ist": (r.get("lastmod") or d)[:10],
                   "image_url": r.get("image_url"), "image_caption": r.get("image_caption"),
+                  "leaders": leaders_for([i["caption"] for i in r.get("images") or []], c["slug"]),
                   "images": r.get("images") or [], "image_upload_day": (re.search(r"/(\d{8})/", r.get("image_url") or "") or [None, None])[1]})
         new.append(c)
     append_jsonl(P("items", d[:4], f"{d[:7]}.jsonl"), new)
@@ -413,7 +434,8 @@ for i, r in enumerate(todo[:ARTICLE_MAX_PER_RUN]):
     if a:
         append_jsonl(P("articles", r["sitemap_day"][:4], f'{r["sitemap_day"][:7]}.jsonl'),
                      [{"id": r["id"], "url": r["url"], "sitemap_day": r["sitemap_day"], "state": r["state"],
-                       "district_old": r["district_old"], **a}])
+                       "district_old": r["district_old"],
+                       "leaders": leaders_for([a.get("title_te"), a.get("description")], r["slug"]), **a}])
     if i % 50 == 0:
         print(i, r["sitemap_day"], (a or {}).get("dateline"), "|", ((a or {}).get("title_te") or "")[:60])
 """)
@@ -466,6 +488,19 @@ if len(df):
     print("\nbusiest districts (old district folders):")
     print(df[df["state"].notna()].groupby(["state", "district_old"], dropna=False).size().sort_values(ascending=False).head(30).to_string())
     print("\nnewer-district hints:", df["district_new_hint"].value_counts().head(20).to_dict())
+    # Photos whose caption names exactly one leader: a label list for face recognition later.
+    out = []
+    for r in rows:
+        for im in r.get("images") or []:
+            names = leaders_for([im["caption"]], "") if im.get("caption") else []
+            if len(names) == 1:
+                out.append({"leader": names[0], "image_url": im["url"], "caption": im["caption"],
+                            "story_url": r["url"], "day": r["sitemap_day"], "state": r["state"], "district_old": r["district_old"]})
+    lp = pd.DataFrame(out)
+    lp.to_csv(P("leader_photos.csv"), index=False)
+    print(f"\nleader_photos.csv: {len(lp)} photos")
+    if len(lp):
+        print(lp["leader"].value_counts().head(30).to_string())
 """)
 
 nb = {"cells": cells, "metadata": {"kernelspec": {"display_name": "Python 3", "name": "python3"},
