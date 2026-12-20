@@ -37,41 +37,67 @@ import os; os.makedirs(OUT_DIR, exist_ok=True)
 code('# ---- Shared code ----\n' + core),
 md('''
 ## Step 1 (free): how many km of road AP has in OpenStreetMap, by class
-Asks the public Overpass server one class at a time. Big classes (residential) can take several minutes or time out; the rest still finish.
+Optional: Step 2 doesn't need it. Asks the public Overpass servers one class at a time. Big classes (residential, service) can take several minutes or time out; they are then marked skipped and the rest still finish. Run this cell even if you skip, because Step 2 uses its helper code (set RUN_STEP_1 = False to skip the counting).
 '''),
 code('''
+RUN_STEP_1 = True   # set to False to skip this step; Step 2 doesn't need it
 import requests, csv, time
-OVERPASS = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter']
-def overpass(q, timeout=1000):
-    last = None
+OVERPASS = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter',
+            'https://maps.mail.ru/osm/tools/overpass/api/interpreter']
+
+def overpass_json(q, timeout=1000):
+    """returns parsed JSON; tries each mirror; raises with a plain message if all fail"""
+    problems = []
     for url in OVERPASS:
         for attempt in range(2):
             try:
                 r = requests.post(url, data={'data': q}, timeout=timeout)
-                if r.status_code == 200:
-                    return r.text
-                last = f'{url} {r.status_code}'
             except Exception as e:
-                last = f'{url} {e}'
-            time.sleep(20)
-    raise RuntimeError(last)
+                problems.append(f'{url.split("/")[2]}: {type(e).__name__}'); time.sleep(10); continue
+            if r.status_code != 200:
+                problems.append(f'{url.split("/")[2]}: HTTP {r.status_code}'); time.sleep(20); continue
+            try:
+                d = r.json()
+                if not isinstance(d, dict): raise ValueError
+            except ValueError:
+                import re
+                msg = re.sub(r'<[^>]+>', ' ', r.text); msg = ' '.join(msg.split())
+                msg = msg[msg.find('Error'):][:100] if 'Error' in msg else msg[:100]
+                problems.append(f'{url.split("/")[2]}: error page ({msg})'); time.sleep(30); continue
+            if d.get('remark') and not d.get('elements'):
+                problems.append(f'{url.split("/")[2]}: {d["remark"][:80]}'); time.sleep(20); continue
+            return d
+    raise RuntimeError('; '.join(problems[-3:]))
 
-classes = ['motorway', 'trunk', 'primary', 'secondary', 'tertiary', 'unclassified', 'residential',
-           'living_street', 'service', 'track']
-rows = []
-for c in classes:
-    q = (f'[out:csv(k)][timeout:900];area["ISO3166-2"="IN-AP"]->.a;'
-         f'way["highway"~"^{c}(_link)?$"](area.a);make s k=sum(length());out;')
+def to_float(v):
     try:
-        txt = overpass(q)
-        km = float(txt.strip().splitlines()[-1]) / 1000
-        rows.append({'class': c, 'km': round(km), 'segments_500m': round(km * 2)})
-    except Exception as e:
-        rows.append({'class': c, 'km': None, 'segments_500m': None, 'error': str(e)[:120]})
-    print(rows[-1])
-with open(f'{OUT_DIR}/ap_road_km_osm.csv', 'w', newline='') as f:
-    w = csv.DictWriter(f, ['class', 'km', 'segments_500m', 'error']); w.writeheader(); w.writerows(rows)
-print('Saved ap_road_km_osm.csv')
+        return float(v)
+    except (TypeError, ValueError):
+        return 0.0
+
+if RUN_STEP_1:
+    classes = ['motorway', 'trunk', 'primary', 'secondary', 'tertiary', 'unclassified', 'residential',
+               'living_street', 'service', 'track']
+    rows = []
+    for c in classes:
+        q = (f'[out:json][timeout:600];area["ISO3166-2"="IN-AP"]->.a;'
+             f'way["highway"~"^{c}(_link)?$"](area.a);make s k=sum(length()),n=count(ways);out;')
+        try:
+            d = overpass_json(q)
+            tags = (d.get('elements') or [{}])[0].get('tags', {})
+            km = to_float(tags.get('k')) / 1000
+            rows.append({'class': c, 'km': round(km), 'segments_500m': round(km * 2),
+                         'ways': int(to_float(tags.get('n'))), 'error': ''})
+            print(f'{c:13s} {km:9,.0f} km')
+        except Exception as e:
+            rows.append({'class': c, 'km': None, 'segments_500m': None, 'ways': None, 'error': str(e)[:200]})
+            print(f'{c:13s} skipped: {str(e)[:160]}')
+        time.sleep(5)
+    with open(f'{OUT_DIR}/ap_road_km_osm.csv', 'w', newline='') as f:
+        w = csv.DictWriter(f, ['class', 'km', 'segments_500m', 'ways', 'error']); w.writeheader(); w.writerows(rows)
+    print('Saved ap_road_km_osm.csv. A skipped class is fine; go on to Step 2.')
+else:
+    print('Step 1 skipped.')
 '''),
 md('''
 ## Step 2 (free): the pilot town's roads by class, cut into routes\nPrints km of each road class inside the circle, and named streets that OpenStreetMap calls residential but may be main roads. To include such a street, add 'residential' to ROAD_CLASSES.
@@ -82,7 +108,7 @@ ALL = ['trunk', 'primary', 'secondary', 'tertiary', 'unclassified', 'residential
 rx = '|'.join(ALL)
 q = (f'[out:json][timeout:300];way["highway"~"^({rx})(_link)?$"]'
      f'(around:{int(RADIUS_KM*1000)},{lat},{lng});out geom tags;')
-data = json.loads(overpass(q, timeout=400))
+data = overpass_json(q, timeout=400)\nif not data.get('elements'):\n    raise RuntimeError('OpenStreetMap returned no roads here. Check CENTER and RADIUS_KM, or run this cell again in a minute.')
 all_ways = [{'id': e['id'], 'highway': e['tags']['highway'], 'name': e['tags'].get('name', ''),
              'ref': e['tags'].get('ref', ''), 'oneway': e['tags'].get('oneway', 'no'),
              'lanes': e['tags'].get('lanes', ''),
@@ -187,6 +213,8 @@ smap = {s['slot']: s for s in slots}
 rows, metas = [], []
 for line in open(raw_path):
     d = json.loads(line)
+    if d['route_id'] not in rmap or d['slot'] not in smap:
+        continue   # from an earlier run with other settings
     if 'error' in d['resp']:
         metas.append({'route_id': d['route_id'], 'slot': d['slot'], 'status': 'error'}); continue
     segs, meta = segments_from_response(d['resp'], rmap[d['route_id']])
