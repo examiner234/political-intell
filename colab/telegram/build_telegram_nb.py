@@ -490,6 +490,6 @@ if LOG_OUT:
 nb = {"cells": cells, "metadata": {"colab": {"provenance": []},
       "kernelspec": {"display_name": "Python 3", "name": "python3"},
       "language_info": {"name": "python"}}, "nbformat": 4, "nbformat_minor": 0}
-with open(os.path.join(HERE, "telegram_news.ipynb"), "w", encoding="utf-8") as f:
+with open(os.path.join(HERE, "telegram_posts_full.ipynb"), "w", encoding="utf-8") as f:
     json.dump(nb, f, ensure_ascii=False, indent=1)
-print("wrote telegram_news.ipynb with", len(cells), "cells")
+print("wrote telegram_posts_full.ipynb with", len(cells), "cells")

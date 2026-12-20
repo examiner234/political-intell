@@ -15,7 +15,7 @@ from telethon import errors
 from telethon.tl import types as T
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-NB = json.load(open(os.path.join(HERE, "telegram_news.ipynb"), encoding="utf-8"))
+NB = json.load(open(os.path.join(HERE, "telegram_posts_full.ipynb"), encoding="utf-8"))
 CELLS = ["".join(c["source"]) for c in NB["cells"] if c["cell_type"] == "code"]
 T0 = datetime(2026, 11, 25, tzinfo=timezone.utc)
 

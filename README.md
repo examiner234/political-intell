@@ -83,19 +83,15 @@ later Playwright retry. `build_articles_nb.py` regenerates it.
   (240 vs 71 on 2024-06-04; 271 vs 72 on 2025-03-12). Many narrow searches return about 10 items.
 Scripts: `gnews_test/hour_window_test.py`, `gnews_test/split_test.py`.
 
-## colab/telegram/telegram_news.ipynb — Telegram channels and groups downloader (AP)
+## colab/telegram/telegram_news.ipynb — Telegram PDF downloader
 
 [Open in Colab](https://colab.research.google.com/github/examiner234/political-intell/blob/claude/project-thread-yyts8f/colab/telegram/telegram_news.ipynb).
-Logs in with your own Telegram account (api_id and api_hash from my.telegram.org, kept in Colab Secrets
-as `TG_API_ID` / `TG_API_HASH` or typed at run time; the login is saved only in your Drive). Lists the
-channels and groups you have already joined and lets you tick the ones to download (ticks are remembered).
-Downloads every PDF (e-papers) in the date range to `pdfs/<channel>/<YYYY-MM-DD>/` with the original file
-names, skips ones already saved, and lists them in `pdf_index.csv`. Also saves date, text, links, views,
-forwards and media type for each post, never who wrote a post in a group. Keyword filter is optional and off.
-Resumable, waits when Telegram asks, and tags each post with the AP districts (Telugu + English) and
-mandals (English; add Telugu spellings in `EXTRA_PLACE_NAMES`) it names. Results go to
-`MyDrive/political-intell/telegram/`: `all_channels.csv/.parquet`, one file per channel, `keyword_matches.csv`.
+Run all, log in with your own Telegram (api_id / api_hash from my.telegram.org, in Colab Secrets as
+`TG_API_ID` / `TG_API_HASH` or typed; login saved only in your Drive), type the numbers of the channels or
+groups to download, and it saves every PDF posted in the last `DAYS = 30` days, newest first, to
+`MyDrive/political-intell/telegram/pdfs/<chat>/<YYYY-MM-DD>/`, with `pdf_index.csv`. No search or filters.
+Reruns skip files already saved. Never joins anything, never reads member lists, never saves who posted.
+`build_pdf_nb.py` builds it; `test_pdf_nb_offline.py` tests it against a fake Telegram.
 
-- `tg_core.py`: links, rows, keywords, place tagger (copied into the notebook by `build_telegram_nb.py`).
-- `ap_mandals.csv`: 671 AP mandals with districts, from `geo/clean/mandals_ap_tg.geojson`.
-- `test_tg_core.py`, `test_notebook_offline.py`: offline tests against a fake Telegram (no login needed).
+The earlier fuller version (post text, links, views, AP district and mandal tags, tick-box picker) is
+`colab/telegram/telegram_posts_full.ipynb`, built by `build_telegram_nb.py` from `tg_core.py` and `ap_mandals.csv`.
