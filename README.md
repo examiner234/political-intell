@@ -82,3 +82,10 @@ later Playwright retry. `build_articles_nb.py` regenerates it.
   yet district and topic searches for the same day found about 3.5 times as many unique items
   (240 vs 71 on 2024-06-04; 271 vs 72 on 2025-03-12). Many narrow searches return about 10 items.
 Scripts: `gnews_test/hour_window_test.py`, `gnews_test/split_test.py`.
+
+## colab/telangana_news.ipynb — Telangana news by place, day by day
+
+[Open in Colab](https://colab.research.google.com/github/examiner234/political-intell/blob/claude/project-thread-6wydj1/colab/telangana_news.ipynb).
+24 searches per day (Telangana, Hyderabad, 10 districts, 5 topics in English; 7 places in Telugu), newest day first by
+default, decoding links while gathering. Saves monthly files under `MyDrive/political-intell/news/items/`, resumes by day.
+Tested on 2025-03-11 and 2025-03-12: 275 and 273 found, 412 of 425 new articles decoded, 2-3 minutes a day.
