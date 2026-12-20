@@ -1,0 +1,474 @@
+"""Builds andhrajyothy_sitemaps.ipynb. Run: python3 build_andhrajyothy_nb.py
+The URL rules live in aj_core.py (tested by test_aj_core.py); this script pastes them into the notebook."""
+import json, os
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+CORE = open(os.path.join(HERE, "aj_core.py"), encoding="utf-8").read()
+BRANCH = "claude/project-thread-6ac8ey"
+
+cells = []
+def md(s): cells.append({"cell_type": "markdown", "metadata": {}, "source": s.strip("\n")})
+def code(s): cells.append({"cell_type": "code", "metadata": {}, "execution_count": None, "outputs": [], "source": s.strip("\n")})
+
+md(r"""
+# Andhra Jyothy, day by day from today backwards (sitemaps)
+
+Andhra Jyothy publishes one sitemap file per day, for example
+`https://www.andhrajyothy.com/sitemaps/post-sitemap-2024/post-sitemap-2024-02-23.xml` (about 300 stories that day).
+This notebook changes only the date, starts **today** and walks **backwards** one day at a time, so the latest story
+of every topic is saved first and the run is useful wherever it stops.
+
+**How each address is laid out** (read from the 23 Feb 2024 file):
+
+| Address shape | What it is |
+|---|---|
+| `/2024/andhra-pradesh/krishna/congress-protest-1215351.html` | Andhra, district story (old 13 districts as the folder) |
+| `/2024/andhra-pradesh/sharmila-arrested-1215447.html` | Andhra, state level |
+| `/2024/telangana/nalgonda/...-1215311.html` | Telangana, district story (old 10 districts) |
+| `/2024/telangana/adilabad/kumaram-bheem-asifabad-...-1215567.html` | newer district named at the start of the title words |
+| `/2024/videos/abn-videos/...-anr-1215467.html` | ABN video page |
+| `/2024/national/...`, `/international/`, `/politics/`, `/elections/lok-sabha/`, `/editorial/` | other sections |
+| `/2024/sports/cricket-news/`, `/business/`, `/navya/health-tips/`, `/prathyekam/`, `/health/`, `/nri/` | non-political sections |
+
+The last number is the story id. A short code before it (`anr`, `pvch`, `suchi`, `vk`, `sri` ...) marks web-desk
+stories; print-edition district stories have none. Mandals are **not** in the address: the notebook guesses them from
+the English title words (`mandal_hint`), and the optional article step reads the dateline (`హైదరాబాద్:`).
+The sitemap has no Telugu headline, only a Telugu photo caption; the Telugu headline comes from the article step.
+
+**How to run:** Runtime > Run all. Step 1 prints the layout of one day so you can check the rules. Step 3 gathers.
+If Colab disconnects, run all again: finished days are skipped.
+
+**Where results land:** `MyDrive/political-intell/andhrajyothy/`
+- `items/2026/2026-12.jsonl` ...: one row per story (id, address, date and time, section, state, district,
+  newer-district and mandal hints, desk code, photo and Telugu caption).
+- `days.jsonl`: one line per finished day (resume log, with counts).
+- `articles/...` (optional step 5): Telugu headline, published time, dateline place, full text, YouTube ids on the page.
+- `videos.jsonl` (optional step 6): entries from the site's video sitemaps.
+""")
+
+code(r"""
+!pip -q install trafilatura
+""")
+
+code(r"""
+# ---------- Settings (edit these) ----------
+SAMPLE_DAY = "2024-02-23"     # day used in step 1 to print the address layout
+END = None                    # newest day to gather; None = today (India time)
+STOP_AT = "2014-06-02"        # oldest day to gather (walks back to this or to where the archive ends)
+STOP_AFTER_MISSING = 30       # stop when this many days in a row have no sitemap (end of archive)
+SITEMAP_PAUSE = 1.5           # seconds between sitemap downloads (plus up to 1s jitter)
+
+# Optional step 5: fetch article pages for full text. Slow (one page every ARTICLE_PAUSE seconds).
+ARTICLE_SCOPES = ["andhra", "telangana", "politics"]   # which stories to fetch text for
+ARTICLE_PAUSE = 2.0
+ARTICLE_MAX_PER_RUN = 3000
+
+# WordPress API: harish sees it open from India. Paste the exact address that worked for you, if different.
+WP_API_BASES = ["https://www.andhrajyothy.com/wp-json", "https://www.andhrajyothy.com/?rest_route="]
+
+DRIVE_DIR = "/content/drive/MyDrive/political-intell"
+MANDALS_CSV = "https://raw.githubusercontent.com/examiner234/political-intell/""" + BRANCH + r"""/colab/data/mandals_ap_tg.csv"
+SITE = "https://www.andhrajyothy.com"
+""")
+
+code("# ---------- Address rules (same code as colab/aj_core.py in the repo) ----------\n" + CORE)
+
+code(r"""
+# ---------- Setup ----------
+import os, io, csv, json, time, random, urllib.request, urllib.error
+from datetime import date, datetime, timedelta, timezone
+try:
+    from google.colab import drive
+    drive.mount("/content/drive")
+    BASE = DRIVE_DIR
+except ImportError:
+    BASE = os.path.abspath("political-intell-out")
+OUT = os.path.join(BASE, "andhrajyothy")
+os.makedirs(os.path.join(OUT, "items"), exist_ok=True)
+P = lambda *a: os.path.join(OUT, *a)
+IST = timezone(timedelta(hours=5, minutes=30))
+UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+
+def load_jsonl(path):
+    out = []
+    if os.path.exists(path):
+        for line in open(path, encoding="utf-8"):
+            try:
+                out.append(json.loads(line))
+            except json.JSONDecodeError:
+                pass
+    return out
+
+def append_jsonl(path, rows):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "a", encoding="utf-8") as f:
+        for r in rows:
+            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+
+class Refused(Exception):
+    pass
+
+def fetch(url, tries=4, want_headers=False):
+    # Returns bytes (or (bytes, headers)); None when the page does not exist (404/410).
+    for i in range(tries):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "te,en;q=0.8"})
+            with urllib.request.urlopen(req, timeout=40) as r:
+                body = r.read()
+                return (body, dict(r.headers)) if want_headers else body
+        except urllib.error.HTTPError as e:
+            if e.code in (404, 410):
+                return None
+            if e.code in (429, 500, 502, 503, 504) and i < tries - 1:
+                wait = 30 * (i + 1); print(f"  site answered {e.code}; waiting {wait}s"); time.sleep(wait); continue
+            raise Refused(f"HTTP {e.code} for {url}")
+        except Exception as e:
+            if i == tries - 1:
+                raise Refused(repr(e)[:200])
+            time.sleep(10 * (i + 1))
+
+try:
+    MANDAL_INDEX = build_mandal_index(list(csv.DictReader(io.StringIO(fetch(MANDALS_CSV).decode("utf-8")))))
+    print(f"mandal names loaded: {len(MANDAL_INDEX)}")
+except Exception as e:
+    MANDAL_INDEX = None
+    print("mandal list not loaded, mandal_hint will be empty:", e)
+""")
+
+md(r"""
+## Step 1. Check the layout: the site's sitemap list, the archive, and one day's addresses
+""")
+
+code(r"""
+def show_index(url, n=8):
+    body = fetch(url)
+    if body is None:
+        print(url, "-> not found"); return []
+    kind, rows = parse_sitemap(body)
+    print(f"{url} -> {kind}, {len(rows)} entries")
+    for r in rows[:n]:
+        print("   ", r["loc"], r.get("lastmod") or "")
+    if len(rows) > n:
+        print("    ...");  [print("   ", r["loc"]) for r in rows[-3:]]
+    return rows
+
+top = show_index(SITE + "/sitemaps/sitemap-index.xml")
+archive = show_index(SITE + "/sitemaps/archive-index.xml")
+years = sorted({int(m) for r in archive for m in re.findall(r"post-sitemap-(\d{4})", r["loc"])})
+print("\nyears in the archive:", years)
+
+def day_sitemap_url(d):
+    return f"{SITE}/sitemaps/post-sitemap-{d.year}/post-sitemap-{d.isoformat()}.xml"
+
+sample = date.fromisoformat(SAMPLE_DAY)
+kind, rows = parse_sitemap(fetch(day_sitemap_url(sample)))
+recs = [classify(r["loc"], MANDAL_INDEX) for r in rows]
+rep = structure_report(recs)
+print(f"\n{SAMPLE_DAY}: {len(recs)} addresses")
+for name in ["shapes", "media", "scope", "sections", "districts", "desk_code"]:
+    print(f"\n{name}:")
+    for k, v in rep[name].most_common(40):
+        print(f"  {v:4d}  {k}")
+last_words = Counter(slug_tokens(r["slug"] or "")[-1] for r in recs if r["slug"])
+print("\nmost common last title words (new desk codes show up here; add them to DESK_TAGS):")
+print("  ", last_words.most_common(25))
+unknown = sorted({r["sub"] for r in recs if r["state"] and r["district_old"] and r["sub"].split("/")[0] not in OLD_DISTRICTS[r["section"]]})
+print("\ndistrict folders not in the known list:", unknown or "none")
+print("\nexamples with a mandal guess:")
+for r in [r for r in recs if r["mandal_hint"]][:10]:
+    print("  ", r["slug"][:70], "->", r["mandal_hint"])
+""")
+
+md(r"""
+## Step 2. Is the WordPress API open from here?
+If it answers, step 4 can take Telugu headline, category and full text straight from it, day by day.
+""")
+
+code(r"""
+WP = None
+for base in WP_API_BASES:
+    sep = "&" if "?" in base else "?"
+    url = f"{base}/wp/v2/posts{sep}per_page=1&_fields=id,date,link,title,categories"
+    try:
+        got = fetch(url, tries=1, want_headers=True)
+    except Refused as e:
+        print(base, "->", e); continue
+    if got is None:
+        print(base, "-> not found"); continue
+    body, headers = got
+    try:
+        data = json.loads(body)
+    except ValueError:
+        print(base, "-> not JSON (a web page came back)"); continue
+    if isinstance(data, list):
+        WP = base
+        print(base, "-> OPEN. total posts:", headers.get("X-WP-Total"), "| sample:", json.dumps(data[:1], ensure_ascii=False)[:400])
+        break
+    print(base, "-> JSON but not a post list:", str(data)[:200])
+print("WordPress API in use:" if WP else "WordPress API not available; sitemaps only.", WP or "")
+""")
+
+md(r"""
+## Step 3. Gather every day's sitemap, newest first
+""")
+
+code(r"""
+end = date.fromisoformat(END) if END else datetime.now(IST).date()
+stop = date.fromisoformat(STOP_AT)
+if years:
+    stop = max(stop, date(min(years), 1, 1))
+done = {r["day"]: r for r in load_jsonl(P("days.jsonl"))}
+seen = set()
+for root, _, files in os.walk(P("items")):
+    for fn in files:
+        if fn.endswith(".jsonl"):
+            seen.update(r["id"] or r["url"] for r in load_jsonl(os.path.join(root, fn)))
+print(f"{len(done)} days done, {len(seen)} stories saved; walking {end} back to {stop}")
+
+_year_cache = {}
+def year_rows(y):
+    # The year file (post-sitemap-YYYY.xml) is either a list of day files or one big list of stories.
+    if y not in _year_cache:
+        body = fetch(f"{SITE}/sitemaps/post-sitemap-{y}.xml")
+        _year_cache[y] = parse_sitemap(body) if body else (None, [])
+        time.sleep(SITEMAP_PAUSE)
+    return _year_cache[y]
+
+def get_day(d):
+    # One day's story rows: the dated file first; if the site names it differently (e.g. this year),
+    # look the day up in the year file. None means no sitemap for that day.
+    body = fetch(day_sitemap_url(date.fromisoformat(d)))
+    if body is not None:
+        return parse_sitemap(body)[1]
+    kind, rows = year_rows(int(d[:4]))
+    if kind == "index":
+        parts = [r["loc"] for r in rows if d in r["loc"]]
+        if not parts:
+            return None
+        out = []
+        for loc in parts:
+            b = fetch(loc)
+            if b:
+                out += parse_sitemap(b)[1]
+        return out
+    if kind == "urlset":
+        got = [r for r in rows if (r.get("lastmod") or "")[:10] == d]
+        return got or None
+    return None
+
+missing_in_row, day = 0, end
+while day >= stop:
+    d = day.isoformat()
+    day -= timedelta(days=1)
+    if d in done and done[d].get("status") in ("ok", "missing") and d < (end - timedelta(days=2)).isoformat():
+        continue          # finished earlier (the newest two days are re-read, they may still grow)
+    t0 = time.time()
+    try:
+        rows = get_day(d)
+    except Refused as e:
+        print(d, "refused:", e, "- progress is saved; run again later."); break
+    finally:
+        time.sleep(SITEMAP_PAUSE + random.random())
+    if rows is None:
+        missing_in_row += 1
+        append_jsonl(P("days.jsonl"), [{"day": d, "status": "missing"}])
+        print(d, "no sitemap")
+        if missing_in_row >= STOP_AFTER_MISSING:
+            print(f"{STOP_AFTER_MISSING} days in a row without a sitemap: the archive seems to end here."); break
+        continue
+    missing_in_row = 0
+    new = []
+    for r in rows:
+        c = classify(r["loc"], MANDAL_INDEX)
+        key = c["id"] or c["url"]
+        if key in seen:
+            continue
+        seen.add(key)
+        c.update({"sitemap_day": d, "lastmod": r.get("lastmod"), "date_ist": (r.get("lastmod") or d)[:10],
+                  "image_url": r.get("image_url"), "image_caption": r.get("image_caption"),
+                  "images": r.get("images") or [], "image_upload_day": (re.search(r"/(\d{8})/", r.get("image_url") or "") or [None, None])[1]})
+        new.append(c)
+    append_jsonl(P("items", d[:4], f"{d[:7]}.jsonl"), new)
+    cnt = Counter(c["scope"] for c in new)
+    rec = {"day": d, "status": "ok", "in_sitemap": len(rows), "new": len(new), "andhra": cnt["andhra"],
+           "telangana": cnt["telangana"], "national": cnt["national"], "politics": cnt["politics"],
+           "video": sum(1 for c in new if c["media"] == "video"), "secs": round(time.time() - t0, 1)}
+    append_jsonl(P("days.jsonl"), [rec])
+    print(f'{d}: {len(rows)} in sitemap, {len(new)} new (AP {rec["andhra"]}, TG {rec["telangana"]}, '
+          f'national {rec["national"]}, politics {rec["politics"]}, video {rec["video"]})')
+""")
+
+md(r"""
+## Step 4 (optional). WordPress API, day by day: Telugu headline, categories, full text
+Runs only if step 2 found the API open. Saves to `api/YYYY/YYYY-MM.jsonl`.
+""")
+
+code(r"""
+import html as _html
+def strip_html(s):
+    return re.sub(r"\s+", " ", _html.unescape(re.sub(r"<[^>]+>", " ", s or ""))).strip()
+
+if WP:
+    sep = "&" if "?" in WP else "?"
+    cats = {}
+    page = 1
+    while True:
+        got = fetch(f"{WP}/wp/v2/categories{sep}per_page=100&page={page}&_fields=id,name,slug,parent")
+        data = json.loads(got) if got else []
+        if not data: break
+        cats.update({c["id"]: c["slug"] for c in data}); page += 1
+        if len(data) < 100: break
+    print(len(cats), "categories")
+    api_done = {r["day"] for r in load_jsonl(P("api_days.jsonl"))}
+    day = end
+    while day >= stop:
+        d = day.isoformat(); day -= timedelta(days=1)
+        if d in api_done and d < (end - timedelta(days=2)).isoformat():
+            continue
+        nxt = (date.fromisoformat(d) + timedelta(days=1)).isoformat()
+        rows, page, total_pages = [], 1, 1
+        while page <= total_pages:
+            url = (f"{WP}/wp/v2/posts{sep}after={d}T00:00:00&before={nxt}T00:00:00&per_page=100&page={page}"
+                   "&_fields=id,date,modified,link,title,categories,tags,excerpt,content")
+            got = fetch(url, want_headers=True)
+            if got is None: break
+            body, headers = got
+            total_pages = int(headers.get("X-WP-TotalPages", "1") or 1)
+            for p in json.loads(body):
+                rows.append({"wp_id": p["id"], "date": p["date"], "modified": p.get("modified"), "url": p["link"],
+                             "title_te": strip_html(p["title"]["rendered"]),
+                             "categories": [cats.get(c, c) for c in p.get("categories", [])],
+                             "excerpt": strip_html(p.get("excerpt", {}).get("rendered")),
+                             "text": strip_html(p.get("content", {}).get("rendered")),
+                             "youtube_ids": sorted(set(re.findall(r"(?:embed/|v=|youtu\.be/)([A-Za-z0-9_-]{11})", p.get("content", {}).get("rendered", ""))))})
+            page += 1
+            time.sleep(SITEMAP_PAUSE)
+        append_jsonl(P("api", d[:4], f"{d[:7]}.jsonl"), rows)
+        append_jsonl(P("api_days.jsonl"), [{"day": d, "posts": len(rows)}])
+        print(d, len(rows), "posts from the API")
+else:
+    print("Skipped: the WordPress API did not answer in step 2.")
+""")
+
+md(r"""
+## Step 5 (optional). Article pages: Telugu headline, published time, dateline place, full text
+Fetches pages for the scopes in `ARTICLE_SCOPES`, newest first, one every `ARTICLE_PAUSE` seconds.
+Skips stories already saved. Run it as many times as you like.
+""")
+
+code(r"""
+try:
+    import trafilatura
+except ImportError:
+    trafilatura = None
+
+def meta(h, name):
+    m = re.search(r'<meta[^>]+(?:property|name)=["\']' + re.escape(name) + r'["\'][^>]+content=["\']([^"\']*)', h, re.I)
+    if not m:
+        m = re.search(r'<meta[^>]+content=["\']([^"\']*)["\'][^>]+(?:property|name)=["\']' + re.escape(name) + r'["\']', h, re.I)
+    return _html.unescape(m.group(1)).strip() if m else None
+
+def read_article(url):
+    body = fetch(url)
+    if body is None:
+        return None
+    h = body.decode("utf-8", "replace")
+    text = None
+    if trafilatura:
+        text = trafilatura.extract(h, include_comments=False, include_tables=False)
+    if not text:
+        m = re.search(r'"articleBody"\s*:\s*"((?:[^"\\]|\\.)*)"', h)
+        text = json.loads('"' + m.group(1) + '"') if m else strip_html(" ".join(re.findall(r"<p[^>]*>(.*?)</p>", h, re.S)))
+    first = (text or "").strip().split("\n")[0]
+    dm = re.match(r"^\s*([^\s:,()]{2,25}(?:[ ,][^\s:,()]{2,25}){0,3})\s*(?:,[^:]{0,40})?(?:\([^)]{0,30}\))?\s*:", first)
+    return {"title_te": meta(h, "og:title") or (re.search(r"<h1[^>]*>(.*?)</h1>", h, re.S) and strip_html(re.search(r"<h1[^>]*>(.*?)</h1>", h, re.S).group(1))),
+            "published": meta(h, "article:published_time"), "modified": meta(h, "article:modified_time"),
+            "author": meta(h, "author"), "keywords": meta(h, "keywords") or meta(h, "news_keywords"),
+            "description": meta(h, "og:description") or meta(h, "description"),
+            "dateline": dm.group(1) if dm else None, "text": text,
+            "youtube_ids": sorted(set(re.findall(r"(?:youtube(?:-nocookie)?\.com/(?:embed/|watch\?v=)|youtu\.be/)([A-Za-z0-9_-]{11})", h)))}
+
+have = set()
+for root, _, files in os.walk(P("articles")):
+    for fn in files:
+        have.update(r["id"] for r in load_jsonl(os.path.join(root, fn)))
+todo = []
+for root, _, files in os.walk(P("items")):
+    for fn in files:
+        todo += [r for r in load_jsonl(os.path.join(root, fn))
+                 if r["scope"] in ARTICLE_SCOPES and r["media"] == "article" and r["id"] not in have]
+todo.sort(key=lambda r: (r["lastmod"] or r["sitemap_day"]), reverse=True)
+print(f"{len(todo)} stories to read, {len(have)} already read; this run reads up to {ARTICLE_MAX_PER_RUN}")
+fails = 0
+for i, r in enumerate(todo[:ARTICLE_MAX_PER_RUN]):
+    try:
+        a = read_article(r["url"])
+        fails = 0
+    except Refused as e:
+        fails += 1; print("  refused:", e)
+        if fails >= 10: print("The site keeps refusing; progress is saved. Run this step again later."); break
+        continue
+    finally:
+        time.sleep(ARTICLE_PAUSE + random.random())
+    if a:
+        append_jsonl(P("articles", r["sitemap_day"][:4], f'{r["sitemap_day"][:7]}.jsonl'),
+                     [{"id": r["id"], "url": r["url"], "sitemap_day": r["sitemap_day"], "state": r["state"],
+                       "district_old": r["district_old"], **a}])
+    if i % 50 == 0:
+        print(i, r["sitemap_day"], (a or {}).get("dateline"), "|", ((a or {}).get("title_te") or "")[:60])
+""")
+
+md(r"""
+## Step 6 (optional). Video sitemaps
+Saves every entry in the site's video sitemaps to `videos.jsonl`, with the YouTube id where the player is YouTube.
+Useful later for matching a leader's quote to the exact video.
+""")
+
+code(r"""
+vid_maps = [r["loc"] for r in top + archive if "video" in r["loc"]]
+print(len(vid_maps), "video sitemaps")
+have_v = {r["url"] for r in load_jsonl(P("videos.jsonl"))}
+for vm in vid_maps:
+    body = fetch(vm)
+    if body is None: continue
+    kind, rows = parse_sitemap(body)
+    if kind == "index":
+        vid_maps += [r["loc"] for r in rows if r["loc"] not in vid_maps]; continue
+    out = []
+    for r in rows:
+        if r["loc"] in have_v: continue
+        c = classify(r["loc"], MANDAL_INDEX)
+        out.append({"url": r["loc"], "id": c["id"], "section": c["section"], "sub": c["sub"], "lastmod": r.get("lastmod"),
+                    "title": r.get("video_title") or r.get("news_title"), "description": r.get("video_description"),
+                    "player": r.get("video_player"), "content": r.get("video_content"),
+                    "published": r.get("video_published"), "duration_s": r.get("video_duration"),
+                    "youtube_id": youtube_id(r.get("video_player")) or youtube_id(r.get("video_content"))})
+        have_v.add(r["loc"])
+    append_jsonl(P("videos.jsonl"), out)
+    print(vm, "->", len(out), "new videos")
+    time.sleep(SITEMAP_PAUSE)
+""")
+
+md(r"""
+## Step 7. Summary: stories per month by state, and the busiest districts
+""")
+
+code(r"""
+import pandas as pd
+rows = []
+for root, _, files in os.walk(P("items")):
+    for fn in files:
+        rows += load_jsonl(os.path.join(root, fn))
+df = pd.DataFrame(rows)
+if len(df):
+    df["month"] = df["sitemap_day"].str[:7]
+    print(pd.crosstab(df["month"], df["scope"]).sort_index(ascending=False).head(24).to_string())
+    print("\nbusiest districts (old district folders):")
+    print(df[df["state"].notna()].groupby(["state", "district_old"], dropna=False).size().sort_values(ascending=False).head(30).to_string())
+    print("\nnewer-district hints:", df["district_new_hint"].value_counts().head(20).to_dict())
+""")
+
+nb = {"cells": cells, "metadata": {"kernelspec": {"display_name": "Python 3", "name": "python3"},
+      "language_info": {"name": "python"}, "colab": {"provenance": []}}, "nbformat": 4, "nbformat_minor": 0}
+json.dump(nb, open(os.path.join(HERE, "andhrajyothy_sitemaps.ipynb"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+print("wrote andhrajyothy_sitemaps.ipynb with", len(cells), "cells")

@@ -89,3 +89,15 @@ Scripts: `gnews_test/hour_window_test.py`, `gnews_test/split_test.py`.
 24 searches per day (Telangana, Hyderabad, 10 districts, 5 topics in English; 7 places in Telugu), newest day first by
 default, decoding links while gathering. Saves monthly files under `MyDrive/political-intell/news/items/`, resumes by day.
 Tested on 2025-03-11 and 2025-03-12: 275 and 273 found, 412 of 425 new articles decoded, 2-3 minutes a day.
+
+## colab/andhrajyothy_sitemaps.ipynb — Andhra Jyothy, every day's stories from today backwards
+
+[Open in Colab](https://colab.research.google.com/github/examiner234/political-intell/blob/claude/project-thread-6ac8ey/colab/andhrajyothy_sitemaps.ipynb).
+Reads the site's daily sitemap (`/sitemaps/post-sitemap-YYYY/post-sitemap-YYYY-MM-DD.xml`), changing only the date,
+newest day first. Sorts each address into state (andhra-pradesh / telangana), undivided district folder, section
+(national, politics, elections, editorial, videos ...), with hints for newer districts and mandals from the English
+title words, and keeps each story's photo addresses and Telugu captions. Optional steps: WordPress API (if open from
+India), article pages (Telugu headline, published time, dateline place, full text, YouTube ids), video sitemaps.
+Saves to `MyDrive/political-intell/andhrajyothy/`, resumable. Address rules are in `aj_core.py`
+(checked by `test_aj_core.py`); `build_andhrajyothy_nb.py` regenerates the notebook.
+`data/mandals_ap_tg.csv` is the AP + Telangana mandal list used for mandal hints.
