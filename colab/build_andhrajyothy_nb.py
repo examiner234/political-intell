@@ -35,7 +35,7 @@ stories; print-edition district stories have none. Mandals are **not** in the ad
 the English title words (`mandal_hint`), and the optional article step reads the dateline (`హైదరాబాద్:`).
 The sitemap has no Telugu headline, only a Telugu photo caption; the Telugu headline comes from the article step.
 
-**How to run:** Runtime > Run all. Step 1 prints the layout of one day so you can check the rules. Step 3 gathers.
+**How to run:** Runtime > Run all. Step 1 prints the layout of one day so you can check the rules. Step 2 gathers every day's links (fast), step 3 reads the story pages newest first (slow, polite).
 If Colab disconnects, run all again: finished days are skipped.
 
 **Where results land:** `MyDrive/political-intell/andhrajyothy/`
@@ -43,11 +43,13 @@ If Colab disconnects, run all again: finished days are skipped.
   newer-district and mandal hints, desk code, photo and Telugu caption).
 - `leaders` column: politicians named in the Telugu photo caption or the English title words, matched to our
   AP + Telangana candidate list (with person id). A hint, not checked by hand.
-- `leader_photos.csv` (step 7): one row per photo whose caption names exactly one leader, a starting list of
+- `leader_photos.csv` (step 5): one row per photo whose caption names exactly one leader, a starting list of
   labelled photos for face recognition later. Only addresses are saved; no photos are downloaded.
 - `days.jsonl`: one line per finished day (resume log, with counts).
-- `articles/...` (optional step 5): Telugu headline, published time, dateline place, full text, YouTube ids on the page.
-- `videos.jsonl` (optional step 6): entries from the site's video sitemaps.
+- `articles/...` (step 3): Telugu headline, published time, main photo, description, dateline place, full text,
+  leaders named, YouTube ids on the page. (The site's WordPress API is closed, and the page's JSON-LD has no full
+  text, so the text is read from the page with trafilatura.)
+- `videos.jsonl` (optional step 4): entries from the site's video sitemaps.
 """)
 
 code(r"""
@@ -62,13 +64,11 @@ STOP_AT = "2014-06-02"        # oldest day to gather (walks back to this or to w
 STOP_AFTER_MISSING = 30       # stop when this many days in a row have no sitemap (end of archive)
 SITEMAP_PAUSE = 1.5           # seconds between sitemap downloads (plus up to 1s jitter)
 
-# Optional step 5: fetch article pages for full text. Slow (one page every ARTICLE_PAUSE seconds).
+# Step 3: fetch article pages for full text. Slow (one page every ARTICLE_PAUSE seconds).
 ARTICLE_SCOPES = ["andhra", "telangana", "politics"]   # which stories to fetch text for
 ARTICLE_PAUSE = 2.0
 ARTICLE_MAX_PER_RUN = 3000
 
-# WordPress API: harish sees it open from India. Paste the exact address that worked for you, if different.
-WP_API_BASES = ["https://www.andhrajyothy.com/wp-json", "https://www.andhrajyothy.com/?rest_route="]
 
 DRIVE_DIR = "/content/drive/MyDrive/political-intell"
 RAW = "https://raw.githubusercontent.com/examiner234/political-intell/""" + BRANCH + r"""/colab/data/"
@@ -200,36 +200,7 @@ for r in [r for r in recs if r["mandal_hint"]][:10]:
 """)
 
 md(r"""
-## Step 2. Is the WordPress API open from here?
-If it answers, step 4 can take Telugu headline, category and full text straight from it, day by day.
-""")
-
-code(r"""
-WP = None
-for base in WP_API_BASES:
-    sep = "&" if "?" in base else "?"
-    url = f"{base}/wp/v2/posts{sep}per_page=1&_fields=id,date,link,title,categories"
-    try:
-        got = fetch(url, tries=1, want_headers=True)
-    except Refused as e:
-        print(base, "->", e); continue
-    if got is None:
-        print(base, "-> not found"); continue
-    body, headers = got
-    try:
-        data = json.loads(body)
-    except ValueError:
-        print(base, "-> not JSON (a web page came back)"); continue
-    if isinstance(data, list):
-        WP = base
-        print(base, "-> OPEN. total posts:", headers.get("X-WP-Total"), "| sample:", json.dumps(data[:1], ensure_ascii=False)[:400])
-        break
-    print(base, "-> JSON but not a post list:", str(data)[:200])
-print("WordPress API in use:" if WP else "WordPress API not available; sitemaps only.", WP or "")
-""")
-
-md(r"""
-## Step 3. Gather every day's sitemap, newest first
+## Step 2. Gather every day's sitemap, newest first
 """)
 
 code(r"""
@@ -319,60 +290,14 @@ while day >= stop:
           f'national {rec["national"]}, politics {rec["politics"]}, video {rec["video"]})')
 """)
 
-md(r"""
-## Step 4 (optional). WordPress API, day by day: Telugu headline, categories, full text
-Runs only if step 2 found the API open. Saves to `api/YYYY/YYYY-MM.jsonl`.
-""")
-
 code(r"""
 import html as _html
 def strip_html(s):
     return re.sub(r"\s+", " ", _html.unescape(re.sub(r"<[^>]+>", " ", s or ""))).strip()
-
-if WP:
-    sep = "&" if "?" in WP else "?"
-    cats = {}
-    page = 1
-    while True:
-        got = fetch(f"{WP}/wp/v2/categories{sep}per_page=100&page={page}&_fields=id,name,slug,parent")
-        data = json.loads(got) if got else []
-        if not data: break
-        cats.update({c["id"]: c["slug"] for c in data}); page += 1
-        if len(data) < 100: break
-    print(len(cats), "categories")
-    api_done = {r["day"] for r in load_jsonl(P("api_days.jsonl"))}
-    day = end
-    while day >= stop:
-        d = day.isoformat(); day -= timedelta(days=1)
-        if d in api_done and d < (end - timedelta(days=2)).isoformat():
-            continue
-        nxt = (date.fromisoformat(d) + timedelta(days=1)).isoformat()
-        rows, page, total_pages = [], 1, 1
-        while page <= total_pages:
-            url = (f"{WP}/wp/v2/posts{sep}after={d}T00:00:00&before={nxt}T00:00:00&per_page=100&page={page}"
-                   "&_fields=id,date,modified,link,title,categories,tags,excerpt,content")
-            got = fetch(url, want_headers=True)
-            if got is None: break
-            body, headers = got
-            total_pages = int(headers.get("X-WP-TotalPages", "1") or 1)
-            for p in json.loads(body):
-                rows.append({"wp_id": p["id"], "date": p["date"], "modified": p.get("modified"), "url": p["link"],
-                             "title_te": strip_html(p["title"]["rendered"]),
-                             "categories": [cats.get(c, c) for c in p.get("categories", [])],
-                             "excerpt": strip_html(p.get("excerpt", {}).get("rendered")),
-                             "text": strip_html(p.get("content", {}).get("rendered")),
-                             "youtube_ids": sorted(set(re.findall(r"(?:embed/|v=|youtu\.be/)([A-Za-z0-9_-]{11})", p.get("content", {}).get("rendered", ""))))})
-            page += 1
-            time.sleep(SITEMAP_PAUSE)
-        append_jsonl(P("api", d[:4], f"{d[:7]}.jsonl"), rows)
-        append_jsonl(P("api_days.jsonl"), [{"day": d, "posts": len(rows)}])
-        print(d, len(rows), "posts from the API")
-else:
-    print("Skipped: the WordPress API did not answer in step 2.")
 """)
 
 md(r"""
-## Step 5 (optional). Article pages: Telugu headline, published time, dateline place, full text
+## Step 3. Article pages: Telugu headline, published time, dateline place, full text
 Fetches pages for the scopes in `ARTICLE_SCOPES`, newest first, one every `ARTICLE_PAUSE` seconds.
 Skips stories already saved. Run it as many times as you like.
 """)
@@ -404,7 +329,7 @@ def read_article(url):
     dm = re.match(r"^\s*([^\s:,()]{2,25}(?:[ ,][^\s:,()]{2,25}){0,3})\s*(?:,[^:]{0,40})?(?:\([^)]{0,30}\))?\s*:", first)
     return {"title_te": meta(h, "og:title") or (re.search(r"<h1[^>]*>(.*?)</h1>", h, re.S) and strip_html(re.search(r"<h1[^>]*>(.*?)</h1>", h, re.S).group(1))),
             "published": meta(h, "article:published_time"), "modified": meta(h, "article:modified_time"),
-            "author": meta(h, "author"), "keywords": meta(h, "keywords") or meta(h, "news_keywords"),
+            "image": meta(h, "og:image"), "author": meta(h, "author"), "keywords": meta(h, "keywords") or meta(h, "news_keywords"),
             "description": meta(h, "og:description") or meta(h, "description"),
             "dateline": dm.group(1) if dm else None, "text": text,
             "youtube_ids": sorted(set(re.findall(r"(?:youtube(?:-nocookie)?\.com/(?:embed/|watch\?v=)|youtu\.be/)([A-Za-z0-9_-]{11})", h)))}
@@ -441,7 +366,7 @@ for i, r in enumerate(todo[:ARTICLE_MAX_PER_RUN]):
 """)
 
 md(r"""
-## Step 6 (optional). Video sitemaps
+## Step 4 (optional). Video sitemaps
 Saves every entry in the site's video sitemaps to `videos.jsonl`, with the YouTube id where the player is YouTube.
 Useful later for matching a leader's quote to the exact video.
 """)
@@ -472,7 +397,7 @@ for vm in vid_maps:
 """)
 
 md(r"""
-## Step 7. Summary: stories per month by state, and the busiest districts
+## Step 5. Summary: stories per month by state, and the busiest districts
 """)
 
 code(r"""

@@ -69,7 +69,7 @@ NEW_DISTRICTS = {
 # Short web-desk codes seen just before the id (2024-02-23). Print-edition district stories carry none.
 # The notebook's first cell lists the most common last words of each day so this list can grow.
 DESK_TAGS = {"anr", "pvch", "suchi", "vk", "sri", "siva", "sdr", "avr", "vsl", "vrv", "nag", "psnr",
-             "kjr", "pcs", "sgr", "srn", "ssd", "spl"}
+             "kjr", "pcs", "sgr", "srn", "ssd", "spl", "bsb"}
 ID_RE = re.compile(r"-(\d{5,})\.html$")
 
 
