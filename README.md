@@ -74,3 +74,11 @@ refusals; it pauses 5 minutes if over half of the last 60 fail), then downloads 
 3 at a time per site, and extracts title, date, text, main image link and inline image links with trafilatura.
 Saves 1,000 articles per file in `kcr/articles/`, resumable. `short_text` marks texts under 400 characters for a
 later Playwright retry. `build_articles_nb.py` regenerates it.
+
+## Hour windows on past dates (tested 2026-12-20, query "Telangana", 5 days from 2023 to 2026)
+- `after:`/`before:` with epoch seconds, ISO times or "date time" returned 0 items on every day.
+- `when:2h` / `when:1d` ignore `before:` and return the last 2 hours / last day counted from now.
+- So past dates can't be sliced below one day. A full-day "Telangana" search returned 46 to 77 items, under the 100 cap,
+  yet district and topic searches for the same day found about 3.5 times as many unique items
+  (240 vs 71 on 2024-06-04; 271 vs 72 on 2025-03-12). Many narrow searches return about 10 items.
+Scripts: `gnews_test/hour_window_test.py`, `gnews_test/split_test.py`.
