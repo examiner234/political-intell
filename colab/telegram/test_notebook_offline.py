@@ -44,10 +44,19 @@ class FakeClient:
                                          from_id=T.PeerUser(987654) if grp else None,
                                          fwd_from=T.MessageFwdHeader(date=T0, from_name="Ramesh Secret") if grp and k % 4 == 0 else None)
                                for k in range(1, 81)]
+            for m in self.msgs[c.id]:     # every 5th post is an e-paper PDF; some have no caption
+                if m.id % 5 == 0:
+                    m.media = T.MessageMediaDocument(document=T.Document(
+                        id=c.id * 1000 + m.id, access_hash=1, file_reference=b"", date=m.date,
+                        mime_type="application/pdf", size=2_500_000, dc_id=1,
+                        attributes=[T.DocumentAttributeFilename(file_name="Eenadu AP: Guntur.pdf")]))
+                    if m.id % 10 == 0:
+                        m.message = ""
             self.msgs[c.id].insert(5, T.MessageService(id=1000, peer_id=T.PeerChannel(c.id), date=T0,
                                                        action=T.MessageActionChatEditTitle(title="x")))
         self.flood_once = True
         self.calls = []
+        self.downloads = 0
 
     async def iter_dialogs(self):
         for c in self.chans:
@@ -67,6 +76,12 @@ class FakeClient:
                 self.flood_once = False
                 raise errors.FloodWaitError(request=None, capture=0)
             yield m
+
+    async def download_media(self, m, file=None):
+        self.downloads += 1
+        with open(file, "wb") as f:
+            f.write(b"%PDF-1.4 fake " + str(m.id).encode())
+        return file
 
     async def get_entity(self, name):
         for c in self.chans:
@@ -123,10 +138,19 @@ def main():
     assert all1["date_ist"].min() >= "2026-12-01" and all1["date_ist"].max() < "2026-12-11", (all1["date_ist"].min(), all1["date_ist"].max())
     assert all1.duplicated(["channel_id", "message_id"]).sum() == 0
     n1 = len(all1)
+    pdfs = __import__("pandas").read_csv(os.path.join(d, "pdf_index.csv"))
+    assert len(pdfs) == 3 * 8 and fake.downloads == 24, (len(pdfs), fake.downloads)   # posts 25..64, every 5th
+    first = pdfs.iloc[0]
+    assert os.path.exists(os.path.join(d, first["pdf_path"])), first["pdf_path"]
+    assert first["pdf_path"].startswith("pdfs/apnews/2026-12-0") and first["pdf_path"].endswith("Eenadu AP_ Guntur.pdf"), first["pdf_path"]
+    assert all1["pdf_path"].notna().sum() == 24                  # caption-less PDF posts are kept too
+    print("PDFs:", len(pdfs), "e.g.", first["pdf_path"])
     print("run 1:", n1, "posts;", all1["date_ist"].min(), "to", all1["date_ist"].max())
     t = all1[all1["text"].str.contains("తెనాలి")].iloc[0]
     assert t["districts"] == "Guntur" and t["mandals"] == "Tenali (Guntur)", t.to_dict()
-    assert (all1["same_text_channels"] == 3).all()            # all three fake sources post the same stories
+    has_text = all1["text"].fillna("") != ""
+    assert (all1.loc[has_text, "same_text_channels"] == 3).all()   # all three fake sources post the same stories
+    assert (all1.loc[~has_text, "same_text_channels"] == 1).all()  # PDFs with no caption are not counted as repeats
     assert os.path.exists(os.path.join(d, "keyword_matches.csv"))
     assert os.path.exists(os.path.join(d, "channels", "apnews.csv"))
     assert json.load(open(os.path.join(d, "picks.json"))).keys() == {"1", "2", "4"}
@@ -141,6 +165,10 @@ def main():
     assert all(cb.value for cb in g2["BOXES"])                   # picks remembered
     run_cells(g2, [download, save])
     print("run 2 calls:", fake.calls)
+    pdfs2 = __import__("pandas").read_csv(os.path.join(d, "pdf_index.csv"))
+    assert fake.downloads == 24 + 3 * (len(pdfs2) // 3 - 8), fake.downloads     # old PDFs were not fetched again
+    assert pdfs2.duplicated(["channel_id", "message_id", "file_id"]).sum() == 0
+    print("PDFs after run 2:", len(pdfs2), "| downloads in total:", fake.downloads)
     older = [c for c in fake.calls if c[3]]
     assert older and all(c[1] is not None for c in older)       # gap before 1 Dec filled with max_id
     newer = [c for c in fake.calls if c[2]]

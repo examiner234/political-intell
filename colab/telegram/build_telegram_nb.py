@@ -15,8 +15,8 @@ def code(s): cells.append({"cell_type": "code", "metadata": {}, "execution_count
 md(r"""
 # Telegram news channels downloader (Andhra Pradesh)
 
-Downloads posts from the Telegram channels and groups that **you** pick from your own Telegram (the ones
-you have already joined), with date, text, links, views and forwards, tags each post with the AP districts and mandals it names, and saves
+Downloads **every PDF** (e-papers and the like) posted in the Telegram channels and groups that **you** pick
+from your own Telegram (the ones you have already joined), plus each post's date, text, links, views and forwards, tags each post with the AP districts and mandals it names, and saves
 everything to your Google Drive.
 
 **What you need once:** your own Telegram `api_id` and `api_hash`. Get them at https://my.telegram.org >
@@ -35,6 +35,8 @@ access). If they are not there, the notebook asks for them each run.
    stopped and only fetches new posts.
 
 **Where results land:** `MyDrive/political-intell/telegram/`
+- `pdfs/<channel>/<YYYY-MM-DD>/<original file name>.pdf`: the PDFs, by the day they were posted (IST).
+- `pdf_index.csv`: one row per PDF: channel, date, file name, size, post link, caption.
 - `all_channels.csv` / `.parquet`: every post from every picked channel, newest last.
 - `channels/<channel>.csv` / `.parquet`: one file per channel.
 - `keyword_matches.csv`: only posts with one of your keywords (if you set any).
@@ -49,6 +51,7 @@ only the text, date, links and media type. It waits whenever Telegram asks it to
 
 code(r"""
 !pip -q install telethon
+!pip -q install cryptg || echo "cryptg not installed: downloads still work, just slower"
 """)
 
 code(r"""
@@ -64,8 +67,12 @@ EXTRA_CHANNELS = [
 # Show channels and groups that have no public @username (private ones you joined by invite) in the pick list?
 INCLUDE_PRIVATE = False
 
-# Optional keyword filter, Telugu or English. All posts are still saved; posts with any of these words
-# also go to keyword_matches.csv and get a "keywords" column. Leave empty for no filter.
+# PDFs: the main job. Every PDF in the date range is saved to pdfs/<channel>/<date>/.
+DOWNLOAD_PDFS = True
+MAX_PDF_MB = 200                 # skip PDFs bigger than this
+
+# Optional, OFF by default: keyword filter, Telugu or English. Nothing is skipped because of it; posts with
+# any of these words also go to keyword_matches.csv. Leave the list empty to switch it off.
 KEYWORDS = [
     # "గుంటూరు", "Guntur", "రైతు", "farmers",
 ]
@@ -77,7 +84,7 @@ EXTRA_PLACE_NAMES = {
     "మంగళగిరి": ("Guntur", "Mangalagiri"),
 }
 
-# Media (photos/videos) are OFF by default: they are big and slow.
+# Other media (photos/videos) are OFF by default: they are big and slow.
 DOWNLOAD_MEDIA = False
 MEDIA_TYPES = {"photo"}          # add "video", "document" if you want them
 MAX_MEDIA_MB = 5                 # skip files bigger than this
@@ -100,9 +107,12 @@ try:
 except Exception:
     DRIVE_DIR = os.path.abspath("political-intell-telegram")
     print("Not in Colab: saving to", DRIVE_DIR)
-RAW_DIR, CH_DIR, MEDIA_DIR = (os.path.join(DRIVE_DIR, x) for x in ("raw", "channels", "media"))
-for d in (DRIVE_DIR, RAW_DIR, CH_DIR):
+RAW_DIR, CH_DIR, MEDIA_DIR, PDF_DIR = (os.path.join(DRIVE_DIR, x) for x in ("raw", "channels", "media", "pdfs"))
+for d in (DRIVE_DIR, RAW_DIR, CH_DIR, PDF_DIR):
     os.makedirs(d, exist_ok=True)
+PDF_INDEX = os.path.join(DRIVE_DIR, "pdf_index.jsonl")      # one line per saved PDF; pdf_index.csv is made from it
+TMP_DIR = "/content/tmp_pdf" if os.path.isdir("/content") else os.path.join(DRIVE_DIR, "..", "tmp_pdf")
+os.makedirs(TMP_DIR, exist_ok=True)
 STATE_FILE = os.path.join(DRIVE_DIR, "state.json")
 PICKS_FILE = os.path.join(DRIVE_DIR, "picks.json")
 LOGIN_FILE = os.path.join(DRIVE_DIR, "telegram_login.txt")
@@ -242,6 +252,7 @@ except Exception as ex:
 code(r"""
 # ---------- Download ----------
 from telethon.tl.types import Message
+import re, shutil
 
 def _picked():
     out = [c for c, cb in zip(FOUND, BOXES) if cb.value]
@@ -281,6 +292,54 @@ def _flush(path, rows, st, key):
     STATE[key] = st
     save_json(STATE_FILE, STATE)
 
+def _load_pdf_done():
+    done = {}
+    if os.path.exists(PDF_INDEX):
+        with open(PDF_INDEX, encoding="utf-8") as f:
+            for line in f:
+                try:
+                    r = json.loads(line)
+                except Exception:
+                    continue
+                if os.path.exists(os.path.join(DRIVE_DIR, r["pdf_path"])):
+                    done[(r["channel_id"], r["message_id"], r["file_id"])] = r["pdf_path"]
+    return done
+
+PDF_DONE = _load_pdf_done()
+
+async def _save_pdf(m, c, row):
+    # resume-safe: a PDF is skipped when its (channel, post, file) is already in pdf_index and on Drive
+    fid = getattr(getattr(m, "document", None), "id", None) or 0
+    k = (c["id"], m.id, fid)
+    if k in PDF_DONE:
+        return PDF_DONE[k]
+    size_mb = row["media_size_mb"] or 0
+    if size_mb > MAX_PDF_MB:
+        print(f"    skipped a {size_mb:.0f} MB PDF (over MAX_PDF_MB): {row['post_url']}")
+        return ""
+    chan = re.sub(r"[^\w\-]+", "_", c["username"] or c["title"] or str(c["id"]))[:60]
+    folder = os.path.join(PDF_DIR, chan, row["date_ist"][:10])
+    os.makedirs(folder, exist_ok=True)
+    name = safe_name(row["file_name"], f"{chan}_{m.id}.pdf")
+    dest = os.path.join(folder, name)
+    if os.path.exists(dest):                      # same name posted twice that day: keep both
+        dest = os.path.join(folder, f"{m.id}_{name}")
+    tmp = os.path.join(TMP_DIR, f"{c['id']}_{m.id}.part")
+    got = await client.download_media(m, file=tmp)
+    if not got:
+        return ""
+    shutil.move(got, dest)                         # only finished files reach Drive
+    rel = os.path.relpath(dest, DRIVE_DIR)
+    rec = {"channel_id": c["id"], "channel": c["title"], "channel_username": c["username"],
+           "source_type": c.get("kind", "channel"), "date_ist": row["date_ist"], "message_id": m.id,
+           "file_id": fid, "file_name": row["file_name"] or name, "size_mb": size_mb,
+           "post_url": row["post_url"], "caption": row["text"], "pdf_path": rel}
+    with open(PDF_INDEX, "a", encoding="utf-8") as f:
+        f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+    PDF_DONE[k] = rel
+    print(f"    PDF {row['date_ist'][:10]}  {name}  ({size_mb} MB)")
+    return rel
+
 async def _scan(c, st, key, path, kind, **kw):
     # kind "older": posts before what we already have; "newer": from where we stopped
     rows, n = [], 0
@@ -298,13 +357,15 @@ async def _scan(c, st, key, path, kind, **kw):
         if getattr(m, "action", None):
             continue
         row = message_row(m, c)
-        if DOWNLOAD_MEDIA and row["media"] in MEDIA_TYPES and (row["media_size_mb"] or 0) <= MAX_MEDIA_MB:
+        if DOWNLOAD_PDFS and is_pdf(m):
+            row["pdf_path"] = await _save_pdf(m, c, row)
+        elif DOWNLOAD_MEDIA and row["media"] in MEDIA_TYPES and (row["media_size_mb"] or 0) <= MAX_MEDIA_MB:
             folder = os.path.join(MEDIA_DIR, key)
             os.makedirs(folder, exist_ok=True)
             hit = glob.glob(os.path.join(folder, f"{m.id}.*"))
             p = hit[0] if hit else await client.download_media(m, file=os.path.join(folder, str(m.id)))
             row["media_path"] = os.path.relpath(p, DRIVE_DIR) if p else ""
-        if SKIP_EMPTY and not (row["text"].strip() or row["links"] or row["media_path"]):
+        if SKIP_EMPTY and not (row["text"].strip() or row["links"] or row["media_path"] or row["pdf_path"]):
             continue
         rows.append(row)
         n += 1
@@ -376,8 +437,15 @@ for key, st in STATE.items():
         df = df[df["date_ist"] < (TO_DT.strftime("%Y-%m-%d"))]
     frames.append(df)
 
+if os.path.exists(PDF_INDEX):
+    PDFS = pd.read_json(PDF_INDEX, lines=True, dtype=False).drop_duplicates(["channel_id", "message_id", "file_id"], keep="last")
+    PDFS = PDFS.sort_values(["date_ist", "channel"])
+    PDFS.to_csv(os.path.join(DRIVE_DIR, "pdf_index.csv"), index=False, encoding="utf-8-sig")
+    print(f"{len(PDFS):,} PDFs saved in {PDF_DIR} ({PDFS['size_mb'].sum():,.0f} MB); list in pdf_index.csv")
+    print(PDFS.groupby("channel")["message_id"].count().sort_values(ascending=False).to_string())
+
 if not frames:
-    print("Nothing downloaded yet.")
+    print("No posts downloaded yet.")
 else:
     ALL = pd.concat(frames, ignore_index=True)
     ALL["text"] = ALL["text"].fillna("")

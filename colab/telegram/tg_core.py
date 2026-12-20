@@ -108,7 +108,28 @@ def message_row(msg, ch):
         "media": media_kind(msg),
         "media_size_mb": round(f.size / 1e6, 2) if f is not None and getattr(f, "size", None) else None,
         "media_path": "",
+        "file_name": (getattr(f, "name", None) or "") if f is not None else "",
+        "pdf_path": "",
     }
+
+
+def is_pdf(msg):
+    f = getattr(msg, "file", None) if getattr(msg, "media", None) is not None else None
+    if f is None:
+        return False
+    mime = (getattr(f, "mime_type", "") or "").lower()
+    name = (getattr(f, "name", "") or "").lower()
+    return mime == "application/pdf" or name.endswith(".pdf")
+
+
+def safe_name(name, fallback):
+    """A file name that is safe on Google Drive; keeps Telugu letters."""
+    name = re.sub(r'[\\/:*?"<>|\x00-\x1f]+', "_", (name or "").strip()).strip(". ")
+    if not name:
+        name = fallback
+    if not name.lower().endswith(".pdf"):
+        name += ".pdf"
+    return name[:150]
 
 
 # ---------------------------------------------------------------- keywords

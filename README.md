@@ -89,7 +89,9 @@ Scripts: `gnews_test/hour_window_test.py`, `gnews_test/split_test.py`.
 Logs in with your own Telegram account (api_id and api_hash from my.telegram.org, kept in Colab Secrets
 as `TG_API_ID` / `TG_API_HASH` or typed at run time; the login is saved only in your Drive). Lists the
 channels and groups you have already joined and lets you tick the ones to download (ticks are remembered).
-Saves date, text, links, views, forwards and media type for each post, never who wrote a post in a group.
+Downloads every PDF (e-papers) in the date range to `pdfs/<channel>/<YYYY-MM-DD>/` with the original file
+names, skips ones already saved, and lists them in `pdf_index.csv`. Also saves date, text, links, views,
+forwards and media type for each post, never who wrote a post in a group. Keyword filter is optional and off.
 Resumable, waits when Telegram asks, and tags each post with the AP districts (Telugu + English) and
 mandals (English; add Telugu spellings in `EXTRA_PLACE_NAMES`) it names. Results go to
 `MyDrive/political-intell/telegram/`: `all_channels.csv/.parquet`, one file per channel, `keyword_matches.csv`.
