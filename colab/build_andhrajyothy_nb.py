@@ -35,7 +35,7 @@ stories; print-edition district stories have none. Mandals are **not** in the ad
 the English title words (`mandal_hint`), and the optional article step reads the dateline (`హైదరాబాద్:`).
 The sitemap has no Telugu headline, only a Telugu photo caption; the Telugu headline comes from the article step.
 
-**How to run:** Runtime > Run all. Step 1 prints the layout of one day so you can check the rules. Step 2 gathers every day's links (fast), step 3 reads the story pages newest first (slow, polite).
+**How to run:** Runtime > Run all. First comes a quick test of one whole day (CSV to Drive); it stops there while `ONLY_ONE_DAY = True`. Step 1 prints the layout of one day so you can check the rules. Step 2 gathers every day's links (fast), step 3 reads the story pages newest first (slow, polite).
 If Colab disconnects, run all again: finished days are skipped.
 
 **Where results land:** `MyDrive/political-intell/andhrajyothy/`
@@ -58,6 +58,8 @@ code(r"""
 
 code(r"""
 # ---------- Settings (edit these) ----------
+ONE_DAY = None                # quick test: one whole day; None = yesterday (India time), or e.g. "2026-12-19"
+ONLY_ONE_DAY = True           # True: stop after the one-day test. False: go on and walk back day by day.
 SAMPLE_DAY = "2024-02-23"     # day used in step 1 to print the address layout
 END = None                    # newest day to gather; None = today (India time)
 STOP_AT = "2014-06-02"        # oldest day to gather (walks back to this or to where the archive ends)
@@ -66,7 +68,7 @@ SITEMAP_PAUSE = 1.5           # seconds between sitemap downloads (plus up to 1s
 
 # Step 3: fetch article pages for full text. Slow (one page every ARTICLE_PAUSE seconds).
 ARTICLE_SCOPES = ["andhra", "telangana", "politics"]   # which stories to fetch text for
-ARTICLE_PAUSE = 2.0
+ARTICLE_PAUSE = 1.5
 ARTICLE_MAX_PER_RUN = 3000
 
 
@@ -155,6 +157,154 @@ def leaders_for(captions, slug):
     return find_leaders(LEADERS, [c for c in captions if c], slug_tokens(slug or ""))
 """)
 
+code(r"""
+# ---------- Helpers: day sitemaps and story pages ----------
+import html as _html
+def strip_html(s):
+    return re.sub(r"\s+", " ", _html.unescape(re.sub(r"<[^>]+>", " ", s or ""))).strip()
+
+def day_sitemap_url(d):
+    return f"{SITE}/sitemaps/post-sitemap-{d.year}/post-sitemap-{d.isoformat()}.xml"
+
+
+_year_cache = {}
+def year_rows(y):
+    # The year file (post-sitemap-YYYY.xml) is either a list of day files or one big list of stories.
+    if y not in _year_cache:
+        body = fetch(f"{SITE}/sitemaps/post-sitemap-{y}.xml")
+        _year_cache[y] = parse_sitemap(body) if body else (None, [])
+        time.sleep(SITEMAP_PAUSE)
+    return _year_cache[y]
+
+def get_day(d):
+    # One day's story rows: the dated file first; if the site names it differently (e.g. this year),
+    # look the day up in the year file. None means no sitemap for that day.
+    body = fetch(day_sitemap_url(date.fromisoformat(d)))
+    if body is not None:
+        return parse_sitemap(body)[1]
+    kind, rows = year_rows(int(d[:4]))
+    if kind == "index":
+        parts = [r["loc"] for r in rows if d in r["loc"]]
+        if not parts:
+            return None
+        out = []
+        for loc in parts:
+            b = fetch(loc)
+            if b:
+                out += parse_sitemap(b)[1]
+        return out
+    if kind == "urlset":
+        got = [r for r in rows if (r.get("lastmod") or "")[:10] == d]
+        return got or None
+    return None
+
+
+# Page text comes as: headline / "ABN , Publish Date - ... " / summary / body ("place: ...") / "ఇవీ చదవండి:" + related headlines.
+READ_MORE = re.compile(r"^(ఇవీ చదవండి|ఇవి కూడా చదవండి|ఇవీ చదవండి|ఇది కూడా చదవండి|మరిన్ని వార్తలు|Also Read|Read Also)")
+def clean_text(text, title=None, summary=None):
+    lines = [l.strip() for l in (text or "").split("\n") if l.strip()]
+    body, related, source_line, cut = [], [], None, False
+    for l in lines:
+        if cut:
+            related.append(l); continue
+        if READ_MORE.match(l):
+            cut = True; continue
+        if title and l == title.strip():
+            continue
+        if source_line is None and "Publish Date" in l and len(l) < 150:
+            source_line = l; continue
+        if summary and l == summary.strip():
+            continue                      # summary is kept in its own column, not twice in the body
+        body.append(l)
+    dm = re.match(r"^\s*([^:]{2,40}?)\s*:\s", body[0]) if body else None
+    dateline = dm.group(1).strip() if dm and len(dm.group(1).split()) <= 6 else None
+    # "హైదరాబాద్, ఫిబ్రవరి 22 (ఆంధ్రజ్యోతి)" -> place "హైదరాబాద్"; "ఇంటర్నెట్ డెస్క్" stays as it is
+    place = re.split(r"[,(]", dateline)[0].strip() if dateline else None
+    return {"body": "\n".join(body), "dateline": place, "dateline_full": dateline, "source_line": source_line, "related": related[:10]}
+
+try:
+    import trafilatura
+except ImportError:
+    trafilatura = None
+
+def meta(h, name):
+    m = re.search(r'<meta[^>]+(?:property|name)=["\']' + re.escape(name) + r'["\'][^>]+content=["\']([^"\']*)', h, re.I)
+    if not m:
+        m = re.search(r'<meta[^>]+content=["\']([^"\']*)["\'][^>]+(?:property|name)=["\']' + re.escape(name) + r'["\']', h, re.I)
+    return _html.unescape(m.group(1)).strip() if m else None
+
+def read_article(url):
+    body = fetch(url)
+    if body is None:
+        return None
+    h = body.decode("utf-8", "replace")
+    text = None
+    if trafilatura:
+        text = trafilatura.extract(h, include_comments=False, include_tables=False)
+    if not text:
+        m = re.search(r'"articleBody"\s*:\s*"((?:[^"\\]|\\.)*)"', h)
+        text = json.loads('"' + m.group(1) + '"') if m else strip_html(" ".join(re.findall(r"<p[^>]*>(.*?)</p>", h, re.S)))
+    title = meta(h, "og:title") or (re.search(r"<h1[^>]*>(.*?)</h1>", h, re.S) and strip_html(re.search(r"<h1[^>]*>(.*?)</h1>", h, re.S).group(1)))
+    summary = meta(h, "og:description") or meta(h, "description")
+    c = clean_text(text, title, summary)
+    return {"title_te": title, "summary": summary, "source_line": c["source_line"],
+            "published": meta(h, "article:published_time"), "modified": meta(h, "article:modified_time"),
+            "image": meta(h, "og:image"), "author": meta(h, "author"), "keywords": meta(h, "keywords") or meta(h, "news_keywords"),
+            "dateline": c["dateline"], "dateline_full": c["dateline_full"], "text": c["body"], "related": c["related"],
+            "youtube_ids": sorted(set(re.findall(r"(?:youtube(?:-nocookie)?\.com/(?:embed/|watch\?v=)|youtu\.be/)([A-Za-z0-9_-]{11})", h)))}
+
+""")
+
+md(r"""
+## Quick test: one whole day
+Takes the sitemap of `ONE_DAY`, reads **every** story of that day (all sections), and writes one CSV to Drive:
+`andhrajyothy/one_day/<day>.csv`. About 300 stories, one page every `ARTICLE_PAUSE` seconds (roughly 10 to 15 minutes).
+With `ONLY_ONE_DAY = True` the notebook stops after this step.
+""")
+
+code(r"""
+one = ONE_DAY or (datetime.now(IST).date() - timedelta(days=1)).isoformat()
+rows = get_day(one) or []
+print(f"{one}: {len(rows)} stories in the sitemap")
+out_rows = []
+for i, r in enumerate(rows):
+    c = classify(r["loc"], MANDAL_INDEX)
+    a = {}
+    try:
+        a = read_article(r["loc"]) or {}
+    except Refused as e:
+        print("  refused:", e)
+    time.sleep(ARTICLE_PAUSE + random.random())
+    caps = [im["caption"] for im in r.get("images") or [] if im.get("caption")]
+    out_rows.append({
+        "day": one, "id": c["id"], "url": r["loc"], "section": c["section"], "sub": c["sub"], "media": c["media"],
+        "scope": c["scope"], "state": c["state"], "district_old": c["district_old"],
+        "district_new_hint": c["district_new_hint"], "mandal_hint": c["mandal_hint"], "desk_tag": c["desk_tag"],
+        "lastmod": r.get("lastmod"), "published": a.get("published"), "source_line": a.get("source_line"),
+        "title_te": a.get("title_te"), "summary": a.get("summary"), "dateline": a.get("dateline"), "dateline_full": a.get("dateline_full"),
+        "leaders": "; ".join(leaders_for(caps + [a.get("title_te"), a.get("summary")], c["slug"])),
+        "image": a.get("image") or r.get("image_url"), "image_caption": "; ".join(caps),
+        "body": a.get("text"), "body_chars": len(a.get("text") or ""),
+        "youtube_ids": " ".join(a.get("youtube_ids") or []), "slug": c["slug"]})
+    if i % 25 == 0:
+        print(f"  {i+1}/{len(rows)}  {c['scope']:<10} {a.get('dateline') or '':<15} {(a.get('title_te') or '')[:60]}")
+import pandas as pd
+one_df = pd.DataFrame(out_rows)
+os.makedirs(P("one_day"), exist_ok=True)
+one_df.to_csv(P("one_day", f"{one}.csv"), index=False, encoding="utf-8-sig")
+print(f"\nsaved {len(one_df)} stories to {P('one_day', one + '.csv')}")
+if len(one_df):
+    print(one_df["scope"].value_counts().to_string())
+    print("\nstories with no text:", int((one_df["body_chars"] == 0).sum()))
+    print("most common datelines:", one_df["dateline"].value_counts().head(15).to_dict())
+one_df.head(10)
+""")
+
+code(r"""
+if ONLY_ONE_DAY:
+    raise SystemExit("One-day test done. To walk back day by day, set ONLY_ONE_DAY = False in the settings cell and Run all.")
+""")
+
 md(r"""
 ## Step 1. Check the layout: the site's sitemap list, the archive, and one day's addresses
 """)
@@ -176,9 +326,6 @@ top = show_index(SITE + "/sitemaps/sitemap-index.xml")
 archive = show_index(SITE + "/sitemaps/archive-index.xml")
 years = sorted({int(m) for r in archive for m in re.findall(r"post-sitemap-(\d{4})", r["loc"])})
 print("\nyears in the archive:", years)
-
-def day_sitemap_url(d):
-    return f"{SITE}/sitemaps/post-sitemap-{d.year}/post-sitemap-{d.isoformat()}.xml"
 
 sample = date.fromisoformat(SAMPLE_DAY)
 kind, rows = parse_sitemap(fetch(day_sitemap_url(sample)))
@@ -215,37 +362,6 @@ for root, _, files in os.walk(P("items")):
         if fn.endswith(".jsonl"):
             seen.update(r["id"] or r["url"] for r in load_jsonl(os.path.join(root, fn)))
 print(f"{len(done)} days done, {len(seen)} stories saved; walking {end} back to {stop}")
-
-_year_cache = {}
-def year_rows(y):
-    # The year file (post-sitemap-YYYY.xml) is either a list of day files or one big list of stories.
-    if y not in _year_cache:
-        body = fetch(f"{SITE}/sitemaps/post-sitemap-{y}.xml")
-        _year_cache[y] = parse_sitemap(body) if body else (None, [])
-        time.sleep(SITEMAP_PAUSE)
-    return _year_cache[y]
-
-def get_day(d):
-    # One day's story rows: the dated file first; if the site names it differently (e.g. this year),
-    # look the day up in the year file. None means no sitemap for that day.
-    body = fetch(day_sitemap_url(date.fromisoformat(d)))
-    if body is not None:
-        return parse_sitemap(body)[1]
-    kind, rows = year_rows(int(d[:4]))
-    if kind == "index":
-        parts = [r["loc"] for r in rows if d in r["loc"]]
-        if not parts:
-            return None
-        out = []
-        for loc in parts:
-            b = fetch(loc)
-            if b:
-                out += parse_sitemap(b)[1]
-        return out
-    if kind == "urlset":
-        got = [r for r in rows if (r.get("lastmod") or "")[:10] == d]
-        return got or None
-    return None
 
 missing_in_row, day = 0, end
 while day >= stop:
@@ -290,12 +406,6 @@ while day >= stop:
           f'national {rec["national"]}, politics {rec["politics"]}, video {rec["video"]})')
 """)
 
-code(r"""
-import html as _html
-def strip_html(s):
-    return re.sub(r"\s+", " ", _html.unescape(re.sub(r"<[^>]+>", " ", s or ""))).strip()
-""")
-
 md(r"""
 ## Step 3. Article pages: Telugu headline, published time, dateline place, full text
 Fetches pages for the scopes in `ARTICLE_SCOPES`, newest first, one every `ARTICLE_PAUSE` seconds.
@@ -303,37 +413,6 @@ Skips stories already saved. Run it as many times as you like.
 """)
 
 code(r"""
-try:
-    import trafilatura
-except ImportError:
-    trafilatura = None
-
-def meta(h, name):
-    m = re.search(r'<meta[^>]+(?:property|name)=["\']' + re.escape(name) + r'["\'][^>]+content=["\']([^"\']*)', h, re.I)
-    if not m:
-        m = re.search(r'<meta[^>]+content=["\']([^"\']*)["\'][^>]+(?:property|name)=["\']' + re.escape(name) + r'["\']', h, re.I)
-    return _html.unescape(m.group(1)).strip() if m else None
-
-def read_article(url):
-    body = fetch(url)
-    if body is None:
-        return None
-    h = body.decode("utf-8", "replace")
-    text = None
-    if trafilatura:
-        text = trafilatura.extract(h, include_comments=False, include_tables=False)
-    if not text:
-        m = re.search(r'"articleBody"\s*:\s*"((?:[^"\\]|\\.)*)"', h)
-        text = json.loads('"' + m.group(1) + '"') if m else strip_html(" ".join(re.findall(r"<p[^>]*>(.*?)</p>", h, re.S)))
-    first = (text or "").strip().split("\n")[0]
-    dm = re.match(r"^\s*([^\s:,()]{2,25}(?:[ ,][^\s:,()]{2,25}){0,3})\s*(?:,[^:]{0,40})?(?:\([^)]{0,30}\))?\s*:", first)
-    return {"title_te": meta(h, "og:title") or (re.search(r"<h1[^>]*>(.*?)</h1>", h, re.S) and strip_html(re.search(r"<h1[^>]*>(.*?)</h1>", h, re.S).group(1))),
-            "published": meta(h, "article:published_time"), "modified": meta(h, "article:modified_time"),
-            "image": meta(h, "og:image"), "author": meta(h, "author"), "keywords": meta(h, "keywords") or meta(h, "news_keywords"),
-            "description": meta(h, "og:description") or meta(h, "description"),
-            "dateline": dm.group(1) if dm else None, "text": text,
-            "youtube_ids": sorted(set(re.findall(r"(?:youtube(?:-nocookie)?\.com/(?:embed/|watch\?v=)|youtu\.be/)([A-Za-z0-9_-]{11})", h)))}
-
 have = set()
 for root, _, files in os.walk(P("articles")):
     for fn in files:
@@ -360,7 +439,7 @@ for i, r in enumerate(todo[:ARTICLE_MAX_PER_RUN]):
         append_jsonl(P("articles", r["sitemap_day"][:4], f'{r["sitemap_day"][:7]}.jsonl'),
                      [{"id": r["id"], "url": r["url"], "sitemap_day": r["sitemap_day"], "state": r["state"],
                        "district_old": r["district_old"],
-                       "leaders": leaders_for([a.get("title_te"), a.get("description")], r["slug"]), **a}])
+                       "leaders": leaders_for([a.get("title_te"), a.get("summary")], r["slug"]), **a}])
     if i % 50 == 0:
         print(i, r["sitemap_day"], (a or {}).get("dateline"), "|", ((a or {}).get("title_te") or "")[:60])
 """)
