@@ -14,7 +14,7 @@ Runs in four steps. Steps 1 and 2 are free (OpenStreetMap only). Step 3 makes **
 
 Google bills these calls as **Compute Routes Enterprise** (traffic on the road line): 7,000 free a month in India, then $4.50 per 1,000. The default pilot is a few hundred calls, so it stays inside the free 7,000.
 
-Your API key is asked for in step 3 and is never saved. Results go to Google Drive, `MyDrive/political-intell/traffic/`.
+Your API key is asked for in step 3 and is never saved.\n\nGoogle's terms: keep these traffic results for at most 30 days, and don't show them on a non-Google map (so the last cell draws plain dots). Results go to Google Drive, `MyDrive/political-intell/traffic/`.
 '''),
 code('''
 # ---- Settings ----
@@ -180,14 +180,14 @@ quiet.to_csv(f'{OUT_DIR}/{TOWN}_quietest_hours.csv', index=False)
 print(quiet.head(20))
 '''),
 code('''
-import folium
+# Plain dot chart, no background map: Google's terms don't allow its traffic results on a non-Google map.
+import matplotlib.pyplot as plt
 SHOW_SLOT = 'Tue_18'
-m = folium.Map(location=CENTER, zoom_start=14)
-col = lambda c: '#2e7d32' if c is None or c < 0.33 else ('#f9a825' if c < 1 else '#c62828')
-for _, r in seg[seg.slot == SHOW_SLOT].iterrows():
-    folium.CircleMarker((r.mid_lat, r.mid_lng), radius=5, color=col(r.congestion), fill=True,
-                        tooltip=f"{r.road} {r.congestion}").add_to(m)
-m
+d = seg[seg.slot == SHOW_SLOT]
+plt.figure(figsize=(7, 7))
+plt.scatter(d.mid_lng, d.mid_lat, c=d.congestion.fillna(0), cmap='RdYlGn_r', vmin=0, vmax=2, s=18)
+plt.colorbar(label='congestion 0 normal to 2 jammed'); plt.title(f'{TOWN} {SHOW_SLOT}')
+plt.gca().set_aspect('equal'); plt.show()
 '''),
 ]
 nb = {'cells': cells, 'metadata': {'kernelspec': {'name': 'python3', 'display_name': 'Python 3'},
