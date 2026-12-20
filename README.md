@@ -89,3 +89,11 @@ Scripts: `gnews_test/hour_window_test.py`, `gnews_test/split_test.py`.
 24 searches per day (Telangana, Hyderabad, 10 districts, 5 topics in English; 7 places in Telugu), newest day first by
 default, decoding links while gathering. Saves monthly files under `MyDrive/political-intell/news/items/`, resumes by day.
 Tested on 2025-03-11 and 2025-03-12: 275 and 273 found, 412 of 425 new articles decoded, 2-3 minutes a day.
+
+## colab/youtube/ — daily uploads from Telugu news, party and leader channels (YouTube Data API)
+
+`youtube_daily.ipynb` (built by `build_nb.py` from `yt_core.py`) reads each channel's uploads playlist with
+`playlistItems.list` and the details with `videos.list` (1 quota unit per 50 videos each; no `search.list`), and appends
+new videos to `MyDrive/political-intell/youtube/videos.csv` without repeats. Starter list: `channels.csv` (35 channels:
+TV news, digital news, parties, leaders), refs from public search results, checked by the notebook at run time.
+`python3 test_core.py` runs it against a fake API. Status (2026-12-20): tested offline only; not yet run with a real key.
