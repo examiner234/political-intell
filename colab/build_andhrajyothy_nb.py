@@ -21,7 +21,7 @@ Columns: id (number at the end of the address), day, url, section, district (fro
 (place or "ఇంటర్నెట్ డెస్క్"), source line, body (full text, "ఇవీ చదవండి" and what follows cut off), image, image caption.
 
 **Run:** Runtime > Run all. It starts at the day before yesterday and goes back one day at a time to 2020-01-01,
-reading 8 story pages at once (about a minute a day). Finished days are skipped, so after a disconnect just Run all
+working on 4 days at once and reading 8 story pages per day at once. Finished days are skipped, so after a disconnect just Run all
 again. `ONLY_ONE_DAY = True` does a single day.
 """)
 
@@ -34,7 +34,8 @@ code(r"""
 ONLY_ONE_DAY = False       # True: one day only. False: walk back day by day to STOP_AT.
 START_DAY = None           # None = the day before yesterday (India time); or e.g. "2024-02-23"
 STOP_AT = "2020-01-01"     # oldest day to collect
-WORKERS = 8                # story pages read at the same time
+DAY_WORKERS = 4            # days worked on at the same time
+WORKERS = 8                # story pages read at the same time within each day (4 x 8 = 32 pages at once)
 PAUSE = 0.3                # seconds each worker waits between pages
 DRIVE_DIR = "/content/drive/MyDrive/political-intell"
 """)
@@ -43,6 +44,8 @@ code(r"""
 # ---------- Setup and helpers ----------
 import os, re, csv, time, random, html, urllib.request, urllib.error
 from concurrent.futures import ThreadPoolExecutor
+import threading
+SAVE_LOCK = threading.Lock()    # one day at a time writes to the Drive files
 import xml.etree.ElementTree as ET
 from datetime import date, datetime, timedelta, timezone
 import trafilatura
@@ -69,6 +72,18 @@ def ids_in(year):
         p = os.path.join(OUT, f"andhrajyothy_{year}.csv")
         _ids[year] = {r["id"] for r in csv.DictReader(open(p, encoding="utf-8"))} if os.path.exists(p) else set()
     return _ids[year]
+
+def write_progress():
+    done_now = days_done()
+    # days finish out of order when several run at once, so also show the unbroken run back from the start
+    d, gap_free = START, None
+    while d in done_now:
+        gap_free = d
+        d = (date.fromisoformat(d) - timedelta(days=1)).isoformat()
+    with open(PROGRESS, "w", encoding="utf-8") as f:
+        f.write(f"updated: {datetime.now(IST):%Y-%m-%d %H:%M} India time\n"
+                f"every day done from {START} back to: {gap_free or 'none yet'}\n"
+                f"days finished: {len(done_now)}\noldest day finished: {min(done_now)}\n")
 
 def append_csv(path, rows, fields):
     new = not os.path.exists(path)
@@ -184,38 +199,39 @@ def collect_day(d):
     t0 = time.time()
     with ThreadPoolExecutor(WORKERS) as ex:
         out = list(ex.map(one, rows))
-    have = ids_in(d[:4])
-    out = [r for r in out if r.get("id") and r["id"] not in have]
-    append_csv(os.path.join(OUT, f"andhrajyothy_{d[:4]}.csv"), out, COLUMNS)
-    have.update(r["id"] for r in out)
-    empty = sum(1 for r in out if not r.get("body_chars"))
-    append_csv(DONE, [{"day": d, "stories": len(out), "without_text": empty}], ["day", "stories", "without_text"])
-    done_now = days_done()
-    with open(PROGRESS, "w", encoding="utf-8") as f:
-        f.write(f"last day finished: {d}\nupdated: {datetime.now(IST):%Y-%m-%d %H:%M} India time\n"
-                f"days finished: {len(done_now)}\noldest day finished: {min(done_now)}\n"
-                f"newest day finished: {max(done_now)}\n")
+    with SAVE_LOCK:
+        have = ids_in(d[:4])
+        out = [r for r in out if r.get("id") and r["id"] not in have]
+        append_csv(os.path.join(OUT, f"andhrajyothy_{d[:4]}.csv"), out, COLUMNS)
+        have.update(r["id"] for r in out)
+        empty = sum(1 for r in out if not r.get("body_chars"))
+        append_csv(DONE, [{"day": d, "stories": len(out), "without_text": empty}], ["day", "stories", "without_text"])
+        write_progress()
     print(f"{d}: {len(out)} stories saved ({empty} without text) in {time.time() - t0:.0f}s")
     return out
 """)
 
 code(r"""
 # ---------- Collect ----------
-day = START_DAY or (datetime.now(IST).date() - timedelta(days=2)).isoformat()
+START = START_DAY or (datetime.now(IST).date() - timedelta(days=2)).isoformat()
 done = days_done()
-print("starting at", day, "|", len(done), "days already saved")
-missing = 0
-while day >= STOP_AT:
-    if day in done and not ONLY_ONE_DAY:
-        pass                                   # already saved
-    else:
-        got = collect_day(day)
-        missing = missing + 1 if got is None else 0
-        if missing >= 60:
-            print("60 days in a row without a sitemap: the archive seems to end here."); break
+todo, d = [], START
+while d >= STOP_AT:
+    if d not in done or ONLY_ONE_DAY:
+        todo.append(d)
     if ONLY_ONE_DAY:
         break
-    day = (date.fromisoformat(day) - timedelta(days=1)).isoformat()
+    d = (date.fromisoformat(d) - timedelta(days=1)).isoformat()
+print(f"starting at {START} | {len(done)} days already saved | {len(todo)} days to do, {DAY_WORKERS} at a time")
+missing = 0
+for k in range(0, len(todo), DAY_WORKERS):
+    batch = todo[k:k + DAY_WORKERS]                      # newest first
+    with ThreadPoolExecutor(DAY_WORKERS) as ex:
+        results = list(ex.map(collect_day, batch))
+    for got in results:
+        missing = missing + 1 if got is None else 0
+    if missing >= 60:
+        print("60 days in a row without a sitemap: the archive seems to end here."); break
 """)
 
 code(r"""

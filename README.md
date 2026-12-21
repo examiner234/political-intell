@@ -94,7 +94,7 @@ Tested on 2025-03-11 and 2025-03-12: 275 and 273 found, 412 of 425 new articles 
 
 [Open in Colab](https://colab.research.google.com/github/examiner234/political-intell/blob/claude/project-thread-6ac8ey/colab/andhrajyothy_sitemaps.ipynb).
 Starts at the day before yesterday and walks back to 2020-01-01. For each day it reads the daily sitemap
-(`/sitemaps/post-sitemap-YYYY/post-sitemap-YYYY-MM-DD.xml`), reads every story page (8 at once, trafilatura), and
+(`/sitemaps/post-sitemap-YYYY/post-sitemap-YYYY-MM-DD.xml`), reads every story page (4 days at once, 8 pages per day at once, trafilatura), and
 appends to `MyDrive/political-intell/andhrajyothy/andhrajyothy_YYYY.csv` (id, day, url, section, district, lastmod,
 published, title, summary, dateline, source line, body cut at "ఇవీ చదవండి", image, caption). `days_done.csv` lists
 finished days and `progress.txt` the last day finished; a rerun carries on and skips stories already saved. The site's WordPress API is closed, so text comes from each page. Analysis
