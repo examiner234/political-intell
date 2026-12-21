@@ -13,7 +13,9 @@ md(r"""
 For each day it reads the site's daily sitemap
 (`https://www.andhrajyothy.com/sitemaps/post-sitemap-2026/post-sitemap-2026-12-19.xml`), opens every story on it,
 and adds every story to one file per year on Drive: `MyDrive/political-intell/andhrajyothy/andhrajyothy_2026.csv`,
-`andhrajyothy_2025.csv` ... (finished days are listed in `days_done.csv`).
+`andhrajyothy_2025.csv` ... Finished days are listed in `days_done.csv`, and `progress.txt` shows the last day
+finished, so you can see how far it got. If it stops midway, Run all again: it carries on from where it stopped,
+and a day that was cut off halfway is not saved twice.
 
 Columns: id (number at the end of the address), day, url, section, district (from the address), lastmod, published, title, summary, dateline
 (place or "ఇంటర్నెట్ డెస్క్"), source line, body (full text, "ఇవీ చదవండి" and what follows cut off), image, image caption.
@@ -58,6 +60,15 @@ def days_done():
     if not os.path.exists(DONE):
         return set()
     return {r["day"] for r in csv.DictReader(open(DONE, encoding="utf-8"))}
+
+PROGRESS = os.path.join(OUT, "progress.txt")
+_ids = {}
+def ids_in(year):
+    # story ids already in a year's file, so a day cut off halfway is not saved twice
+    if year not in _ids:
+        p = os.path.join(OUT, f"andhrajyothy_{year}.csv")
+        _ids[year] = {r["id"] for r in csv.DictReader(open(p, encoding="utf-8"))} if os.path.exists(p) else set()
+    return _ids[year]
 
 def append_csv(path, rows, fields):
     new = not os.path.exists(path)
@@ -173,10 +184,17 @@ def collect_day(d):
     t0 = time.time()
     with ThreadPoolExecutor(WORKERS) as ex:
         out = list(ex.map(one, rows))
-    out = [r for r in out if r.get("id")]
+    have = ids_in(d[:4])
+    out = [r for r in out if r.get("id") and r["id"] not in have]
     append_csv(os.path.join(OUT, f"andhrajyothy_{d[:4]}.csv"), out, COLUMNS)
+    have.update(r["id"] for r in out)
     empty = sum(1 for r in out if not r.get("body_chars"))
     append_csv(DONE, [{"day": d, "stories": len(out), "without_text": empty}], ["day", "stories", "without_text"])
+    done_now = days_done()
+    with open(PROGRESS, "w", encoding="utf-8") as f:
+        f.write(f"last day finished: {d}\nupdated: {datetime.now(IST):%Y-%m-%d %H:%M} India time\n"
+                f"days finished: {len(done_now)}\noldest day finished: {min(done_now)}\n"
+                f"newest day finished: {max(done_now)}\n")
     print(f"{d}: {len(out)} stories saved ({empty} without text) in {time.time() - t0:.0f}s")
     return out
 """)

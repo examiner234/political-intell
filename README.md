@@ -97,6 +97,6 @@ Starts at the day before yesterday and walks back to 2020-01-01. For each day it
 (`/sitemaps/post-sitemap-YYYY/post-sitemap-YYYY-MM-DD.xml`), reads every story page (8 at once, trafilatura), and
 appends to `MyDrive/political-intell/andhrajyothy/andhrajyothy_YYYY.csv` (id, day, url, section, district, lastmod,
 published, title, summary, dateline, source line, body cut at "ఇవీ చదవండి", image, caption). `days_done.csv` lists
-finished days, so a rerun carries on. The site's WordPress API is closed, so text comes from each page. Analysis
+finished days and `progress.txt` the last day finished; a rerun carries on and skips stories already saved. The site's WordPress API is closed, so text comes from each page. Analysis
 (leaders etc.) is a later step. `build_andhrajyothy_nb.py` regenerates it; `andhrajyothy_wpjson_test.ipynb` is the
 test that showed the API is closed.
