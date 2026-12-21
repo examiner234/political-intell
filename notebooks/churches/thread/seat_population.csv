@@ -1,0 +1,295 @@
+state,ac_no,ac_no_2008,ac_name,district,pop_2011,electors,roll_year,pop_2011_area_weighted,area_km2
+Andhra Pradesh,1,120,Ichchapuram,Srikakulam,323808,270180,2024,306325,503.1
+Andhra Pradesh,2,121,Palasa,Srikakulam,266517,222378,2024,245989,495.4
+Andhra Pradesh,3,122,Tekkali,Srikakulam,286734,239246,2024,281511,673.7
+Andhra Pradesh,4,123,Pathapatnam,Srikakulam,272257,227167,2024,239177,757.6
+Andhra Pradesh,5,124,Srikakulam,Srikakulam,329013,274523,2024,264883,296.6
+Andhra Pradesh,6,125,Amadalavalasa,Srikakulam,235021,196098,2024,241649,419.6
+Andhra Pradesh,7,126,Etcherla,Srikakulam,294464,245696,2024,320345,664.8
+Andhra Pradesh,8,127,Narasannapeta,Srikakulam,260185,217094,2024,287513,636.1
+Andhra Pradesh,9,128,Rajam (SC),Vizianagaram,273723,228390,2024,257392,509.6
+Andhra Pradesh,10,129,Palakonda (ST),Parvathipuram Manyam,234512,195673,2024,251379,882.3
+Andhra Pradesh,11,130,Kurupam (ST),Parvathipuram Manyam,233245,194616,2024,263988,1354.1
+Andhra Pradesh,12,131,Parvathipuram (SC),Parvathipuram Manyam,228326,190512,2024,234855,513.6
+Andhra Pradesh,13,132,Salur (ST),Parvathipuram Manyam,245539,204874,2024,228197,997.4
+Andhra Pradesh,14,133,Bobbili,Vizianagaram,278253,232170,2024,311495,782.3
+Andhra Pradesh,15,134,Cheepurupalle,Vizianagaram,246790,205918,2024,253831,590.0
+Andhra Pradesh,16,135,Gajapathinagaram,Vizianagaram,247500,206510,2024,238466,620.1
+Andhra Pradesh,17,136,Nellimarla,Vizianagaram,257136,214550,2024,255054,537.4
+Andhra Pradesh,18,137,Vizianagaram,Vizianagaram,308922,257760,2024,280309,129.0
+Andhra Pradesh,19,138,Srungavarapukota,Vizianagaram,267686,223353,2024,285472,652.1
+Andhra Pradesh,20,139,Bhimili,Visakhapatanam,436614,364304,2024,906994,624.5
+Andhra Pradesh,21,140,Visakhapatnam East,Visakhapatanam,350491,292444,2024,97802,9.8
+Andhra Pradesh,22,141,Visakhapatnam South,Visakhapatanam,260036,216970,2024,74898,11.0
+Andhra Pradesh,23,142,Visakhapatnam North,Visakhapatanam,342787,286016,2024,166450,18.0
+Andhra Pradesh,24,143,Visakhapatnam West,Visakhapatanam,256371,213912,2024,254670,34.9
+Andhra Pradesh,25,144,Gajuwaka,Visakhapatanam,400773,334399,2024,127088,63.1
+Andhra Pradesh,26,145,Chodavaram,Anakapalli,261384,218095,2024,251367,634.6
+Andhra Pradesh,27,146,Madugula,Anakapalli,227185,189560,2024,240400,648.2
+Andhra Pradesh,28,147,Araku Valley (ST),Alluri Sitharama Raju,294376,245623,2024,341193,3082.7
+Andhra Pradesh,29,148,Paderu (ST),Alluri Sitharama Raju,297792,248473,2024,315597,3578.0
+Andhra Pradesh,30,149,Anakapalle,Anakapalli,257386,214759,2024,225286,313.0
+Andhra Pradesh,31,150,Pendurthi,Anakapalli,369163,308024,2024,488305,540.3
+Andhra Pradesh,32,151,Yelamanchili,Anakapalli,248543,207380,2024,236795,480.2
+Andhra Pradesh,33,152,Payakaraopet (SC),Anakapalli,301042,251185,2024,308157,737.7
+Andhra Pradesh,34,153,Narsipatnam,Anakapalli,254513,212362,2024,255370,770.2
+Andhra Pradesh,35,154,Tuni,Kakinada,269303,224702,2024,339598,712.5
+Andhra Pradesh,36,155,Prathipadu,Kakinada,260478,217339,2024,218815,641.3
+Andhra Pradesh,37,156,Pithapuram,Kakinada,283504,236551,2024,291922,367.2
+Andhra Pradesh,38,157,Kakinada Rural,Kakinada,322936,269453,2024,516622,218.6
+Andhra Pradesh,39,158,Peddapuram,Kakinada,257941,215222,2024,242591,280.2
+Andhra Pradesh,40,159,Anaparthy,East Godavari,270982,226103,2024,313243,460.0
+Andhra Pradesh,41,160,Kakinada City,Kakinada,289671,241697,2024,46889,5.8
+Andhra Pradesh,42,161,Ramachandrapuram,Konaseema,243702,203341,2024,226143,331.5
+Andhra Pradesh,43,162,Mummidivaram,Konaseema,294194,245471,2024,269794,673.8
+Andhra Pradesh,44,163,Amalapuram (SC),Konaseema,256033,213630,2024,257375,306.2
+Andhra Pradesh,45,164,Razole (SC),Konaseema,237313,198010,2024,275568,376.6
+Andhra Pradesh,46,165,Gannavaram (SC),Konaseema,238186,198739,2024,234409,294.0
+Andhra Pradesh,47,166,Kothapeta,Konaseema,302588,252475,2024,406404,415.1
+Andhra Pradesh,48,167,Mandapeta,Konaseema,264342,220563,2024,261056,296.0
+Andhra Pradesh,49,168,Rajanagaram,East Godavari,259543,216559,2024,353348,608.4
+Andhra Pradesh,50,169,Rajahmundry City,East Godavari,320705,267591,2024,246906,70.1
+Andhra Pradesh,51,170,Rajahmundry Rural,East Godavari,327118,272942,2024,138743,104.8
+Andhra Pradesh,52,171,Jaggampeta,Kakinada,275601,229957,2024,271015,595.6
+Andhra Pradesh,53,172,Rampachodavaram(ST),Alluri Sitharama Raju,332439,277382,2024,425622,6143.6
+Andhra Pradesh,54,173,Kovvur (SC),East Godavari,220816,184245,2024,233040,310.3
+Andhra Pradesh,55,174,Nidadavole,East Godavari,255948,213559,2024,277912,299.9
+Andhra Pradesh,56,175,Achanta,West Godavari,215860,180110,2024,265644,315.9
+Andhra Pradesh,57,176,Palacole,West Godavari,233880,195146,2024,190710,161.1
+Andhra Pradesh,58,177,Narasapuram,West Godavari,204367,170521,2024,207569,284.0
+Andhra Pradesh,59,178,Bhimavaram,West Godavari,303459,253201,2024,290019,312.6
+Andhra Pradesh,60,179,Undi,West Godavari,269457,224831,2024,260990,453.6
+Andhra Pradesh,61,180,Tanuku,West Godavari,281258,234677,2024,272451,245.6
+Andhra Pradesh,62,181,Tadepalligudem,West Godavari,258065,215325,2024,263897,339.1
+Andhra Pradesh,63,182,Ungutur,Eluru,247648,206634,2024,259022,647.4
+Andhra Pradesh,64,183,Denduluru,Eluru,268598,224114,2024,228485,575.7
+Andhra Pradesh,65,184,Eluru,Eluru,282201,235464,2024,301587,244.3
+Andhra Pradesh,66,185,Gopalapuram (SC),East Godavari,291057,242853,2024,297775,904.0
+Andhra Pradesh,67,186,Polavaram (ST),Eluru,304472,254047,2024,334678,2271.4
+Andhra Pradesh,68,187,Chintalapudi (SC),Eluru,327356,273141,2024,302016,946.9
+Andhra Pradesh,69,188,Tiruvuru (SC),Ntr,248374,207239,2024,247860,794.6
+Andhra Pradesh,70,189,Nuzvid,Eluru,286480,239034,2024,313368,977.3
+Andhra Pradesh,71,190,Gannavaram,Krishna,334531,279127,2024,398850,646.5
+Andhra Pradesh,72,191,Gudivada,Krishna,244924,204361,2024,234001,367.3
+Andhra Pradesh,73,192,Kaikalur,Eluru,246508,205682,2024,248821,654.3
+Andhra Pradesh,74,193,Pedana,Krishna,200893,167622,2024,236821,637.4
+Andhra Pradesh,75,194,Machilipatnam,Krishna,235821,196765,2024,241683,413.7
+Andhra Pradesh,76,195,Avanigadda,Krishna,254625,212455,2024,258078,980.5
+Andhra Pradesh,77,196,Pamarru (SC),Krishna,221380,184716,2024,246325,603.2
+Andhra Pradesh,78,197,Penamaluru,Krishna,353553,294999,2024,333439,310.9
+Andhra Pradesh,79,198,Vijayawada West,Ntr,306838,256021,2024,430057,25.6
+Andhra Pradesh,80,199,Vijayawada Central,Ntr,332935,277796,2024,317982,24.5
+Andhra Pradesh,81,200,Vijayawada East,Ntr,324424,270694,2024,190022,15.9
+Andhra Pradesh,82,201,Mylavaram,Ntr,337714,281783,2024,294607,814.7
+Andhra Pradesh,83,202,Nandigama (SC),Ntr,246315,205521,2024,279540,832.2
+Andhra Pradesh,84,203,Jaggayyapeta,Ntr,246188,205415,2024,241466,632.8
+Andhra Pradesh,85,204,Pedakurapadu,Palnadu,278773,232604,2024,292572,1127.1
+Andhra Pradesh,86,205,Tadikonda (SC),Guntur,249084,207832,2024,313719,679.0
+Andhra Pradesh,87,206,Mangalagiri,Guntur,350639,292568,2024,329940,375.1
+Andhra Pradesh,88,207,Ponnur,Guntur,272834,227648,2024,246950,428.6
+Andhra Pradesh,89,208,Vemuru (SC),Bapatla,237346,198038,2024,231339,521.8
+Andhra Pradesh,90,209,Repalle,Bapatla,274460,229005,2024,277154,678.8
+Andhra Pradesh,91,210,Tenali,Guntur,321092,267914,2024,343791,260.2
+Andhra Pradesh,92,211,Bapatla,Bapatla,230340,192192,2024,227805,434.0
+Andhra Pradesh,93,212,Prathipadu (SC),Guntur,321497,268252,2024,317148,583.7
+Andhra Pradesh,94,213,Guntur West,Guntur,333563,278320,2024,279029,73.5
+Andhra Pradesh,95,214,Guntur East,Guntur,300569,250790,2024,282922,84.1
+Andhra Pradesh,96,215,Chilakaluripet,Palnadu,271898,226867,2024,280336,536.5
+Andhra Pradesh,97,216,Narasaraopet,Palnadu,279189,232951,2024,260109,433.2
+Andhra Pradesh,98,217,Sattenapalle,Palnadu,290427,242328,2024,280784,787.5
+Andhra Pradesh,99,218,Vinukonda,Palnadu,317324,264770,2024,305093,1657.0
+Andhra Pradesh,100,219,Gurajala,Palnadu,328534,274124,2024,314905,1039.6
+Andhra Pradesh,101,220,Macherla,Palnadu,314625,262518,2024,309653,1693.8
+Andhra Pradesh,102,221,Yerragondapalem (SC),Prakasam,248608,207435,2024,299117,3381.1
+Andhra Pradesh,103,222,Darsi,Prakasam,271566,226590,2024,269122,1444.3
+Andhra Pradesh,104,223,Parchur,Bapatla,275438,229821,2024,270029,928.0
+Andhra Pradesh,105,224,Addanki,Bapatla,292659,244190,2024,295230,1010.5
+Andhra Pradesh,106,225,Chirala,Bapatla,243456,203136,2024,273050,296.2
+Andhra Pradesh,107,226,Santhanuthalapadu (SC),Prakasam,257429,214795,2024,249073,853.9
+Andhra Pradesh,108,227,Ongole,Prakasam,288099,240385,2024,284240,388.6
+Andhra Pradesh,109,228,Kandukur,Spsr Nellore,274429,228979,2024,308550,1260.6
+Andhra Pradesh,110,229,Kondapi (SC),Prakasam,287280,239702,2024,298198,1280.7
+Andhra Pradesh,111,230,Markapuram,Prakasam,257704,215024,2024,226129,1223.8
+Andhra Pradesh,112,231,Giddalur,Prakasam,293766,245114,2024,312534,2873.2
+Andhra Pradesh,113,232,Kanigiri,Prakasam,287967,240275,2024,312754,2671.3
+Andhra Pradesh,114,233,Kavali,Spsr Nellore,286013,238645,2024,294418,951.1
+Andhra Pradesh,115,234,Atmakur,Spsr Nellore,258226,215460,2024,265951,2041.2
+Andhra Pradesh,116,235,Kovur,Spsr Nellore,320479,267403,2024,289587,574.2
+Andhra Pradesh,117,236,Nellore City,Spsr Nellore,287091,239544,2024,283946,164.4
+Andhra Pradesh,118,237,Nellore Rural,Spsr Nellore,336713,280948,2024,312269,193.5
+Andhra Pradesh,119,238,Sarvepalli,Spsr Nellore,278090,232034,2024,312389,1279.4
+Andhra Pradesh,120,239,Gudur (SC),Tirupati,293919,245241,2024,295755,1260.9
+Andhra Pradesh,121,240,Sullurpeta (SC),Tirupati,290878,242704,2024,277636,1603.2
+Andhra Pradesh,122,241,Venkatagiri,Spsr Nellore,291996,243637,2024,291572,2175.3
+Andhra Pradesh,123,242,Udayagiri,Spsr Nellore,289868,241861,2024,308584,2788.3
+Andhra Pradesh,124,243,Badvel (SC),Y.S.R.,263931,220220,2024,333583,2743.4
+Andhra Pradesh,125,244,Rajampet,Annamayya,289271,241363,2024,246539,1610.5
+Andhra Pradesh,126,245,Kadapa,Y.S.R.,339913,283618,2024,235337,85.0
+Andhra Pradesh,127,246,Kodur (SC),Annamayya,245189,204582,2024,284782,2344.5
+Andhra Pradesh,128,247,Rayachoti,Annamayya,306123,255424,2024,322275,1621.5
+Andhra Pradesh,129,248,Pulivendla,Y.S.R.,275725,230061,2024,302129,1919.9
+Andhra Pradesh,130,249,Kamalapuram,Y.S.R.,244955,204387,2024,283758,1408.5
+Andhra Pradesh,131,250,Jammalamadugu,Y.S.R.,291024,242826,2024,330517,1952.8
+Andhra Pradesh,132,251,Proddatur,Y.S.R.,297349,248103,2024,272892,389.1
+Andhra Pradesh,133,252,Mydukur,Y.S.R.,254240,212134,2024,271952,1286.1
+Andhra Pradesh,134,253,Allagadda,Nandyal,279532,233237,2024,318424,1892.3
+Andhra Pradesh,135,254,Srisailam,Nandyal,235618,196596,2024,304712,2160.8
+Andhra Pradesh,136,255,Nandikotkur (SC),Nandyal,261714,218370,2024,312006,1623.0
+Andhra Pradesh,137,256,Kurnool,Kurnool,329053,274557,2024,208976,204.4
+Andhra Pradesh,138,257,Panyam,Kurnool,397913,332012,2024,322746,1289.4
+Andhra Pradesh,139,258,Nandyal,Nandyal,328920,274446,2024,246459,321.3
+Andhra Pradesh,140,259,Banaganapalle,Nandyal,289669,241695,2024,291512,1882.4
+Andhra Pradesh,141,260,Dhone,Nandyal,273058,227835,2024,270335,1332.3
+Andhra Pradesh,142,261,Pattikonda,Kurnool,268520,224049,2024,266819,1574.0
+Andhra Pradesh,143,262,Kodumur (SC),Kurnool,295787,246800,2024,361893,811.0
+Andhra Pradesh,144,263,Yemmiganur,Kurnool,297153,247940,2024,290537,849.9
+Andhra Pradesh,145,264,Mantralayam,Kurnool,249773,208407,2024,299792,1082.8
+Andhra Pradesh,146,265,Adoni,Kurnool,315405,263169,2024,243621,536.7
+Andhra Pradesh,147,266,Alur,Kurnool,310731,259269,2024,314012,2123.6
+Andhra Pradesh,148,267,Rayadurg,Anantapur,316902,264418,2024,301370,1593.6
+Andhra Pradesh,149,268,Uravakonda,Anantapur,269149,224574,2024,295936,1996.5
+Andhra Pradesh,150,269,Guntakal,Anantapur,324859,271057,2024,322066,1019.9
+Andhra Pradesh,151,270,Tadpatri,Anantapur,298547,249103,2024,307909,1292.1
+Andhra Pradesh,152,271,Singanamala (SC),Anantapur,296989,247803,2024,304047,1737.1
+Andhra Pradesh,153,272,Anantapur Urban,Anantapur,337258,281403,2024,118051,95.0
+Andhra Pradesh,154,273,Kalyandurg,Anantapur,276738,230906,2024,277699,1796.6
+Andhra Pradesh,155,274,Raptadu,Sri Sathya Sai,300795,250979,2024,429337,1826.5
+Andhra Pradesh,156,275,Madakasira (SC),Sri Sathya Sai,252741,210883,2024,270273,1092.9
+Andhra Pradesh,157,276,Hindupur,Sri Sathya Sai,298736,249261,2024,309570,648.5
+Andhra Pradesh,158,277,Penukonda,Sri Sathya Sai,283070,236189,2024,279502,1360.9
+Andhra Pradesh,159,278,Puttaparthi,Sri Sathya Sai,253503,211519,2024,247005,1540.0
+Andhra Pradesh,160,279,Dharmavaram,Sri Sathya Sai,294847,246016,2024,324508,1435.8
+Andhra Pradesh,161,280,Kadiri,Sri Sathya Sai,304035,253682,2024,294846,1747.1
+Andhra Pradesh,162,281,Thamballapalle,Annamayya,269634,224978,2024,290004,1614.5
+Andhra Pradesh,163,282,Pileru,Annamayya,281662,235014,2024,292124,1497.9
+Andhra Pradesh,164,283,Madanapalle,Annamayya,319718,266768,2024,313694,751.7
+Andhra Pradesh,165,284,Punganur,Chittoor,286746,239256,2024,264919,1404.9
+Andhra Pradesh,166,285,Chandragiri,Tirupati,378193,315558,2024,322509,1322.5
+Andhra Pradesh,167,286,Tirupati,Tirupati,362658,302596,2024,289169,298.7
+Andhra Pradesh,168,287,Srikalahasti,Tirupati,297984,248633,2024,430599,1084.7
+Andhra Pradesh,169,288,Satyavedu (SC),Tirupati,258242,215473,2024,324819,1850.2
+Andhra Pradesh,170,289,Nagari,Chittoor,242949,202713,2024,280953,612.3
+Andhra Pradesh,171,290,Gangadhara Nellore (SC),Chittoor,246198,205424,2024,282108,1117.1
+Andhra Pradesh,172,291,Chittoor,Chittoor,244147,203712,2024,244213,383.6
+Andhra Pradesh,173,292,Puthalapattu (SC),Chittoor,266153,222074,2024,257759,1032.9
+Andhra Pradesh,174,293,Palamaner,Chittoor,321357,268135,2024,329411,1167.4
+Andhra Pradesh,175,294,Kuppam,Chittoor,270831,225977,2024,283318,1017.6
+Telangana,1,1,Sirpur,Kumuram Bheem Asifabad,239554,227164,2023,280232,2108.5
+Telangana,2,2,Chennur (SC),Mancherial,198694,188417,2023,246150,1415.9
+Telangana,3,3,Bellampalle (SC),Mancherial,182963,173500,2023,219529,1395.1
+Telangana,4,4,Mancherial,Mancherial,290148,275141,2023,279760,693.4
+Telangana,5,5,Asifabad (ST),Kumuram Bheem Asifabad,239147,226778,2023,286679,2770.4
+Telangana,6,6,Khanapur (ST),Nirmal,232993,220942,2023,253028,2103.2
+Telangana,7,7,Adilabad,Adilabad,253680,240559,2023,274374,905.2
+Telangana,8,8,Boath (ST),Adilabad,219977,208599,2023,290469,2038.8
+Telangana,9,9,Nirmal,Nirmal,267381,253551,2023,299618,1158.2
+Telangana,10,10,Mudhole,Nirmal,263452,249826,2023,298321,1512.5
+Telangana,11,11,Armur,Nizamabad,221814,210341,2023,230556,675.3
+Telangana,12,12,Bodhan,Nizamabad,232251,220238,2023,239554,666.2
+Telangana,13,13,Jukkal (SC),Kamareddy,211014,200100,2023,252306,1084.7
+Telangana,14,14,Banswada,Nizamabad,206041,195384,2023,226740,824.8
+Telangana,15,15,Yellareddy,Kamareddy,232832,220789,2023,333344,1576.2
+Telangana,16,16,Kamareddy,Kamareddy,266399,252620,2023,266267,741.2
+Telangana,17,17,Nizamabad (Urban),Nizamabad,310987,294902,2023,209043,54.2
+Telangana,18,18,Nizamabad (Rural),Nizamabad,267239,253417,2023,488936,1388.6
+Telangana,19,19,Balkonda,Nizamabad,233593,221511,2023,274051,956.0
+Telangana,20,20,Koratla,Jagitial,254041,240901,2023,283193,633.0
+Telangana,21,21,Jagtial,Jagitial,244141,231513,2023,269463,784.3
+Telangana,22,22,Dharmapuri (SC),Jagitial,239395,227013,2023,272779,952.4
+Telangana,23,23,Ramagundam,Peddapalli,233319,221251,2023,265855,351.9
+Telangana,24,24,Manthani,Jayashankar Bhupalapally,249502,236597,2023,308014,2424.1
+Telangana,25,25,Peddapalle,Peddapalli,268413,254530,2023,298487,919.6
+Telangana,26,26,Karimnagar,Karimnagar,374528,355156,2023,316552,228.5
+Telangana,27,27,Choppadandi (SC),Karimnagar,245902,233183,2023,332629,939.8
+Telangana,28,28,Vemulawada,Rajanna Sircilla,234429,222304,2023,260428,973.9
+Telangana,29,29,Sircilla,Rajanna Sircilla,257870,244532,2023,275752,842.5
+Telangana,30,30,Manakondur (SC),Karimnagar,233836,221741,2023,292887,1046.6
+Telangana,31,31,Huzurabad,Karimnagar,263360,249738,2023,276648,652.5
+Telangana,32,32,Husnabad,Siddipet,255618,242397,2023,301633,1090.0
+Telangana,33,33,Siddipet,Siddipet,246595,233840,2023,308399,840.9
+Telangana,34,34,Medak,Medak,228662,216835,2023,307366,999.0
+Telangana,35,35,Narayankhed,Sangareddy,243869,231255,2023,296159,1169.8
+Telangana,36,36,Andole (SC),Sangareddy,262899,249301,2023,313079,1305.1
+Telangana,37,37,Narsapur,Medak,235830,223632,2023,306910,1209.9
+Telangana,38,38,Zahirabad (SC),Sangareddy,285664,270889,2023,329265,1088.3
+Telangana,39,39,Sangareddy,Sangareddy,258710,245329,2023,300679,646.4
+Telangana,40,40,Patancheru,Sangareddy,418978,397307,2023,344139,463.8
+Telangana,41,41,Dubbak,Siddipet,208966,198158,2023,218537,807.3
+Telangana,42,42,Gajwel,Siddipet,289711,274726,2023,281057,1188.2
+Telangana,43,43,Medchal,Medchal Malkajgiri,672794,637995,2023,700979,751.7
+Telangana,44,44,Malkajgiri,Medchal Malkajgiri,515987,489299,2023,478124,98.1
+Telangana,45,45,Quthbullapur,Medchal Malkajgiri,737378,699239,2023,405760,123.4
+Telangana,46,46,Kukatpalle,Medchal Malkajgiri,489221,463917,2023,310299,71.3
+Telangana,47,47,Uppal,Medchal Malkajgiri,558459,529574,2023,519386,109.6
+Telangana,48,48,Ibrahimpatnam,Ranga Reddy,345509,327638,2023,372922,1054.7
+Telangana,49,49,Lal Bahadur Nagar,Ranga Reddy,626148,593762,2023,127671,31.9
+Telangana,50,50,Maheswaram,Ranga Reddy,576471,546654,2023,521600,647.6
+Telangana,51,51,Rajendranagar,Ranga Reddy,613776,582030,2023,625293,362.7
+Telangana,52,52,Serilingampally,Ranga Reddy,772517,732560,2023,290584,121.7
+Telangana,53,53,Chevella (SC),Ranga Reddy,276374,262079,2023,244410,923.7
+Telangana,54,54,Pargi,Vikarabad,273838,259674,2023,311320,1157.8
+Telangana,55,55,Vicarabad (SC),Vikarabad,240784,228330,2023,278835,1182.6
+Telangana,56,56,Tandur,Vikarabad,249004,236125,2023,260515,891.5
+Telangana,57,57,Musheerabad,Hyderabad,318273,301811,2023,256742,11.8
+Telangana,58,58,Malakpet,Hyderabad,335213,317875,2023,257475,9.0
+Telangana,59,59,Amberpet,Hyderabad,292240,277125,2023,198655,12.4
+Telangana,60,60,Khairatabad,Hyderabad,312183,296036,2023,201864,10.8
+Telangana,61,61,Jubilee Hills,Hyderabad,406302,385287,2023,185735,12.8
+Telangana,62,62,Sanathnagar,Hyderabad,262615,249032,2023,215234,20.3
+Telangana,63,63,Nampally,Hyderabad,350943,332791,2023,305680,10.7
+Telangana,64,64,Karwan,Hyderabad,379093,359485,2023,217420,15.7
+Telangana,65,65,Goshamahal,Hyderabad,285394,270633,2023,202004,6.7
+Telangana,66,66,Charminar,Hyderabad,238460,226126,2023,256870,8.0
+Telangana,67,67,Chandrayangutta,Hyderabad,356343,337912,2023,123890,9.4
+Telangana,68,68,Yakutpura,Hyderabad,372403,353141,2023,229410,8.4
+Telangana,69,69,Bahadurpura,Hyderabad,333948,316675,2023,272297,10.7
+Telangana,70,70,Secunderabad,Hyderabad,276859,262539,2023,196003,9.8
+Telangana,71,71,Secunderabad Cantt. (SC,Hyderabad,264467,250788,2023,236295,18.0
+Telangana,72,72,Kodangal,Vikarabad,249704,236789,2023,305361,1169.3
+Telangana,73,73,Narayanpet,Narayanpet,244720,232062,2023,267464,857.9
+Telangana,74,74,Mahbubnagar,Mahabubnagar,266460,252678,2023,276184,423.3
+Telangana,75,75,Jadcherla,Mahabubnagar,232530,220503,2023,276469,1057.7
+Telangana,76,76,Devarkadra,Mahabubnagar,248189,235352,2023,291948,1075.5
+Telangana,77,77,Makthal,Narayanpet,255533,242316,2023,277955,1428.9
+Telangana,78,78,Wanaparthy,Wanaparthy,286173,271371,2023,324316,1100.0
+Telangana,79,79,Gadwal,Jogulamba Gadwal,270642,256644,2023,295391,1125.4
+Telangana,80,80,Alampur (SC),Jogulamba Gadwal,250978,237997,2023,309950,1438.2
+Telangana,81,81,Nagarkurnool,Nagarkurnool,245723,233014,2023,274752,1146.1
+Telangana,82,82,Achampet (SC),Nagarkurnool,255518,242302,2023,293340,3453.4
+Telangana,83,83,Kalwakurthy,Ranga Reddy,255091,241897,2023,283833,1475.5
+Telangana,84,84,Shadnagar,Ranga Reddy,249286,236392,2023,296154,1014.8
+Telangana,85,85,Kollapur,Nagarkurnool,247130,234348,2023,276962,1697.6
+Telangana,86,86,Devarakonda (ST),Nalgonda,265439,251710,2023,316818,2092.6
+Telangana,87,87,Nagarjuna Sagar,Nalgonda,246251,233514,2023,288626,1468.4
+Telangana,88,88,Miryalaguda,Nalgonda,244129,231502,2023,278465,858.3
+Telangana,89,89,Huzurnagar,Suryapet,261219,247708,2023,336405,1231.9
+Telangana,90,90,Kodad,Suryapet,254851,241669,2023,274551,818.3
+Telangana,91,91,Suryapet,Suryapet,255095,241901,2023,267435,726.7
+Telangana,92,92,Nalgonda,Nalgonda,257883,244545,2023,307099,820.2
+Telangana,93,93,Munugode,Nalgonda,266482,252699,2023,308040,1539.1
+Telangana,94,94,Bhongir,Yadadri Bhuvanagiri,228831,216995,2023,258863,955.4
+Telangana,95,95,Nakrekal (SC),Nalgonda,264325,250653,2023,307303,1188.9
+Telangana,96,96,Thungathurthi (SC),Suryapet,269081,255163,2023,277021,1190.7
+Telangana,97,97,Alair,Yadadri Bhuvanagiri,246095,233366,2023,270208,1347.7
+Telangana,98,98,Jangoan,Jangoan,250182,237242,2023,292113,1092.9
+Telangana,99,99,Ghanpur (Station) (SC),Jangoan,262920,249321,2023,371058,1216.9
+Telangana,100,100,Palakurthi,Jangoan,265357,251632,2023,302080,1145.6
+Telangana,101,101,Dornakal (ST),Mahabubabad,231394,219426,2023,290592,947.7
+Telangana,102,102,Mahabubabad (ST),Mahabubabad,267352,253524,2023,275400,953.9
+Telangana,103,103,Narsampet,Warangal,245202,232519,2023,268802,799.2
+Telangana,104,104,Parkal,Hanumakonda,233676,221590,2023,260098,659.4
+Telangana,105,105,Warangal West,Hanumakonda,302398,286757,2023,148187,51.4
+Telangana,106,106,Warangal East,Hanumakonda,268620,254726,2023,131972,44.3
+Telangana,107,107,Waradhanapet (SC),Hanumakonda,284055,269363,2023,563257,695.9
+Telangana,108,108,Bhupalpalle,Jayashankar Bhupalapally,288737,273803,2023,291923,1287.8
+Telangana,109,109,Mulug (ST),Mulugu,238932,226574,2023,279871,3929.7
+Telangana,110,110,Pinapaka (ST),Bhadradri Kothagudem,209437,198604,2023,293563,2488.7
+Telangana,111,111,Yellandu (ST),Bhadradri Kothagudem,231827,219836,2023,263408,1471.8
+Telangana,112,112,Khammam,Khammam,340694,323072,2023,269622,250.7
+Telangana,113,113,Palair,Khammam,249348,236451,2023,339046,953.1
+Telangana,114,114,Madhira (SC),Khammam,233553,221473,2023,283276,1040.7
+Telangana,115,115,Wyra (ST),Khammam,203805,193264,2023,240312,1109.5
+Telangana,116,116,Sathupalle (SC),Khammam,256486,243220,2023,278861,1184.9
+Telangana,117,117,Kothagudem,Bhadradri Kothagudem,257315,244006,2023,255457,946.5
+Telangana,118,118,Aswaraopeta (ST),Bhadradri Kothagudem,164522,156012,2023,195876,1851.2
+Telangana,119,119,Bhadrachalam (ST),Mulugu,156824,148713,2023,149559,2021.0

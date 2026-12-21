@@ -1,0 +1,14 @@
+{
+ "lat0": 12.5,
+ "lng0": 76.5,
+ "dlat": 0.004521858664785574,
+ "dlng": 0.004684463316321425,
+ "cells": 1107248,
+ "blocks_1km": 278516,
+ "blocks_2km": 70409,
+ "blocks_4km": 17938,
+ "by_state": {
+  "Andhra Pradesh": 654146,
+  "Telangana": 453102
+ }
+}
