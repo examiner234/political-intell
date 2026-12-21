@@ -90,17 +90,12 @@ Scripts: `gnews_test/hour_window_test.py`, `gnews_test/split_test.py`.
 default, decoding links while gathering. Saves monthly files under `MyDrive/political-intell/news/items/`, resumes by day.
 Tested on 2025-03-11 and 2025-03-12: 275 and 273 found, 412 of 425 new articles decoded, 2-3 minutes a day.
 
-## colab/andhrajyothy_sitemaps.ipynb — Andhra Jyothy, every day's stories from today backwards
+## colab/andhrajyothy_sitemaps.ipynb — Andhra Jyothy stories, day by day from the newest day backwards
 
 [Open in Colab](https://colab.research.google.com/github/examiner234/political-intell/blob/claude/project-thread-6ac8ey/colab/andhrajyothy_sitemaps.ipynb).
-Reads the site's daily sitemap (`/sitemaps/post-sitemap-YYYY/post-sitemap-YYYY-MM-DD.xml`), changing only the date,
-newest day first. Sorts each address into state (andhra-pradesh / telangana), undivided district folder, section
-(national, politics, elections, editorial, videos ...), with hints for newer districts and mandals from the English
-title words, and keeps each story's photo addresses and Telugu captions. Optional steps: WordPress API (if open from
-India), article pages (Telugu headline, published time, dateline place, full text, YouTube ids), video sitemaps.
-Saves to `MyDrive/political-intell/andhrajyothy/`, resumable. Address rules are in `aj_core.py`
-(checked by `test_aj_core.py`); `build_andhrajyothy_nb.py` regenerates the notebook.
-`data/mandals_ap_tg.csv` is the AP + Telangana mandal list used for mandal hints; `data/people_ap_tg.tsv`
-(from politicians/out/people.tsv) feeds the `leaders` column: politicians named in each photo's Telugu caption or
-the English title words, matched by consonant skeleton. Step 7 writes `leader_photos.csv`, photo addresses whose
-caption names exactly one leader (a label list for face recognition later; no photos are downloaded).
+Reads the daily sitemap (`/sitemaps/post-sitemap-YYYY/post-sitemap-YYYY-MM-DD.xml`), opens every story, and saves one
+CSV per day to `MyDrive/political-intell/andhrajyothy/days/YYYY/`: id, url, section and district from the address,
+lastmod, published, title, summary, dateline, source line, body (cut at "ఇవీ చదవండి"), image and caption.
+`ONLY_ONE_DAY = True` does the newest day only. The site's WordPress API is closed, so text comes from the page
+(trafilatura). Leader names and other analysis come later as a separate step. `build_andhrajyothy_nb.py` regenerates it.
+`andhrajyothy_wpjson_test.ipynb` is the small test that showed the API is closed.
