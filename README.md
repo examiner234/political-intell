@@ -90,13 +90,13 @@ Scripts: `gnews_test/hour_window_test.py`, `gnews_test/split_test.py`.
 default, decoding links while gathering. Saves monthly files under `MyDrive/political-intell/news/items/`, resumes by day.
 Tested on 2025-03-11 and 2025-03-12: 275 and 273 found, 412 of 425 new articles decoded, 2-3 minutes a day.
 
-## colab/andhrajyothy_sitemaps.ipynb — Andhra Jyothy stories, day by day backwards into Supabase
+## colab/andhrajyothy_sitemaps.ipynb — Andhra Jyothy stories, day by day backwards, one file per year on Drive
 
 [Open in Colab](https://colab.research.google.com/github/examiner234/political-intell/blob/claude/project-thread-6ac8ey/colab/andhrajyothy_sitemaps.ipynb).
 Starts at the day before yesterday and walks back to 2020-01-01. For each day it reads the daily sitemap
 (`/sitemaps/post-sitemap-YYYY/post-sitemap-YYYY-MM-DD.xml`), reads every story page (8 at once, trafilatura), and
-upserts into Supabase project political-intell: `aj_stories` (id, day, url, section, district, lastmod, published,
-title, summary, dateline, source line, body cut at "ఇవీ చదవండి", image, caption) and `aj_days` (finished days, used
-to resume). Asks for the service_role key at run time. The site's WordPress API is closed, so text comes from each
-page. Analysis (leaders etc.) is a later step. `build_andhrajyothy_nb.py` regenerates it;
-`andhrajyothy_wpjson_test.ipynb` is the test that showed the API is closed.
+appends to `MyDrive/political-intell/andhrajyothy/andhrajyothy_YYYY.csv` (id, day, url, section, district, lastmod,
+published, title, summary, dateline, source line, body cut at "ఇవీ చదవండి", image, caption). `days_done.csv` lists
+finished days, so a rerun carries on. The site's WordPress API is closed, so text comes from each page. Analysis
+(leaders etc.) is a later step. `build_andhrajyothy_nb.py` regenerates it; `andhrajyothy_wpjson_test.ipynb` is the
+test that showed the API is closed.
