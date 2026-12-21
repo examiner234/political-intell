@@ -12,13 +12,15 @@ md(r"""
 
 For each day it reads the site's daily sitemap
 (`https://www.andhrajyothy.com/sitemaps/post-sitemap-2026/post-sitemap-2026-12-19.xml`), opens every story on it,
-and saves one CSV per day to Drive: `MyDrive/political-intell/andhrajyothy/days/2026/2026-12-19.csv`.
+and saves every story straight into Supabase (project political-intell, table `aj_stories`; finished days in `aj_days`).
 
-Columns: day, id, url, section, district (from the address), lastmod, published, title, summary, dateline
+Columns: id (number at the end of the address), day, url, section, district (from the address), lastmod, published, title, summary, dateline
 (place or "ఇంటర్నెట్ డెస్క్"), source line, body (full text, "ఇవీ చదవండి" and what follows cut off), image, image caption.
 
-**Run:** Runtime > Run all. With `ONLY_ONE_DAY = True` it does one day (the newest the site has) and stops.
-Set it to `False` to keep going back day by day. Finished days are skipped, so after a disconnect just Run all again.
+**Run:** Runtime > Run all. It asks once for the Supabase **service_role** key (Supabase > Project Settings > API keys);
+the key is not saved in the notebook. It starts at the day before yesterday and goes back one day at a time to 2020-01-01,
+reading 8 story pages at once (about a minute a day). Finished days are skipped, so after a disconnect just Run all
+again. `ONLY_ONE_DAY = True` does a single day.
 """)
 
 code(r"""
@@ -27,27 +29,41 @@ code(r"""
 
 code(r"""
 # ---------- Settings ----------
-ONLY_ONE_DAY = True        # True: one day only. False: walk back day by day to STOP_AT.
-START_DAY = None           # None = newest day the site has published; or e.g. "2024-02-23"
-STOP_AT = "2014-06-02"     # oldest day to collect
-PAUSE = 1.5                # seconds between page downloads (plus up to 1s)
-DRIVE_DIR = "/content/drive/MyDrive/political-intell"
+ONLY_ONE_DAY = False       # True: one day only. False: walk back day by day to STOP_AT.
+START_DAY = None           # None = the day before yesterday (India time); or e.g. "2024-02-23"
+STOP_AT = "2020-01-01"     # oldest day to collect
+WORKERS = 8                # story pages read at the same time
+PAUSE = 0.3                # seconds each worker waits between pages
+SUPABASE_URL = "https://yxtdhwckbodrpncneqns.supabase.co"   # political-intell project
 """)
 
 code(r"""
 # ---------- Setup and helpers ----------
 import os, re, csv, time, random, html, urllib.request, urllib.error
+from concurrent.futures import ThreadPoolExecutor
 import xml.etree.ElementTree as ET
 from datetime import date, datetime, timedelta, timezone
-import trafilatura
-try:
-    from google.colab import drive
-    drive.mount("/content/drive")
-    BASE = DRIVE_DIR
-except ImportError:
-    BASE = os.path.abspath("political-intell-out")
-OUT = os.path.join(BASE, "andhrajyothy", "days")
-os.makedirs(OUT, exist_ok=True)
+import json, getpass, requests, trafilatura
+KEY = os.environ.get("SUPABASE_KEY") or getpass.getpass("Supabase service_role key: ")
+DB = {"apikey": KEY, "Authorization": f"Bearer {KEY}", "Content-Type": "application/json"}
+
+def db_upsert(table, rows, conflict):
+    for i in range(0, len(rows), 100):
+        r = requests.post(f"{SUPABASE_URL}/rest/v1/{table}?on_conflict={conflict}", json=rows[i:i + 100],
+                          headers={**DB, "Prefer": "resolution=merge-duplicates,return=minimal"}, timeout=60)
+        if r.status_code >= 300:
+            raise RuntimeError(f"Supabase {r.status_code}: {r.text[:300]}")
+
+def days_done():
+    done, start = set(), 0
+    while True:
+        r = requests.get(f"{SUPABASE_URL}/rest/v1/aj_days?select=day", headers={**DB, "Range": f"{start}-{start + 999}"}, timeout=60)
+        r.raise_for_status()
+        got = [x["day"] for x in r.json()]
+        done.update(got)
+        if len(got) < 1000:
+            return done
+        start += 1000
 SITE = "https://www.andhrajyothy.com"
 IST = timezone(timedelta(hours=5, minutes=30))
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
@@ -144,42 +160,44 @@ def collect_day(d):
     if rows is None:
         print(f"{d}: no sitemap file")
         return None
-    out = []
-    for i, r in enumerate(rows):
+    def one(r):
         try:
             s = read_story(r["url"])
         except Exception as e:
             print("   could not read", r["url"], e); s = {}
-        time.sleep(PAUSE + random.random())
-        out.append({"day": d, "url": r["url"], "lastmod": r["lastmod"], **from_address(r["url"]), **s,
-                    "image": s.get("image") or r["image"], "image_caption": r["image_caption"]})
-        if i % 50 == 0:
-            print(f"   {i + 1}/{len(rows)}  {s.get('dateline', ''):<15} {s.get('title', '')[:60]}")
-    path = os.path.join(OUT, d[:4], f"{d}.csv")
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path + ".tmp", "w", newline="", encoding="utf-8-sig") as f:
-        w = csv.DictWriter(f, fieldnames=COLUMNS, extrasaction="ignore")
-        w.writeheader(); w.writerows(out)
-    os.replace(path + ".tmp", path)
+        time.sleep(PAUSE + random.random() * PAUSE)
+        return {"day": d, "url": r["url"], "lastmod": r["lastmod"], **from_address(r["url"]), **s,
+                "image": s.get("image") or r["image"], "image_caption": r["image_caption"]}
+    t0 = time.time()
+    with ThreadPoolExecutor(WORKERS) as ex:
+        out = list(ex.map(one, rows))
+    rows_db, seen_ids = [], set()
+    for r in out:
+        if not r.get("id") or r["id"] in seen_ids:
+            continue
+        seen_ids.add(r["id"])
+        rows_db.append({c: (r.get(c) if r.get(c) not in ("",) else None) for c in COLUMNS})
+    for r in rows_db:
+        r["id"] = int(r["id"]); r["body_chars"] = r.get("body_chars") or 0
+    db_upsert("aj_stories", rows_db, "id")
     empty = sum(1 for r in out if not r.get("body_chars"))
-    print(f"{d}: {len(out)} stories saved ({empty} without text) -> {path}")
+    db_upsert("aj_days", [{"day": d, "stories": len(rows_db), "without_text": empty}], "day")
+    print(f"{d}: {len(out)} stories saved ({empty} without text) in {time.time() - t0:.0f}s")
     return out
 """)
 
 code(r"""
 # ---------- Collect ----------
-day = START_DAY or newest_day()
-print("starting at", day, "|", day_url(day))
-missing, last_saved = 0, None
+day = START_DAY or (datetime.now(IST).date() - timedelta(days=2)).isoformat()
+done = days_done()
+print("starting at", day, "|", len(done), "days already in Supabase")
+missing = 0
 while day >= STOP_AT:
-    path = os.path.join(OUT, day[:4], f"{day}.csv")
-    if os.path.exists(path) and not ONLY_ONE_DAY:
-        print(day, "already saved")
+    if day in done and not ONLY_ONE_DAY:
+        pass                                   # already saved
     else:
         got = collect_day(day)
         missing = missing + 1 if got is None else 0
-        if got is not None:
-            last_saved = path
         if missing >= 30:
             print("30 days in a row without a sitemap: the archive seems to end here."); break
     if ONLY_ONE_DAY:
@@ -188,12 +206,10 @@ while day >= STOP_AT:
 """)
 
 code(r"""
-# ---------- Look at the last day collected ----------
-import pandas as pd
-if last_saved:
-    df = pd.read_csv(last_saved)
-    print(len(df), "stories |", df["section"].value_counts().head(10).to_dict())
-    display(df[["section", "district", "dateline", "title", "body_chars", "image_caption"]].head(15))
+# ---------- Check: stories per day in Supabase (newest 15 days) ----------
+r = requests.get(f"{SUPABASE_URL}/rest/v1/aj_days?select=*&order=day.desc&limit=15", headers=DB, timeout=60)
+for x in r.json():
+    print(x["day"], x["stories"], "stories,", x["without_text"], "without text")
 """)
 
 nb = {"cells": cells, "metadata": {"kernelspec": {"display_name": "Python 3", "name": "python3"},
