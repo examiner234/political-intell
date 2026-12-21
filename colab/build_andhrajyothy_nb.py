@@ -12,17 +12,18 @@ md(r"""
 
 For each day it reads the site's daily sitemap
 (`https://www.andhrajyothy.com/sitemaps/post-sitemap-2026/post-sitemap-2026-12-19.xml`), opens every story on it,
-and adds every story to one file per year on Drive: `MyDrive/political-intell/andhrajyothy/andhrajyothy_2026.csv`,
-`andhrajyothy_2025.csv` ... Finished days are listed in `days_done.csv`, and `progress.txt` shows the last day
-finished, so you can see how far it got. If it stops midway, Run all again: it carries on from where it stopped,
-and a day that was cut off halfway is not saved twice.
+and saves that day as its own file on Drive: `MyDrive/political-intell/andhrajyothy/days/2026/2026-12-19.csv`.
+A day file is written only when the whole day is read, so a day that failed or was cut off is simply done again
+on the next run. At the end the day files are joined into one file per year: `andhrajyothy_2026.csv`, ...
+`progress.txt` shows how far it got.
 
-Columns: id (number at the end of the address), day, url, section, district (from the address), lastmod, published, title, summary, dateline
-(place or "ఇంటర్నెట్ డెస్క్"), source line, body (full text, "ఇవీ చదవండి" and what follows cut off), image, image caption.
+Columns: id (number at the end of the address), day, url, section, district (from the address), lastmod, published,
+title, summary, dateline (place or "ఇంటర్నెట్ డెస్క్"), source line, body ("ఇవీ చదవండి" and what follows cut off),
+image, image caption.
 
-**Run:** Runtime > Run all. It starts at the day before yesterday and goes back one day at a time to 2020-01-01,
-working on 4 days at once and reading 8 story pages per day at once. Finished days are skipped, so after a disconnect just Run all
-again. `ONLY_ONE_DAY = True` does a single day.
+**Run:** Runtime > Run all. It starts at the day before yesterday and goes back to 2020-01-01, 4 days at once and
+8 story pages per day at once. After a disconnect just Run all again. Please run only one copy of the notebook at a
+time, because two copies writing the same Drive folder can spoil files.
 """)
 
 code(r"""
@@ -45,7 +46,7 @@ code(r"""
 import os, re, csv, time, random, html, urllib.request, urllib.error
 from concurrent.futures import ThreadPoolExecutor
 import threading
-SAVE_LOCK = threading.Lock()    # one day at a time writes to the Drive files
+SAVE_LOCK = threading.Lock()    # one day at a time updates progress.txt
 import xml.etree.ElementTree as ET
 from datetime import date, datetime, timedelta, timezone
 import trafilatura
@@ -57,25 +58,29 @@ except ImportError:
     BASE = os.path.abspath("political-intell-out")
 OUT = os.path.join(BASE, "andhrajyothy")
 os.makedirs(OUT, exist_ok=True)
-DONE = os.path.join(OUT, "days_done.csv")
+DAYS = os.path.join(OUT, "days")
+os.makedirs(DAYS, exist_ok=True)
+PROGRESS = os.path.join(OUT, "progress.txt")
+csv.field_size_limit(10**8)
+
+def day_file(d):
+    return os.path.join(DAYS, d[:4], f"{d}.csv")
 
 def days_done():
-    if not os.path.exists(DONE):
-        return set()
-    return {r["day"] for r in csv.DictReader(open(DONE, encoding="utf-8"))}
+    # a day is done when its own file exists
+    return {f[:-4] for y in os.listdir(DAYS) if os.path.isdir(os.path.join(DAYS, y))
+            for f in os.listdir(os.path.join(DAYS, y)) if re.fullmatch(r"\d{4}-\d{2}-\d{2}\.csv", f)}
 
-PROGRESS = os.path.join(OUT, "progress.txt")
-_ids = {}
-def ids_in(year):
-    # story ids already in a year's file, so a day cut off halfway is not saved twice
-    if year not in _ids:
-        p = os.path.join(OUT, f"andhrajyothy_{year}.csv")
-        _ids[year] = {r["id"] for r in csv.DictReader(open(p, encoding="utf-8"))} if os.path.exists(p) else set()
-    return _ids[year]
+def write_csv(path, rows, fields):
+    # write to a temporary name first, then rename, so a file is never left half written
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path + ".tmp", "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")
+        w.writeheader(); w.writerows(rows)
+    os.replace(path + ".tmp", path)
 
 def write_progress():
     done_now = days_done()
-    # days finish out of order when several run at once, so also show the unbroken run back from the start
     d, gap_free = START, None
     while d in done_now:
         gap_free = d
@@ -83,17 +88,10 @@ def write_progress():
     with open(PROGRESS, "w", encoding="utf-8") as f:
         f.write(f"updated: {datetime.now(IST):%Y-%m-%d %H:%M} India time\n"
                 f"every day done from {START} back to: {gap_free or 'none yet'}\n"
-                f"days finished: {len(done_now)}\noldest day finished: {min(done_now)}\n")
-
-def append_csv(path, rows, fields):
-    new = not os.path.exists(path)
-    with open(path, "a", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")
-        if new:
-            w.writeheader()
-        w.writerows(rows)
+                f"days finished: {len(done_now)}\noldest day finished: {min(done_now) if done_now else '-'}\n")
 SITE = "https://www.andhrajyothy.com"
 IST = timezone(timedelta(hours=5, minutes=30))
+START = START_DAY or (datetime.now(IST).date() - timedelta(days=2)).isoformat()
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
 NS = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9", "image": "http://www.google.com/schemas/sitemap-image/1.1"}
 COLUMNS = ["day", "id", "url", "section", "district", "lastmod", "published", "title", "summary", "dateline",
@@ -184,7 +182,12 @@ def read_story(url):
             "image": meta(h, "og:image")}
 
 def collect_day(d):
-    rows = sitemap_rows(d)
+    # returns the number of stories saved, None when the site has no file for that day, "error" when it failed
+    try:
+        rows = sitemap_rows(d)
+    except Exception as e:
+        print(f"{d}: could not read the sitemap ({str(e)[:120]}); will try again next run")
+        return "error"
     if rows is None:
         print(f"{d}: no sitemap file")
         return None
@@ -192,28 +195,88 @@ def collect_day(d):
         try:
             s = read_story(r["url"])
         except Exception as e:
-            print("   could not read", r["url"], e); s = {}
+            print("   could not read", r["url"], str(e)[:100]); s = {}
         time.sleep(PAUSE + random.random() * PAUSE)
         return {"day": d, "url": r["url"], "lastmod": r["lastmod"], **from_address(r["url"]), **s,
                 "image": s.get("image") or r["image"], "image_caption": r["image_caption"]}
     t0 = time.time()
-    with ThreadPoolExecutor(WORKERS) as ex:
-        out = list(ex.map(one, rows))
-    with SAVE_LOCK:
-        have = ids_in(d[:4])
-        out = [r for r in out if r.get("id") and r["id"] not in have]
-        append_csv(os.path.join(OUT, f"andhrajyothy_{d[:4]}.csv"), out, COLUMNS)
-        have.update(r["id"] for r in out)
-        empty = sum(1 for r in out if not r.get("body_chars"))
-        append_csv(DONE, [{"day": d, "stories": len(out), "without_text": empty}], ["day", "stories", "without_text"])
-        write_progress()
-    print(f"{d}: {len(out)} stories saved ({empty} without text) in {time.time() - t0:.0f}s")
-    return out
+    try:
+        with ThreadPoolExecutor(WORKERS) as ex:
+            out = list(ex.map(one, rows))
+        seen, keep = set(), []
+        for r in out:
+            if r.get("id") and r["id"] not in seen:
+                seen.add(r["id"]); keep.append(r)
+        if rows and not keep:
+            print(f"{d}: sitemap had {len(rows)} links but no story could be read; will try again next run")
+            return "error"
+        write_csv(day_file(d), keep, COLUMNS)
+        with SAVE_LOCK:
+            write_progress()
+    except Exception as e:
+        print(f"{d}: failed ({str(e)[:150]}); will try again next run")
+        return "error"
+    empty = sum(1 for r in keep if not r.get("body_chars"))
+    print(f"{d}: {len(keep)} stories saved ({empty} without text) in {time.time() - t0:.0f}s")
+    return len(keep)
+""")
+
+code(r"""
+# ---------- One time: move stories saved by the earlier version into day files ----------
+# The earlier version added every day to one file per year. Those files can have damaged bytes, so they are read
+# carefully, and a day is kept only if it has at least as many good stories as the earlier run recorded for it.
+# Other days are simply collected again. The old files are moved to andhrajyothy/old/, nothing is deleted.
+OLD_DIR = os.path.join(OUT, "old")
+old_year_files = sorted(f for f in os.listdir(OUT) if re.fullmatch(r"andhrajyothy_\d{4}\.csv", f)
+                        and not os.path.exists(os.path.join(OUT, "migrated.txt")))
+if old_year_files:
+    recorded = {}
+    if os.path.exists(os.path.join(OUT, "days_done.csv")):
+        with open(os.path.join(OUT, "days_done.csv"), encoding="utf-8", errors="replace", newline="") as f:
+            for r in csv.DictReader(f):
+                try:
+                    recorded[r["day"]] = max(recorded.get(r["day"], 0), int(r["stories"]))
+                except (KeyError, TypeError, ValueError):
+                    pass
+    kept_days, dropped_days = 0, 0
+    def finish(d, rows, written):
+        # keep the day only if it has at least as many good stories as the earlier run recorded
+        global kept_days, dropped_days
+        if d in written:                      # the same day in two places of the file: collect it again
+            if os.path.exists(day_file(d)): os.remove(day_file(d))
+            kept_days -= 1; dropped_days += 1; return
+        written.add(d)
+        if recorded.get(d, 0) > 0 and len(rows) >= recorded[d] and not os.path.exists(day_file(d)):
+            write_csv(day_file(d), list(rows.values()), COLUMNS); kept_days += 1
+        elif not os.path.exists(day_file(d)):
+            dropped_days += 1
+    for fn in old_year_files:
+        cur, rows, written = None, {}, set()
+        with open(os.path.join(OUT, fn), encoding="utf-8", errors="replace", newline="") as f:
+            for r in csv.DictReader(f):          # read row by row; each day sits in one block
+                ok = (re.fullmatch(r"\d+", r.get("id") or "") and (r.get("url") or "").startswith("https://www.andhrajyothy.com/")
+                      and re.fullmatch(r"\d{4}-\d{2}-\d{2}", r.get("day") or "") and "\ufffd" not in "".join(v or "" for v in r.values()))
+                if not ok:
+                    continue
+                if r["day"] != cur:
+                    if cur: finish(cur, rows, written)
+                    cur, rows = r["day"], {}
+                rows[r["id"]] = r
+            if cur: finish(cur, rows, written)
+        print(f"{fn}: {len(written)} days found")
+    os.makedirs(OLD_DIR, exist_ok=True)
+    for fn in old_year_files + ["days_done.csv"]:
+        if os.path.exists(os.path.join(OUT, fn)):
+            os.replace(os.path.join(OUT, fn), os.path.join(OLD_DIR, fn))
+    with open(os.path.join(OUT, "migrated.txt"), "w") as f:
+        f.write(f"{datetime.now(IST):%Y-%m-%d %H:%M}: kept {kept_days} days, {dropped_days} days to collect again\n")
+    print(f"kept {kept_days} days from the earlier run; {dropped_days} days will be collected again")
+else:
+    print("nothing to move")
 """)
 
 code(r"""
 # ---------- Collect ----------
-START = START_DAY or (datetime.now(IST).date() - timedelta(days=2)).isoformat()
 done = days_done()
 todo, d = [], START
 while d >= STOP_AT:
@@ -229,15 +292,26 @@ for k in range(0, len(todo), DAY_WORKERS):
     with ThreadPoolExecutor(DAY_WORKERS) as ex:
         results = list(ex.map(collect_day, batch))
     for got in results:
-        missing = missing + 1 if got is None else 0
+        missing = missing + 1 if got is None else (0 if got != "error" else missing)
     if missing >= 60:
         print("60 days in a row without a sitemap: the archive seems to end here."); break
 """)
 
 code(r"""
-# ---------- Check: newest days saved ----------
-import pandas as pd
-print(pd.read_csv(DONE).sort_values("day", ascending=False).head(15).to_string(index=False))
+# ---------- Join day files into one file per year, and show progress ----------
+for y in sorted(os.listdir(DAYS)):
+    files = sorted(fn for fn in os.listdir(os.path.join(DAYS, y)) if fn.endswith(".csv"))
+    target, n = os.path.join(OUT, f"andhrajyothy_{y}.csv"), 0
+    with open(target + ".tmp", "w", newline="", encoding="utf-8") as out_f:
+        w = csv.DictWriter(out_f, fieldnames=COLUMNS, extrasaction="ignore"); w.writeheader()
+        for fn in files:                         # one day at a time, so memory stays small
+            with open(os.path.join(DAYS, y, fn), encoding="utf-8", newline="") as f:
+                for r in csv.DictReader(f):
+                    w.writerow(r); n += 1
+    os.replace(target + ".tmp", target)
+    print(f"andhrajyothy_{y}.csv: {len(files)} days, {n} stories")
+write_progress()
+print(open(PROGRESS, encoding="utf-8").read())
 """)
 
 nb = {"cells": cells, "metadata": {"kernelspec": {"display_name": "Python 3", "name": "python3"},

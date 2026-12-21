@@ -90,13 +90,16 @@ Scripts: `gnews_test/hour_window_test.py`, `gnews_test/split_test.py`.
 default, decoding links while gathering. Saves monthly files under `MyDrive/political-intell/news/items/`, resumes by day.
 Tested on 2025-03-11 and 2025-03-12: 275 and 273 found, 412 of 425 new articles decoded, 2-3 minutes a day.
 
-## colab/andhrajyothy_sitemaps.ipynb — Andhra Jyothy stories, day by day backwards, one file per year on Drive
+## colab/andhrajyothy_sitemaps.ipynb — Andhra Jyothy stories, day by day backwards, on Drive
 
 [Open in Colab](https://colab.research.google.com/github/examiner234/political-intell/blob/claude/project-thread-6ac8ey/colab/andhrajyothy_sitemaps.ipynb).
 Starts at the day before yesterday and walks back to 2020-01-01. For each day it reads the daily sitemap
-(`/sitemaps/post-sitemap-YYYY/post-sitemap-YYYY-MM-DD.xml`), reads every story page (4 days at once, 8 pages per day at once, trafilatura), and
-appends to `MyDrive/political-intell/andhrajyothy/andhrajyothy_YYYY.csv` (id, day, url, section, district, lastmod,
-published, title, summary, dateline, source line, body cut at "ఇవీ చదవండి", image, caption). `days_done.csv` lists
-finished days and `progress.txt` the last day finished; a rerun carries on and skips stories already saved. The site's WordPress API is closed, so text comes from each page. Analysis
-(leaders etc.) is a later step. `build_andhrajyothy_nb.py` regenerates it; `andhrajyothy_wpjson_test.ipynb` is the
-test that showed the API is closed.
+(`/sitemaps/post-sitemap-YYYY/post-sitemap-YYYY-MM-DD.xml`) and every story page (4 days at once, 8 pages per day,
+trafilatura), and writes that day to its own file `MyDrive/political-intell/andhrajyothy/days/YYYY/YYYY-MM-DD.csv`
+(temporary name, then rename, so no half-written files). A day whose sitemap or pages fail is logged and tried
+again next run. The last cell joins day files into `andhrajyothy_YYYY.csv` and writes `progress.txt`.
+Columns: id, day, url, section, district, lastmod, published, title, summary, dateline, source line, body (cut at
+"ఇవీ చదవండి"), image, caption. A one-time cell moves stories from the earlier version's year files (which could
+get damaged bytes from appending on Drive) into day files, keeping only days with all their recorded stories; the
+old files go to `andhrajyothy/old/`. The site's WordPress API is closed, so text comes from each page.
+`build_andhrajyothy_nb.py` regenerates it; `andhrajyothy_wpjson_test.ipynb` is the test that showed the API is closed.
