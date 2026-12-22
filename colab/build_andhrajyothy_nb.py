@@ -222,79 +222,85 @@ def collect_day(d):
 """)
 
 code(r"""
-# ---------- One time: move stories saved by the earlier version into day files ----------
-# The earlier version added every day to one file per year. Those files can have damaged bytes, so they are read
-# carefully, and a day is kept only if it has at least as many good stories as the earlier run recorded for it.
-# Other days are simply collected again. The old files are moved to andhrajyothy/old/, nothing is deleted.
+# ---------- One time: turn stories saved by the earlier versions into day files ----------
+# Every day found in the earlier year files counts as done: its good stories become its day file, and it is not
+# collected again. Only rows with damaged letters are left out. Day files that already exist are not touched.
+# Old files end up in andhrajyothy/old/; nothing is deleted.
 OLD_DIR = os.path.join(OUT, "old")
-old_year_files = sorted(f for f in os.listdir(OUT) if re.fullmatch(r"andhrajyothy_\d{4}\.csv", f)
-                        and not os.path.exists(os.path.join(OUT, "migrated.txt")))
-if old_year_files:
-    recorded = {}
-    if os.path.exists(os.path.join(OUT, "days_done.csv")):
-        with open(os.path.join(OUT, "days_done.csv"), encoding="utf-8", errors="replace", newline="") as f:
-            for r in csv.DictReader(f):
-                try:
-                    recorded[r["day"]] = max(recorded.get(r["day"], 0), int(r["stories"]))
-                except (KeyError, TypeError, ValueError):
-                    pass
-    kept_days, dropped_days = 0, 0
-    def finish(d, rows, written):
-        # keep the day only if it has at least as many good stories as the earlier run recorded
-        global kept_days, dropped_days
-        if d in written:                      # the same day in two places of the file: collect it again
-            if os.path.exists(day_file(d)): os.remove(day_file(d))
-            kept_days -= 1; dropped_days += 1; return
-        written.add(d)
-        if recorded.get(d, 0) > 0 and len(rows) >= recorded[d] and not os.path.exists(day_file(d)):
-            write_csv(day_file(d), list(rows.values()), COLUMNS); kept_days += 1
-        elif not os.path.exists(day_file(d)):
-            dropped_days += 1
-    for fn in old_year_files:
-        cur, rows, written = None, {}, set()
-        with open(os.path.join(OUT, fn), encoding="utf-8", errors="replace", newline="") as f:
-            for r in csv.DictReader(f):          # read row by row; each day sits in one block
-                ok = (re.fullmatch(r"\d+", r.get("id") or "") and (r.get("url") or "").startswith("https://www.andhrajyothy.com/")
-                      and re.fullmatch(r"\d{4}-\d{2}-\d{2}", r.get("day") or "") and "\ufffd" not in "".join(v or "" for v in r.values()))
-                if not ok:
-                    continue
+os.makedirs(OLD_DIR, exist_ok=True)
+if not os.path.exists(os.path.join(OUT, "migrated_v2.txt")):
+    legacy = [] if os.path.exists(os.path.join(OUT, "migrated.txt")) else \
+             [os.path.join(OUT, f) for f in os.listdir(OUT) if re.fullmatch(r"andhrajyothy_\d{4}\.csv", f)]
+    sources = sorted(legacy + [os.path.join(OLD_DIR, f) for f in os.listdir(OLD_DIR) if re.fullmatch(r"andhrajyothy_\d{4}\.csv", f)])
+    before = days_done()                       # day files made by the new version stay as they are
+    created, bad_rows = set(), 0
+    def finish(d, rows):
+        if not rows or d in before:
+            return
+        if d in created:                       # the same day in two places of a file: join them
+            with open(day_file(d), encoding="utf-8", newline="") as f:
+                for r in csv.DictReader(f):
+                    rows.setdefault(r["id"], r)
+        write_csv(day_file(d), list(rows.values()), COLUMNS)
+        created.add(d)
+    for path in sources:
+        cur, rows = None, {}
+        with open(path, encoding="utf-8", errors="replace", newline="") as f:
+            for r in csv.DictReader(f):        # row by row, so memory stays small
+                if not (re.fullmatch(r"\d+", r.get("id") or "") and re.fullmatch(r"\d{4}-\d{2}-\d{2}", r.get("day") or "")
+                        and (r.get("url") or "").startswith("https://www.andhrajyothy.com/")):
+                    bad_rows += 1; continue
+                if "\ufffd" in "".join(v or "" for v in r.values()):
+                    bad_rows += 1; continue
                 if r["day"] != cur:
-                    if cur: finish(cur, rows, written)
-                    cur, rows = r["day"], {}
-                rows[r["id"]] = r
-            if cur: finish(cur, rows, written)
-        print(f"{fn}: {len(written)} days found")
-    os.makedirs(OLD_DIR, exist_ok=True)
-    for fn in old_year_files + ["days_done.csv"]:
-        if os.path.exists(os.path.join(OUT, fn)):
-            os.replace(os.path.join(OUT, fn), os.path.join(OLD_DIR, fn))
-    with open(os.path.join(OUT, "migrated.txt"), "w") as f:
-        f.write(f"{datetime.now(IST):%Y-%m-%d %H:%M}: kept {kept_days} days, {dropped_days} days to collect again\n")
-    print(f"kept {kept_days} days from the earlier run; {dropped_days} days will be collected again")
+                    finish(cur, rows); cur, rows = r["day"], {}
+                rows.setdefault(r["id"], r)
+            finish(cur, rows)
+        print(f"{os.path.basename(path)} read")
+    for p in legacy + [os.path.join(OUT, "days_done.csv")]:
+        if os.path.exists(p):
+            os.replace(p, os.path.join(OLD_DIR, os.path.basename(p)))
+    with open(os.path.join(OUT, "migrated_v2.txt"), "w") as f:
+        f.write(f"{datetime.now(IST):%Y-%m-%d %H:%M}: {len(created)} days taken from the old files, {bad_rows} damaged rows left out\n")
+    print(f"{len(created)} days taken from the old files ({bad_rows} damaged rows left out); they will not be collected again")
 else:
-    print("nothing to move")
+    print("old files already moved")
 """)
 
 code(r"""
 # ---------- Collect ----------
+# Order: first the days older than the oldest day already saved (going back to STOP_AT),
+# then, at the end, the gaps (newer days that are missing or failed earlier).
+def run_days(days, stop_on_end):
+    missing = 0
+    for k in range(0, len(days), DAY_WORKERS):
+        batch = days[k:k + DAY_WORKERS]
+        with ThreadPoolExecutor(DAY_WORKERS) as ex:
+            results = list(ex.map(collect_day, batch))
+        for got in results:
+            missing = missing + 1 if got is None else (0 if got != "error" else missing)
+        if stop_on_end and missing >= 60:
+            print("60 days in a row without a sitemap: the archive seems to end here."); return
+
+def all_days(newest, oldest):
+    out, d = [], newest
+    while d >= oldest:
+        out.append(d); d = (date.fromisoformat(d) - timedelta(days=1)).isoformat()
+    return out
+
 done = days_done()
-todo, d = [], START
-while d >= STOP_AT:
-    if d not in done or ONLY_ONE_DAY:
-        todo.append(d)
-    if ONLY_ONE_DAY:
-        break
-    d = (date.fromisoformat(d) - timedelta(days=1)).isoformat()
-print(f"starting at {START} | {len(done)} days already saved | {len(todo)} days to do, {DAY_WORKERS} at a time")
-missing = 0
-for k in range(0, len(todo), DAY_WORKERS):
-    batch = todo[k:k + DAY_WORKERS]                      # newest first
-    with ThreadPoolExecutor(DAY_WORKERS) as ex:
-        results = list(ex.map(collect_day, batch))
-    for got in results:
-        missing = missing + 1 if got is None else (0 if got != "error" else missing)
-    if missing >= 60:
-        print("60 days in a row without a sitemap: the archive seems to end here."); break
+if ONLY_ONE_DAY:
+    run_days([START], False)
+else:
+    oldest_done = min((d for d in done if STOP_AT <= d <= START), default=None)
+    older = all_days((date.fromisoformat(oldest_done) - timedelta(days=1)).isoformat() if oldest_done else START, STOP_AT)
+    older = [d for d in older if d not in done]
+    print(f"{len(done)} days already saved | first: {len(older)} older days, from {older[0] if older else '-'} back to {STOP_AT}")
+    run_days(older, True)
+    done = days_done()
+    gaps = [d for d in all_days(START, STOP_AT) if d not in done]
+    print(f"then: {len(gaps)} missing or failed days")
+    run_days(gaps, False)
 """)
 
 code(r"""

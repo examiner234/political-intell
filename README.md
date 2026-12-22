@@ -99,7 +99,7 @@ trafilatura), and writes that day to its own file `MyDrive/political-intell/andh
 (temporary name, then rename, so no half-written files). A day whose sitemap or pages fail is logged and tried
 again next run. The last cell joins day files into `andhrajyothy_YYYY.csv` and writes `progress.txt`.
 Columns: id, day, url, section, district, lastmod, published, title, summary, dateline, source line, body (cut at
-"ఇవీ చదవండి"), image, caption. A one-time cell moves stories from the earlier version's year files (which could
-get damaged bytes from appending on Drive) into day files, keeping only days with all their recorded stories; the
-old files go to `andhrajyothy/old/`. The site's WordPress API is closed, so text comes from each page.
+"ఇవీ చదవండి"), image, caption. A one-time cell turns every day found in the earlier versions' year files into its
+day file (rows with damaged bytes left out), so those days are not collected again; the old files go to
+`andhrajyothy/old/`. Order: first the days older than the oldest saved day, then the gaps and failed days. The site's WordPress API is closed, so text comes from each page.
 `build_andhrajyothy_nb.py` regenerates it; `andhrajyothy_wpjson_test.ipynb` is the test that showed the API is closed.
