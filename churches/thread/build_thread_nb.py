@@ -12,7 +12,8 @@ Reads `churches_ap_tg.csv` and `churches_tg.csv` from your Drive and, for Andhra
 2. counts churches per assembly seat and per district, and churches per 1,000 people (Census 2011);
 3. saves `church_counts.xlsx` (States, Districts, Seats, Method) and `church_counts_by_seat.csv`;
 4. draws six pictures for X (a seat map, highest and lowest 10 seats, and all districts, for each state);
-5. fills in the thread draft and saves `thread_filled.txt`.
+5. fills in the thread draft and saves `thread_filled.txt`;
+6. **by Lok Sabha seat**: one picture for the whole state, then one picture per Lok Sabha seat with its 7 assembly seats, church numbers and church types (from the church name: Pentecostal / Independent, Pentecostal (original), Catholic and so on), with your X handle at the bottom; and a ready thread per state, `thread_ap.txt` and `thread_tg.txt`.
 
 Everything goes to `MyDrive/political-intell/churches/thread`. No Google API calls and no key needed. Run all.
 
@@ -20,6 +21,7 @@ Everything goes to `MyDrive/political-intell/churches/thread`. No Google API cal
 code('''# ---- Settings
 OUT_DIR = '/content/drive/MyDrive/political-intell/churches'
 FILES   = ['churches_ap_tg.csv', 'churches_tg.csv']   # both are read; a church in both counts once
+HANDLE  = 'x.com/ilastindian'   # printed at the bottom of each Lok Sabha picture
 SOURCE  = 'Church listings on Google Maps, Dec 2026; population Census 2011.\\nSeats: 2008 delimitation. Not an official count.'
 ''')
 code(f'''# ---- Setup: Drive and the small files this needs (seat shapes, populations, code)
@@ -29,7 +31,8 @@ drive.mount('/content/drive')
 RAW = '{RAW}'
 os.makedirs('/content/thread', exist_ok=True)
 for f in ['thread_core.py', 'thread_template.txt', 'seat_population.csv', 'district_population.csv',
-          'mandal_main_seat.csv', 'seats_ap_tg.geojson.gz', 'districts_ap_tg.geojson.gz']:
+          'mandal_main_seat.csv', 'seats_ap_tg.geojson.gz', 'districts_ap_tg.geojson.gz',
+          'classify.py', 'seat_pc.csv', 'pc_ap_tg.geojson.gz']:
     urllib.request.urlretrieve(RAW + '/' + f, '/content/thread/' + f)
 sys.path.insert(0, '/content/thread')
 import pandas as pd, thread_core as tc; importlib.reload(tc)
@@ -68,6 +71,20 @@ open(OUT + 'thread_filled.txt', 'w').write(text)
 print(text)
 print('Posts over 280 characters:', over or 'none')
 print('Saved to', OUT)''')
+code('''# ---- By Lok Sabha seat: whole state first, then each Lok Sabha seat with its 7 assembly seats
+s, p = tc.pc_summary(s, pd.read_csv(T + 'seat_pc.csv'))
+pg = tc.read_geo(T + 'pc_ap_tg.geojson.gz')
+p.to_csv(OUT + 'church_counts_by_lok_sabha.csv', index=False)
+for state, k in tc.SHORT.items():
+    k = k.lower()
+    tc.state_png(p, d, pg, state, OUT + f'state_{k}.png', SOURCE, HANDLE)
+    for n in p[p.state == state].pc_no:
+        tc.pc_png(s, p, d, sg, state, n, OUT + f'pc_{k}_{int(n):02d}.png', SOURCE, HANDLE)
+    text, over = tc.state_thread(state, s, p, HANDLE)
+    open(OUT + f'thread_{k}.txt', 'w').write(text)
+    print(state, '- posts over 280 characters:', over or 'none')
+display(Image(OUT + 'state_ap.png', width=420)); display(Image(OUT + 'pc_ap_01.png', width=420))
+print(open(OUT + 'thread_ap.txt').read()[:2500])''')
 nb = {'nbformat': 4, 'nbformat_minor': 5, 'metadata': {'colab': {'provenance': []}, 'kernelspec': {'name': 'python3', 'display_name': 'Python 3'}}, 'cells': cells}
 json.dump(nb, open('churches_thread.ipynb', 'w'), indent=1)
 print('cells', len(cells))

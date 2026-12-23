@@ -9,7 +9,7 @@ from matplotlib.patches import Patch
 
 STATES = ['Andhra Pradesh', 'Telangana']
 SHORT = {'Andhra Pradesh': 'AP', 'Telangana': 'TG'}
-WANT = ['place_id', 'lat', 'lng', 'state', 'district', 'mandal', 'ac_no_2008', 'ac_name',
+WANT = ['name', 'place_id', 'lat', 'lng', 'state', 'district', 'mandal', 'ac_no_2008', 'ac_name',
         'business_status', 'g_businessStatus']
 OPEN = {'OPERATIONAL'}
 
@@ -54,7 +54,54 @@ def clean(d, mandal_seat):
     log['no_seat'] = int(d.ac_no_2008.isna().sum())
     d = d.dropna(subset=['ac_no_2008'])
     d['ac_no_2008'] = d.ac_no_2008.astype(int)
+    d['type'] = church_types(d)
+    log['types'] = {f'{a} | {b}': int(n) for (a, b), n in d.groupby('state').type.value_counts().items()}
     return d, log
+
+
+# Church type from its name (classify.py rules). Independent churches are almost all Pentecostal,
+# so they are shown together; names that say Pentecostal (IPC, AG, ...) are kept apart as original Pentecostal.
+TYPE_OF = {'Pentecostal / charismatic (independent, likely)': 'Pentecostal / Independent',
+           'Pentecostal (named)': 'Pentecostal (original)',
+           'Catholic': 'Catholic',
+           'CSI (Church of South India)': 'CSI, Lutheran, Methodist', 'Lutheran': 'CSI, Lutheran, Methodist',
+           'Methodist': 'CSI, Lutheran, Methodist', 'CSI / Anglican-style (St. name)': 'CSI, Lutheran, Methodist',
+           'Baptist': 'Baptist',
+           'Protestant, type unknown': 'Christian, type not clear'}
+TYPES = ['Pentecostal / Independent', 'Pentecostal (original)', 'Catholic', 'CSI, Lutheran, Methodist', 'Baptist',
+         'Other named churches', 'Christian, type not clear', 'No clue in name']
+NO_NAME = 'Name not looked up'
+
+
+def church_types(d):
+    import classify
+    def one(n):
+        if not isinstance(n, str) or not n.strip(): return NO_NAME
+        den, fam, conf, rule = classify.classify(n)
+        if fam == 'Unknown': return 'No clue in name'
+        return TYPE_OF.get(den, 'Other named churches')
+    return d['name'].map(one) if 'name' in d else pd.Series(NO_NAME, index=d.index)
+
+
+def type_lines(sub):
+    """[(type, count, pct)] in a fixed order, or None when most names were not looked up."""
+    c = sub.type.value_counts()
+    if c.get(NO_NAME, 0) > len(sub) / 2 or not len(sub): return None
+    n = len(sub) - c.get(NO_NAME, 0)
+    return [(t, int(c.get(t, 0)), 100 * c.get(t, 0) / n) for t in TYPES]
+
+
+def _types_block(fig, sub, y, state):
+    fig.text(0.06, y, 'Church type, judged from the church name', fontsize=11.5, weight='bold')
+    tl = type_lines(sub)
+    if tl is None:
+        fig.text(0.06, y - 0.026, f'Not shown: church names were not looked up in {state}.', fontsize=10.5, color=INK2)
+        return
+    for i, (t, k, pct) in enumerate(tl):
+        x = 0.06 if i < 4 else 0.53
+        yy = y - 0.024 * (i % 4 + 1)
+        fig.text(x, yy, t, fontsize=10)
+        fig.text(x + 0.40, yy, f'{k:,} ({pct:.0f}%)', fontsize=10, ha='right')
 
 
 def rates(df, n, pop):
@@ -238,3 +285,115 @@ def fill_thread(template, values):
         n = len(body.strip())
         if n > 280: over.append((p.split('/')[0], n))
     return text, over
+
+
+# ---------------- Lok Sabha seat view (one picture and one post per Lok Sabha seat)
+def pc_summary(s, seat_pc):
+    """Add each assembly seat's Lok Sabha seat; return seats and a Lok Sabha table."""
+    s = s.drop(columns=[c for c in ('pc_no', 'pc_name') if c in s]).merge(seat_pc, on='ac_no_2008', how='left')
+    p = s.groupby(['state', 'pc_no', 'pc_name']).agg(churches=('churches', 'sum'), pop_2011=('pop_2011', 'sum'),
+                                                     seats=('ac_no', 'size')).reset_index()
+    p = rates(p, 'churches', 'pop_2011')
+    p['rank_in_state'] = p.groupby('state').churches.rank(ascending=False, method='min').astype(int)
+    return s, p.sort_values(['state', 'pc_no'])
+
+
+def pc_png(s, p, d, seat_geo, state, pc_no, out, source, handle):
+    t = s[(s.state == state) & (s.pc_no == pc_no)].sort_values('ac_no')
+    r = p[(p.state == state) & (p.pc_no == pc_no)].iloc[0]
+    edges = _bins(s[s.state == state].churches_per_1000.values)      # same colours for every seat in the state
+    cols = RAMP[len(RAMP) - 1 - len(edges):]
+    g = seat_geo[['ac_no_2008', 'geometry']].merge(t[['ac_no_2008', 'ac_no', 'churches', 'churches_per_1000']], on='ac_no_2008').to_crs(32644)
+    g['col'] = [cols[i] for i in np.digitize(g.churches_per_1000.values, edges)]
+    fig = _fig()
+    ax = fig.add_axes([0.04, 0.53, 0.92, 0.33])
+    g.plot(ax=ax, color=g.col, edgecolor='white', linewidth=1.2)
+    for row in g.itertuples():
+        pt = row.geometry.representative_point()
+        ax.text(pt.x, pt.y, str(int(row.ac_no)), ha='center', va='center', fontsize=11, weight='bold', color=INK,
+                bbox=dict(boxstyle='circle,pad=0.25', fc='white', ec='none', alpha=0.9))
+    ax.set_axis_off(); ax.set_aspect('equal')
+    _head(fig, f'{r.pc_name} Lok Sabha', f'{r.churches:,} churches on Google Maps, {r.churches_per_1000:.2f} per 1,000 people.\n'
+          f'{state}. Its 7 assembly seats:', source)
+    # table of the 7 seats
+    y0, dy = 0.50, 0.028
+    fig.text(0.10, y0, 'Assembly seat', fontsize=11, color=INK2)
+    fig.text(0.72, y0, 'Churches', fontsize=11, color=INK2, ha='right')
+    fig.text(0.94, y0, 'Per 1,000', fontsize=11, color=INK2, ha='right')
+    for i, row in enumerate(t.itertuples()):
+        y = y0 - dy * (i + 1)
+        fig.text(0.06, y, str(int(row.ac_no)), fontsize=12, weight='bold')
+        fig.text(0.10, y, row.ac_name, fontsize=12.5)
+        fig.text(0.72, y, f'{row.churches:,}', fontsize=12.5, ha='right')
+        fig.text(0.94, y, f'{row.churches_per_1000:.2f}', fontsize=12.5, ha='right')
+    _types_block(fig, d[(d.state == state) & d.ac_no_2008.isin(t.ac_no_2008)], 0.27, state)
+    lo = [s[s.state == state].churches_per_1000.min()] + edges
+    hi = edges + [s[s.state == state].churches_per_1000.max()]
+    fig.legend(handles=[Patch(facecolor=c, edgecolor='#bbbbbb', linewidth=0.5, label=f'{a:.2f}-{b:.2f}') for c, a, b in zip(cols, lo, hi)],
+               loc='lower left', bbox_to_anchor=(0.05, 0.085), ncol=5, frameon=False, fontsize=9.5, handlelength=1.1,
+               columnspacing=0.8, handletextpad=0.4, title=f'Map shade: churches per 1,000 people (same scale across {state})',
+               title_fontsize=9.5, alignment='left')
+    fig.text(0.94, 0.025, handle, fontsize=13, weight='bold', color=INK, ha='right', va='bottom')
+    fig.savefig(out, dpi=150, facecolor='white'); plt.close(fig)
+
+
+def state_png(p, d, pc_geo, state, out, source, handle):
+    """Whole state by Lok Sabha seat: map with numbers, and every Lok Sabha seat's church count."""
+    t = p[p.state == state].sort_values('pc_no')
+    edges = _bins(t.churches_per_1000.values)
+    cols = RAMP[len(RAMP) - 1 - len(edges):]
+    g = pc_geo[pc_geo.state == state].merge(t[['pc_no', 'churches_per_1000']], on='pc_no').to_crs(32644)
+    g['col'] = [cols[i] for i in np.digitize(g.churches_per_1000.values, edges)]
+    fig = _fig()
+    ax = fig.add_axes([0.04, 0.50, 0.92, 0.36])
+    g.plot(ax=ax, color=g.col, edgecolor='white', linewidth=1.2)
+    for row in g.itertuples():
+        pt = row.geometry.representative_point()
+        ax.text(pt.x, pt.y, str(int(row.pc_no)), ha='center', va='center', fontsize=9.5, weight='bold', color=INK,
+                bbox=dict(boxstyle='circle,pad=0.2', fc='white', ec='none', alpha=0.9))
+    ax.set_axis_off(); ax.set_aspect('equal')
+    n, pop = t.churches.sum(), t.pop_2011.sum()
+    _head(fig, f'Churches in {state}', f'{n:,} churches on Google Maps, {n / pop * 1000:.2f} per 1,000 people.\n'
+          f'By Lok Sabha seat: number of churches.', source)
+    half = (len(t) + 1) // 2
+    for i, row in enumerate(t.itertuples()):
+        x = 0.06 if i < half else 0.53
+        y = 0.475 - 0.0175 * (i % half)
+        fig.text(x, y, f'{int(row.pc_no)}', fontsize=10, weight='bold')
+        fig.text(x + 0.035, y, row.pc_name, fontsize=10)
+        fig.text(x + 0.40, y, f'{row.churches:,}', fontsize=10, ha='right')
+    _types_block(fig, d[d.state == state], 0.225, state)
+    lo, hi = [t.churches_per_1000.min()] + edges, edges + [t.churches_per_1000.max()]
+    fig.legend(handles=[Patch(facecolor=c, edgecolor='#bbbbbb', linewidth=0.5, label=f'{a:.2f}-{b:.2f}') for c, a, b in zip(cols, lo, hi)],
+               loc='lower left', bbox_to_anchor=(0.05, 0.065), ncol=5, frameon=False, fontsize=9.5, handlelength=1.1,
+               columnspacing=0.8, handletextpad=0.4, title='Map shade: churches per 1,000 people', title_fontsize=9.5, alignment='left')
+    fig.text(0.94, 0.025, handle, fontsize=13, weight='bold', color=INK, ha='right', va='bottom')
+    fig.savefig(out, dpi=150, facecolor='white'); plt.close(fig)
+
+
+def state_thread(state, s, p, handle):
+    """One thread per state: the whole state first, then one post per Lok Sabha seat (with its picture)."""
+    k = SHORT[state].lower()
+    t = p[p.state == state].sort_values('pc_no')
+    n, pop = t.churches.sum(), t.pop_2011.sum()
+    top = t.sort_values('churches', ascending=False).head(3)
+    posts = [(f'Churches in {state}: I counted every church listed on Google Maps.\n\n'
+              f'{n:,} churches, {n / pop * 1000:.2f} per 1,000 people (one for every {pop / n:,.0f}).\n\n'
+              f'Most churches: ' + ', '.join(f'{r.pc_name} ({r.churches:,})' for r in top.itertuples()) +
+              f'.\n\nA thread, all {len(t)} Lok Sabha seats.', f'state_{k}.png'),
+             ('How: Google Maps places listed as churches, closed ones and duplicates removed, each placed in its assembly seat. '
+              'These are listings, not an official count; small and house churches are often missing. '
+              'Population is Census 2011, so real rates today are a bit lower.', None)]
+    for r in t.itertuples():
+        a = s[(s.state == state) & (s.pc_no == r.pc_no)].sort_values('ac_no')
+        lines = '\n'.join(f'{x.ac_name}: {x.churches:,}' for x in a.itertuples())
+        posts.append((f'{r.pc_name} Lok Sabha: {r.churches:,} churches, {r.churches_per_1000:.2f} per 1,000 people\n\n{lines}',
+                      f'pc_{k}_{int(r.pc_no):02d}.png'))
+    posts.append((f'That is all {len(t)} Lok Sabha seats in {state}. If you know a church that is missing or placed in the wrong seat, '
+                  f'reply and I will check it. Follow {handle} for more data on AP and Telangana.', None))
+    out, over = [], []
+    for i, (txt, im) in enumerate(posts, 1):
+        body = f'{i}/{len(posts)} {txt}'
+        if len(body) > 280: over.append((i, len(body)))
+        out.append(body + (f'\n[Image: {im}]' if im else ''))
+    return f'# {state} thread. [Image] lines say which picture goes with that post; they are not part of the text.\n\n' + '\n\n'.join(out) + '\n', over

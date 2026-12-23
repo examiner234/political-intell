@@ -1,0 +1,295 @@
+ac_no_2008,pc_no,pc_name
+1,1,Adilabad (ST)
+2,2,Peddapalle (SC)
+3,2,Peddapalle (SC)
+4,2,Peddapalle (SC)
+5,1,Adilabad (ST)
+6,1,Adilabad (ST)
+7,1,Adilabad (ST)
+8,1,Adilabad (ST)
+9,1,Adilabad (ST)
+10,1,Adilabad (ST)
+11,4,Nizamabad
+12,4,Nizamabad
+13,5,Zahirabad
+14,5,Zahirabad
+15,5,Zahirabad
+16,5,Zahirabad
+17,4,Nizamabad
+18,4,Nizamabad
+19,4,Nizamabad
+20,4,Nizamabad
+21,4,Nizamabad
+22,2,Peddapalle (SC)
+23,2,Peddapalle (SC)
+24,2,Peddapalle (SC)
+25,2,Peddapalle (SC)
+26,3,Karimnagar
+27,3,Karimnagar
+28,3,Karimnagar
+29,3,Karimnagar
+30,3,Karimnagar
+31,3,Karimnagar
+32,3,Karimnagar
+33,6,Medak
+34,6,Medak
+35,5,Zahirabad
+36,5,Zahirabad
+37,6,Medak
+38,5,Zahirabad
+39,6,Medak
+40,6,Medak
+41,6,Medak
+42,6,Medak
+43,7,Malkajgiri
+44,7,Malkajgiri
+45,7,Malkajgiri
+46,7,Malkajgiri
+47,7,Malkajgiri
+48,14,Bhongir
+49,7,Malkajgiri
+50,10,Chevella
+51,10,Chevella
+52,10,Chevella
+53,10,Chevella
+54,10,Chevella
+55,10,Chevella
+56,10,Chevella
+57,8,Secunderabad
+58,9,Hyderabad
+59,8,Secunderabad
+60,8,Secunderabad
+61,8,Secunderabad
+62,8,Secunderabad
+63,8,Secunderabad
+64,9,Hyderabad
+65,9,Hyderabad
+66,9,Hyderabad
+67,9,Hyderabad
+68,9,Hyderabad
+69,9,Hyderabad
+70,8,Secunderabad
+71,7,Malkajgiri
+72,11,Mahbubnagar
+73,11,Mahbubnagar
+74,11,Mahbubnagar
+75,11,Mahbubnagar
+76,11,Mahbubnagar
+77,11,Mahbubnagar
+78,12,Nagarkurnool (SC)
+79,12,Nagarkurnool (SC)
+80,12,Nagarkurnool (SC)
+81,12,Nagarkurnool (SC)
+82,12,Nagarkurnool (SC)
+83,12,Nagarkurnool (SC)
+84,11,Mahbubnagar
+85,12,Nagarkurnool (SC)
+86,13,Nalgonda
+87,13,Nalgonda
+88,13,Nalgonda
+89,13,Nalgonda
+90,13,Nalgonda
+91,13,Nalgonda
+92,13,Nalgonda
+93,14,Bhongir
+94,14,Bhongir
+95,14,Bhongir
+96,14,Bhongir
+97,14,Bhongir
+98,14,Bhongir
+99,15,Warangal (SC)
+100,15,Warangal (SC)
+101,16,Mahabubabad (ST)
+102,16,Mahabubabad (ST)
+103,16,Mahabubabad (ST)
+104,15,Warangal (SC)
+105,15,Warangal (SC)
+106,15,Warangal (SC)
+107,15,Warangal (SC)
+108,15,Warangal (SC)
+109,16,Mahabubabad (ST)
+110,16,Mahabubabad (ST)
+111,16,Mahabubabad (ST)
+112,17,Khammam
+113,17,Khammam
+114,17,Khammam
+115,17,Khammam
+116,17,Khammam
+117,17,Khammam
+118,17,Khammam
+119,16,Mahabubabad (ST)
+120,2,Srikakulam
+121,2,Srikakulam
+122,2,Srikakulam
+123,2,Srikakulam
+124,2,Srikakulam
+125,2,Srikakulam
+126,3,Vizianagaram
+127,2,Srikakulam
+128,3,Vizianagaram
+129,1,Araku (ST)
+130,1,Araku (ST)
+131,1,Araku (ST)
+132,1,Araku (ST)
+133,3,Vizianagaram
+134,3,Vizianagaram
+135,3,Vizianagaram
+136,3,Vizianagaram
+137,3,Vizianagaram
+138,4,Visakhapatnam
+139,4,Visakhapatnam
+140,4,Visakhapatnam
+141,4,Visakhapatnam
+142,4,Visakhapatnam
+143,4,Visakhapatnam
+144,4,Visakhapatnam
+145,5,Anakapalle
+146,5,Anakapalle
+147,1,Araku (ST)
+148,1,Araku (ST)
+149,5,Anakapalle
+150,5,Anakapalle
+151,5,Anakapalle
+152,5,Anakapalle
+153,5,Anakapalle
+154,6,Kakinada
+155,6,Kakinada
+156,6,Kakinada
+157,6,Kakinada
+158,6,Kakinada
+159,8,Rajahmundry
+160,6,Kakinada
+161,7,Amalapuram (SC)
+162,7,Amalapuram (SC)
+163,7,Amalapuram (SC)
+164,7,Amalapuram (SC)
+165,7,Amalapuram (SC)
+166,7,Amalapuram (SC)
+167,7,Amalapuram (SC)
+168,8,Rajahmundry
+169,8,Rajahmundry
+170,8,Rajahmundry
+171,6,Kakinada
+172,1,Araku (ST)
+173,8,Rajahmundry
+174,8,Rajahmundry
+175,9,Narsapuram
+176,9,Narsapuram
+177,9,Narsapuram
+178,9,Narsapuram
+179,9,Narsapuram
+180,9,Narsapuram
+181,9,Narsapuram
+182,10,Eluru
+183,10,Eluru
+184,10,Eluru
+185,8,Rajahmundry
+186,10,Eluru
+187,10,Eluru
+188,12,Vijayawada
+189,10,Eluru
+190,11,Machilipatnam
+191,11,Machilipatnam
+192,10,Eluru
+193,11,Machilipatnam
+194,11,Machilipatnam
+195,11,Machilipatnam
+196,11,Machilipatnam
+197,11,Machilipatnam
+198,12,Vijayawada
+199,12,Vijayawada
+200,12,Vijayawada
+201,12,Vijayawada
+202,12,Vijayawada
+203,12,Vijayawada
+204,14,Narasaraopet
+205,13,Guntur
+206,13,Guntur
+207,13,Guntur
+208,15,Bapatla (SC)
+209,15,Bapatla (SC)
+210,13,Guntur
+211,15,Bapatla (SC)
+212,13,Guntur
+213,13,Guntur
+214,13,Guntur
+215,14,Narasaraopet
+216,14,Narasaraopet
+217,14,Narasaraopet
+218,14,Narasaraopet
+219,14,Narasaraopet
+220,14,Narasaraopet
+221,16,Ongole
+222,16,Ongole
+223,15,Bapatla (SC)
+224,15,Bapatla (SC)
+225,15,Bapatla (SC)
+226,15,Bapatla (SC)
+227,16,Ongole
+228,22,Nellore
+229,16,Ongole
+230,16,Ongole
+231,16,Ongole
+232,16,Ongole
+233,22,Nellore
+234,22,Nellore
+235,22,Nellore
+236,22,Nellore
+237,22,Nellore
+238,23,Tirupati (SC)
+239,23,Tirupati (SC)
+240,23,Tirupati (SC)
+241,23,Tirupati (SC)
+242,22,Nellore
+243,21,Kadapa
+244,24,Rajampet
+245,21,Kadapa
+246,24,Rajampet
+247,24,Rajampet
+248,21,Kadapa
+249,21,Kadapa
+250,21,Kadapa
+251,21,Kadapa
+252,21,Kadapa
+253,17,Nandyal
+254,17,Nandyal
+255,17,Nandyal
+256,18,Kurnool
+257,17,Nandyal
+258,17,Nandyal
+259,17,Nandyal
+260,17,Nandyal
+261,18,Kurnool
+262,18,Kurnool
+263,18,Kurnool
+264,18,Kurnool
+265,18,Kurnool
+266,18,Kurnool
+267,19,Anantapur
+268,19,Anantapur
+269,19,Anantapur
+270,19,Anantapur
+271,19,Anantapur
+272,19,Anantapur
+273,19,Anantapur
+274,20,Hindupur
+275,20,Hindupur
+276,20,Hindupur
+277,20,Hindupur
+278,20,Hindupur
+279,20,Hindupur
+280,20,Hindupur
+281,24,Rajampet
+282,24,Rajampet
+283,24,Rajampet
+284,24,Rajampet
+285,25,Chittoor (SC)
+286,23,Tirupati (SC)
+287,23,Tirupati (SC)
+288,23,Tirupati (SC)
+289,25,Chittoor (SC)
+290,25,Chittoor (SC)
+291,25,Chittoor (SC)
+292,25,Chittoor (SC)
+293,25,Chittoor (SC)
+294,25,Chittoor (SC)
