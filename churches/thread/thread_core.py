@@ -92,16 +92,14 @@ def type_lines(sub):
 
 
 def _types_block(fig, sub, y, state):
-    fig.text(0.06, y, 'Church type, judged from the church name', fontsize=11.5, weight='bold')
     tl = type_lines(sub)
-    if tl is None:
-        fig.text(0.06, y - 0.026, f'Not shown: church names were not looked up in {state}.', fontsize=10.5, color=INK2)
-        return
+    if tl is None: return          # no church names (Telangana): leave the block out
+    fig.text(0.06, y, 'Church type (from the name)', fontsize=13, weight='bold')
     for i, (t, k, pct) in enumerate(tl):
         x = 0.06 if i < 4 else 0.53
-        yy = y - 0.024 * (i % 4 + 1)
-        fig.text(x, yy, t, fontsize=10)
-        fig.text(x + 0.40, yy, f'{k:,} ({pct:.0f}%)', fontsize=10, ha='right')
+        yy = y - 0.029 * (i % 4 + 1)
+        fig.text(x, yy, t, fontsize=11)
+        fig.text(x + 0.41, yy, f'{k:,}', fontsize=15, weight='bold', color=RED, ha='right')
 
 
 def rates(df, n, pop):
@@ -298,6 +296,30 @@ def pc_summary(s, seat_pc):
     return s, p.sort_values(['state', 'pc_no'])
 
 
+DARK = '#0e3d7e'
+RED = '#d7191c'   # numbers
+
+
+def _headline(fig, title, sub, n, per1k):
+    fig.text(0.06, 0.955, title, fontsize=25, weight='bold', va='top')
+    fig.text(0.06, 0.895, sub, fontsize=14, color=INK2, va='top')
+    fig.text(0.055, 0.85, f'{n:,}', fontsize=70 if n < 10000 else 54, weight='bold', color=RED, va='top')
+    fig.text(0.06, 0.737, 'churches on Google Maps', fontsize=13, color=INK2, va='top')
+    fig.text(0.06, 0.70, f'{per1k:.2f}', fontsize=28, weight='bold', color=RED, va='top')
+    fig.text(0.215, 0.692, 'per 1,000 people', fontsize=13, color=INK2, va='top')
+
+
+def _foot(fig, source, handle):
+    fig.text(0.06, 0.022, source, fontsize=9.5, color=INK3, va='bottom', linespacing=1.4)
+    fig.text(0.94, 0.022, handle, fontsize=17, weight='bold', color=INK, ha='right', va='bottom')
+
+
+def _shade_legend(fig, cols, lo, hi, y):
+    fig.legend(handles=[Patch(facecolor=c, edgecolor='#bbbbbb', linewidth=0.5, label=f'{a:.2f}-{b:.2f}') for c, a, b in zip(cols, lo, hi)],
+               loc='lower left', bbox_to_anchor=(0.05, y), ncol=5, frameon=False, fontsize=9.5, handlelength=1.1,
+               columnspacing=0.8, handletextpad=0.4, title='Map shade: churches per 1,000 people', title_fontsize=9.5, alignment='left')
+
+
 def pc_png(s, p, d, seat_geo, state, pc_no, out, source, handle):
     t = s[(s.state == state) & (s.pc_no == pc_no)].sort_values('ac_no')
     r = p[(p.state == state) & (p.pc_no == pc_no)].iloc[0]
@@ -306,68 +328,64 @@ def pc_png(s, p, d, seat_geo, state, pc_no, out, source, handle):
     g = seat_geo[['ac_no_2008', 'geometry']].merge(t[['ac_no_2008', 'ac_no', 'churches', 'churches_per_1000']], on='ac_no_2008').to_crs(32644)
     g['col'] = [cols[i] for i in np.digitize(g.churches_per_1000.values, edges)]
     fig = _fig()
-    ax = fig.add_axes([0.04, 0.53, 0.92, 0.33])
+    ax = fig.add_axes([0.50, 0.64, 0.46, 0.25])
     g.plot(ax=ax, color=g.col, edgecolor='white', linewidth=1.2)
     for row in g.itertuples():
         pt = row.geometry.representative_point()
-        ax.text(pt.x, pt.y, str(int(row.ac_no)), ha='center', va='center', fontsize=11, weight='bold', color=INK,
-                bbox=dict(boxstyle='circle,pad=0.25', fc='white', ec='none', alpha=0.9))
+        ax.text(pt.x, pt.y, str(int(row.ac_no)), ha='center', va='center', fontsize=10, weight='bold', color=INK,
+                bbox=dict(boxstyle='circle,pad=0.2', fc='white', ec='none', alpha=0.9))
     ax.set_axis_off(); ax.set_aspect('equal')
-    _head(fig, f'{r.pc_name} Lok Sabha', f'{r.churches:,} churches on Google Maps, {r.churches_per_1000:.2f} per 1,000 people.\n'
-          f'{state}. Its 7 assembly seats:', source)
-    # table of the 7 seats
-    y0, dy = 0.50, 0.028
-    fig.text(0.10, y0, 'Assembly seat', fontsize=11, color=INK2)
-    fig.text(0.72, y0, 'Churches', fontsize=11, color=INK2, ha='right')
-    fig.text(0.94, y0, 'Per 1,000', fontsize=11, color=INK2, ha='right')
+    _headline(fig, f'{r.pc_name} Lok Sabha', f'{state}: its 7 assembly seats', r.churches, r.churches_per_1000)
+    y0, dy = 0.60, 0.040
+    fig.text(0.13, y0, 'Assembly seat', fontsize=12, color=INK2)
+    fig.text(0.74, y0, 'Churches', fontsize=12, color=INK2, ha='right')
+    fig.text(0.94, y0, 'Per 1,000', fontsize=12, color=INK2, ha='right')
+    fig.add_artist(plt.Line2D([0.06, 0.94], [y0 - 0.012, y0 - 0.012], color=GRID, lw=1))
     for i, row in enumerate(t.itertuples()):
         y = y0 - dy * (i + 1)
-        fig.text(0.06, y, str(int(row.ac_no)), fontsize=12, weight='bold')
-        fig.text(0.10, y, row.ac_name, fontsize=12.5)
-        fig.text(0.72, y, f'{row.churches:,}', fontsize=12.5, ha='right')
-        fig.text(0.94, y, f'{row.churches_per_1000:.2f}', fontsize=12.5, ha='right')
-    _types_block(fig, d[(d.state == state) & d.ac_no_2008.isin(t.ac_no_2008)], 0.27, state)
+        fig.text(0.06, y, str(int(row.ac_no)), fontsize=15, color=INK2)
+        fig.text(0.13, y, row.ac_name, fontsize=14)
+        fig.text(0.74, y, f'{row.churches:,}', fontsize=21, weight='bold', color=RED, ha='right')
+        fig.text(0.94, y, f'{row.churches_per_1000:.2f}', fontsize=15, weight='bold', color=INK, ha='right')
     lo = [s[s.state == state].churches_per_1000.min()] + edges
     hi = edges + [s[s.state == state].churches_per_1000.max()]
-    fig.legend(handles=[Patch(facecolor=c, edgecolor='#bbbbbb', linewidth=0.5, label=f'{a:.2f}-{b:.2f}') for c, a, b in zip(cols, lo, hi)],
-               loc='lower left', bbox_to_anchor=(0.05, 0.085), ncol=5, frameon=False, fontsize=9.5, handlelength=1.1,
-               columnspacing=0.8, handletextpad=0.4, title=f'Map shade: churches per 1,000 people (same scale across {state})',
-               title_fontsize=9.5, alignment='left')
-    fig.text(0.94, 0.025, handle, fontsize=13, weight='bold', color=INK, ha='right', va='bottom')
+    tl = type_lines(d[(d.state == state) & d.ac_no_2008.isin(t.ac_no_2008)])
+    _types_block(fig, d[(d.state == state) & d.ac_no_2008.isin(t.ac_no_2008)], 0.27, state)
+    _shade_legend(fig, cols, lo, hi, 0.075)
+    _foot(fig, source, handle)
     fig.savefig(out, dpi=150, facecolor='white'); plt.close(fig)
 
 
 def state_png(p, d, pc_geo, state, out, source, handle):
-    """Whole state by Lok Sabha seat: map with numbers, and every Lok Sabha seat's church count."""
+    """Whole state by Lok Sabha seat: big total, map with numbers, every Lok Sabha seat's church count."""
     t = p[p.state == state].sort_values('pc_no')
     edges = _bins(t.churches_per_1000.values)
     cols = RAMP[len(RAMP) - 1 - len(edges):]
     g = pc_geo[pc_geo.state == state].merge(t[['pc_no', 'churches_per_1000']], on='pc_no').to_crs(32644)
     g['col'] = [cols[i] for i in np.digitize(g.churches_per_1000.values, edges)]
     fig = _fig()
-    ax = fig.add_axes([0.04, 0.50, 0.92, 0.36])
-    g.plot(ax=ax, color=g.col, edgecolor='white', linewidth=1.2)
+    ax = fig.add_axes([0.53, 0.62, 0.45, 0.28])
+    g.plot(ax=ax, color=g.col, edgecolor='white', linewidth=1)
     for row in g.itertuples():
         pt = row.geometry.representative_point()
-        ax.text(pt.x, pt.y, str(int(row.pc_no)), ha='center', va='center', fontsize=9.5, weight='bold', color=INK,
-                bbox=dict(boxstyle='circle,pad=0.2', fc='white', ec='none', alpha=0.9))
+        ax.text(pt.x, pt.y, str(int(row.pc_no)), ha='center', va='center', fontsize=8, weight='bold', color=INK,
+                bbox=dict(boxstyle='circle,pad=0.15', fc='white', ec='none', alpha=0.9))
     ax.set_axis_off(); ax.set_aspect('equal')
     n, pop = t.churches.sum(), t.pop_2011.sum()
-    _head(fig, f'Churches in {state}', f'{n:,} churches on Google Maps, {n / pop * 1000:.2f} per 1,000 people.\n'
-          f'By Lok Sabha seat: number of churches.', source)
+    _headline(fig, f'Churches in {state}', f'By Lok Sabha seat', n, n / pop * 1000)
     half = (len(t) + 1) // 2
+    y0, dy = 0.60, 0.0255
     for i, row in enumerate(t.itertuples()):
         x = 0.06 if i < half else 0.53
-        y = 0.475 - 0.0175 * (i % half)
-        fig.text(x, y, f'{int(row.pc_no)}', fontsize=10, weight='bold')
-        fig.text(x + 0.035, y, row.pc_name, fontsize=10)
-        fig.text(x + 0.40, y, f'{row.churches:,}', fontsize=10, ha='right')
-    _types_block(fig, d[d.state == state], 0.225, state)
+        y = y0 - dy * (i % half)
+        fig.text(x, y, f'{int(row.pc_no)}', fontsize=11, color=INK2)
+        fig.text(x + 0.045, y, row.pc_name, fontsize=12)
+        fig.text(x + 0.41, y, f'{row.churches:,}', fontsize=16, weight='bold', color=RED, ha='right')
     lo, hi = [t.churches_per_1000.min()] + edges, edges + [t.churches_per_1000.max()]
-    fig.legend(handles=[Patch(facecolor=c, edgecolor='#bbbbbb', linewidth=0.5, label=f'{a:.2f}-{b:.2f}') for c, a, b in zip(cols, lo, hi)],
-               loc='lower left', bbox_to_anchor=(0.05, 0.065), ncol=5, frameon=False, fontsize=9.5, handlelength=1.1,
-               columnspacing=0.8, handletextpad=0.4, title='Map shade: churches per 1,000 people', title_fontsize=9.5, alignment='left')
-    fig.text(0.94, 0.025, handle, fontsize=13, weight='bold', color=INK, ha='right', va='bottom')
+    tl = type_lines(d[d.state == state])
+    _types_block(fig, d[d.state == state], 0.255, state)
+    _shade_legend(fig, cols, lo, hi, 0.075)
+    _foot(fig, source, handle)
     fig.savefig(out, dpi=150, facecolor='white'); plt.close(fig)
 
 
