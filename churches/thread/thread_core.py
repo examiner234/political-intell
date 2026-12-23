@@ -12,6 +12,7 @@ SHORT = {'Andhra Pradesh': 'AP', 'Telangana': 'TG'}
 WANT = ['name', 'place_id', 'lat', 'lng', 'state', 'district', 'mandal', 'ac_no_2008', 'ac_name',
         'business_status', 'g_businessStatus']
 OPEN = {'OPERATIONAL'}
+POLLING = None   # set to (polling_stations_df, seat_geo) to fix city seats
 
 # Blue sequential ramp (light to dark) and text inks
 RAMP = ['#cce3fd', '#84b9f3', '#338ced', '#1b64be', '#0e3d7e']
@@ -28,6 +29,31 @@ def read_churches(paths):
         frames.append(d)
         print(f'{p.split("/")[-1]}: {len(d):,} rows')
     return pd.concat(frames, ignore_index=True)
+
+
+def fix_city_seats(d, ps, seat_geo, min_votes=5, dense_km=1.5):
+    """The seat boundary map is off inside cities (e.g. Nellore and Kakinada centres fall in the Rural seat,
+    Charminar in Goshamahal). ECI polling stations (2017, with their seat number) show where each city seat
+    really is. A church moves to another seat only where stations are dense (7th nearest within dense_km),
+    at least min_votes of its 7 nearest stations agree, the new seat is in the same state, and neither seat
+    is one of the seats missing from the polling-station file (or within 2 km of one)."""
+    from scipy.spatial import cKDTree
+    f = np.cos(np.radians(17))
+    have = set(ps.ac_no_2008)
+    sg = seat_geo.to_crs(32644)
+    gap = sg[~sg.ac_no_2008.isin(have)].union_all().buffer(2000)
+    xy = gpd.GeoSeries(gpd.points_from_xy(d.lng, d.lat), crs=4326).to_crs(32644)
+    near_gap = xy.within(gap).values
+    t = cKDTree(np.c_[ps.lat, ps.lng * f])
+    dist, idx = t.query(np.c_[d.lat, d.lng * f], k=7)
+    votes = ps.ac_no_2008.values[idx]
+    best = np.array([np.bincount(v).argmax() for v in votes])
+    n_best = (votes == best[:, None]).sum(1)
+    same_state = (best <= 119) == (d.ac_no_2008.values <= 119)
+    move = ((dist[:, -1] * 111 < dense_km) & (n_best >= min_votes) & (best != d.ac_no_2008.values) & same_state
+            & d.ac_no_2008.isin(have).values & np.isin(best, list(have)) & ~near_gap)
+    d = d.copy(); d.loc[move, 'ac_no_2008'] = best[move]
+    return d, int(move.sum())
 
 
 def clean(d, mandal_seat):
@@ -54,6 +80,8 @@ def clean(d, mandal_seat):
     log['no_seat'] = int(d.ac_no_2008.isna().sum())
     d = d.dropna(subset=['ac_no_2008'])
     d['ac_no_2008'] = d.ac_no_2008.astype(int)
+    if POLLING is not None:
+        d, log['moved_by_polling_stations'] = fix_city_seats(d, *POLLING)
     d['type'] = church_types(d)
     log['types'] = {f'{a} | {b}': int(n) for (a, b), n in d.groupby('state').type.value_counts().items()}
     return d, log
@@ -111,6 +139,7 @@ def rates(df, n, pop):
 def summarise(d, seats, districts):
     c = d.groupby('ac_no_2008').size().rename('churches')
     s = seats.merge(c, left_on='ac_no_2008', right_index=True, how='left').fillna({'churches': 0})
+    s['ac_name'] = [n + ')' if n.count('(') > n.count(')') else n for n in s.ac_name]
     s['churches'] = s.churches.astype(int)
     s = rates(s, 'churches', 'pop_2011')
     s['churches_per_1000_voters'] = (s.churches / s.electors * 1000).round(3)

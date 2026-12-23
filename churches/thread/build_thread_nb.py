@@ -15,7 +15,7 @@ Reads `churches_ap_tg.csv` and `churches_tg.csv` from your Drive and, for Andhra
 5. fills in the thread draft and saves `thread_filled.txt`;
 6. **by Lok Sabha seat**: one picture for the whole state, then one picture per Lok Sabha seat with its 7 assembly seats, church numbers and church types (from the church name: Pentecostal / Independent, Pentecostal (original), Catholic and so on), with your X handle at the bottom; and a ready thread per state, `thread_ap.txt` and `thread_tg.txt`.
 
-Everything goes to `MyDrive/political-intell/churches/thread`. No Google API calls and no key needed. Run all.
+**City seats.** The seat boundary map is off inside cities, so churches in dense city areas are placed by the nearest ECI polling stations (2017 list, with their seat numbers) instead.\n\nEverything goes to `MyDrive/political-intell/churches/thread`. No Google API calls and no key needed. Run all.
 
 **Seat population.** Census 2011 counts people by mandal, and seats cut through city mandals, so each state's 2011 population is spread over its seats by each seat's share of registered voters (ECI rolls: AP 2024, Telangana 2023). The plain area-weighted figure is in the Seats sheet too. District population is the sum of its mandals.''')
 code('''# ---- Settings
@@ -32,7 +32,7 @@ RAW = '{RAW}'
 os.makedirs('/content/thread', exist_ok=True)
 for f in ['thread_core.py', 'thread_template.txt', 'seat_population.csv', 'district_population.csv',
           'mandal_main_seat.csv', 'seats_ap_tg.geojson.gz', 'districts_ap_tg.geojson.gz',
-          'classify.py', 'seat_pc.csv', 'pc_ap_tg.geojson.gz']:
+          'classify.py', 'seat_pc.csv', 'pc_ap_tg.geojson.gz', 'polling_stations_2017.csv']:
     urllib.request.urlretrieve(RAW + '/' + f, '/content/thread/' + f)
 sys.path.insert(0, '/content/thread')
 import pandas as pd, thread_core as tc; importlib.reload(tc)
@@ -42,11 +42,13 @@ missing = [f for f in FILES if not os.path.exists(OUT_DIR + '/' + f)]
 assert not missing, f'Not on Drive yet: {{missing}}. Run that notebook first.'
 print('ready')''')
 code('''# ---- Read and clean
+tc.POLLING = (pd.read_csv(T + 'polling_stations_2017.csv'), tc.read_geo(T + 'seats_ap_tg.geojson.gz'))  # fixes city seats
 raw = tc.read_churches([OUT_DIR + '/' + f for f in FILES])
 d, log = tc.clean(raw, pd.read_csv(T + 'mandal_main_seat.csv'))
 print('Google status of each place:', log['status_counts'])
 print(f"{log['open_unique']:,} open churches after removing duplicates; {log['in_ap_tg']:,} inside AP and Telangana")
-print(f"{log['seat_fixed']:,} moved to the right seat in their own state; {log['no_seat']} with no seat (dropped)")''')
+print(f"{log['seat_fixed']:,} moved to the right seat in their own state; {log['no_seat']} with no seat (dropped)")
+print(f"{log.get('moved_by_polling_stations', 0):,} city churches moved to their seat by polling-station locations")''')
 code('''# ---- Count per state, district and seat, and save the tables
 st, dd, s = tc.summarise(d, pd.read_csv(T + 'seat_population.csv'), pd.read_csv(T + 'district_population.csv'))
 tc.save_tables(st, dd, s, log, OUT + 'church_counts.xlsx', OUT + 'church_counts_by_seat.csv')
