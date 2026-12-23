@@ -26,6 +26,9 @@ def run(db, key, qpm=500, workers=16, min_km=0.25, batch=2000, log_every=2000):
     session = requests.Session()
     session.mount('https://', requests.adapters.HTTPAdapter(pool_maxsize=workers))
     limiter, lock = RateLimiter(qpm), threading.Lock()
+    if db.in_transaction: db.execute('rollback')        # left open if an earlier run was stopped mid-write
+    # boxes that failed for a passing reason (quota, network) go back in the queue; only a 400 (type refused) stays
+    db.execute("update tasks set status='todo', error=null where status='error' and error not like '400%'")
     done, t0 = 0, time.time()
     while True:
         todo = db.execute("select id,type,s,w,n,e,size_km from tasks where status='todo' order by id limit ?", (batch,)).fetchall()
@@ -36,10 +39,11 @@ def run(db, key, qpm=500, workers=16, min_km=0.25, batch=2000, log_every=2000):
                 ids, pages = search_rect(session, limiter, key, typ.replace('_', ' '), typ, s, w, n, e)
                 return t, ids, pages, ''
             except Stop as x:
-                if str(x).startswith(('401', '403')): raise      # key problem: stop everything
-                return t, [], 0, str(x)[:300]                    # e.g. a type Google refuses
-        with ThreadPoolExecutor(workers) as ex:
-            for f in as_completed([ex.submit(work, t) for t in todo]):
+                if not str(x).startswith('400'): raise           # key, quota or network: stop, rerun carries on
+                return t, [], 0, str(x)[:300]                    # a type Google refuses
+        ex = ThreadPoolExecutor(workers)
+        try:
+          for f in as_completed([ex.submit(work, t) for t in todo]):
                 t, ids, pages, err = f.result()
                 tid, typ, s, w, n, e, size = t
                 now = datetime.datetime.utcnow().isoformat()
@@ -60,4 +64,8 @@ def run(db, key, qpm=500, workers=16, min_km=0.25, batch=2000, log_every=2000):
                 if log_every and done % log_every == 0:
                     left = db.execute("select count(*) from tasks where status='todo'").fetchone()[0]
                     print(f'{done:,} searches, {left:,} boxes left, {done / (time.time() - t0) * 60:,.0f}/min', flush=True)
+        except BaseException:
+            ex.shutdown(wait=False, cancel_futures=True)   # stop now; unsaved boxes stay 'todo' for the rerun
+            raise
+        ex.shutdown()
     return done
