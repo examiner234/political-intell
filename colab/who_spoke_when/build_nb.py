@@ -34,7 +34,9 @@ MAX_MINUTES = 5    # small test first; raise later
 """)
 
 code(r"""
-!pip -q install -U yt-dlp insightface onnxruntime-gpu speechbrain silero-vad
+!pip -q install -U "yt-dlp[default]" insightface onnxruntime-gpu speechbrain silero-vad
+!curl -fsSL https://deno.land/install.sh | sh -s -- -y > /dev/null 2>&1   # YouTube needs a JavaScript runtime for most video formats
+import os; os.environ["PATH"] = "/root/.deno/bin:" + os.environ["PATH"]
 !nvidia-smi -L || echo "No GPU: Runtime > Change runtime type > GPU"
 """)
 
@@ -66,16 +68,20 @@ def video_id(v):
     return m.group(1) if m else v.strip()
 
 def download(vid):
-    mp4 = f"{WORK}/{vid}_{MAX_MINUTES}.mp4"
-    if not os.path.exists(mp4):
+    name = f"{vid}_{MAX_MINUTES}"
+    got = [f for f in glob.glob(f"{WORK}/{name}.*") if f.endswith((".mp4", ".mkv", ".webm"))]
+    if not got:
         try:
-            ydl({"format": "18/b[height<=360]/w", "outtmpl": mp4,
+            ydl({"format": "bv*[height<=480]+ba/b[height<=480]/bv*+ba/b", "format_sort": ["res:360"],
+             "merge_output_format": "mp4", "outtmpl": f"{WORK}/{name}.%(ext)s",
                  "download_ranges": yt_dlp.utils.download_range_func(None, [(0, MAX_MINUTES * 60)])}
                 ).download([f"https://www.youtube.com/watch?v={vid}"])
         except Exception as e:
             if "bot" in str(e).lower() or "sign in" in str(e).lower():
                 print("YouTube wants a sign-in check. Export your own cookies to", COOKIES, "and run again.")
             raise
+        got = [f for f in glob.glob(f"{WORK}/{name}.*") if f.endswith((".mp4", ".mkv", ".webm"))]
+    mp4 = got[0]
     raw = subprocess.run(["ffmpeg", "-v", "quiet", "-i", mp4, "-f", "s16le", "-ac", "1", "-ar", "16000", "-"], capture_output=True).stdout
     return mp4, np.frombuffer(raw, np.int16).astype(np.float32) / 32768
 """)

@@ -39,7 +39,9 @@ LEADER = "KCR"   # the only setting
 """)
 
 code(r"""
-!pip -q install -U yt-dlp insightface onnxruntime-gpu speechbrain
+!pip -q install -U "yt-dlp[default]" insightface onnxruntime-gpu speechbrain
+!curl -fsSL https://deno.land/install.sh | sh -s -- -y > /dev/null 2>&1   # YouTube needs a JavaScript runtime for most video formats
+import os; os.environ["PATH"] = "/root/.deno/bin:" + os.environ["PATH"]
 !nvidia-smi -L || echo "No GPU: Runtime > Change runtime type > GPU"
 """)
 
@@ -122,12 +124,16 @@ def thumbnail(vid):
     np.savez(p, emb=emb); return emb
 
 def download(vid):
-    mp4 = f"{WORK}/{vid}.mp4"
-    if not os.path.exists(mp4):
-        ydl({"format": "18/b[height<=360]/w", "outtmpl": mp4,
-             "download_ranges": yt_dlp.utils.download_range_func(None, [(0, MAX_MINUTES * 60)]),
-             "force_keyframes_at_cuts": False}).download([f"https://www.youtube.com/watch?v={vid}"])
-    return mp4
+    got = [f for f in glob.glob(f"{WORK}/{vid}.*") if f.endswith((".mp4", ".mkv", ".webm"))]
+    if got: return got[0]
+    # any video near 360p plus audio; never fails just because one format is missing
+    ydl({"format": "bv*[height<=480]+ba/b[height<=480]/bv*+ba/b", "format_sort": ["res:360"],
+             "merge_output_format": "mp4", "outtmpl": f"{WORK}/{vid}.%(ext)s",
+         "download_ranges": yt_dlp.utils.download_range_func(None, [(0, MAX_MINUTES * 60)])}
+        ).download([f"https://www.youtube.com/watch?v={vid}"])
+    got = [f for f in glob.glob(f"{WORK}/{vid}.*") if f.endswith((".mp4", ".mkv", ".webm"))]
+    if not got: raise RuntimeError("download gave no video file")
+    return got[0]
 
 def audio(vid):
     p = f"{WORK}/{vid}.pcm.npy"
@@ -168,8 +174,8 @@ def run(n):
     done = 0
     for v in VIDEOS:
         if done >= n: break
-        if v["status"] in ("done", "failed"):
-            done += v["status"] == "done"; continue
+        if v["status"] == "done":
+            done += 1; continue
         try:
             process(v); v["status"] = "done"; done += 1
             print("done", v["video_id"], v["title"][:60])
