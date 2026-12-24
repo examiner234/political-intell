@@ -36,3 +36,21 @@ picked = C.pick_videos([{"id":"a","view_count":5,"duration":600},{"id":"b","view
 assert [e["id"] for e in picked] == ["c","a"], picked
 assert C.slug("K. Chandrashekar Rao") == "k_chandrashekar_rao"
 print("all tests pass", best["n_videos"], best["n_thumbs"], best["seconds"])
+# thumbnail reference: leader in 12 of 25 thumbnails, scattered anchors, one anchor in 4
+A1 = person()
+th = []
+for i in range(25):
+    f = []
+    if i % 2 == 0: f.append(faces(L, 1))
+    if i % 6 == 1: f.append(faces(A1, 1))
+    if i % 5 == 3: f.append(faces(person(), 1))
+    th.append(np.vstack(f) if f else np.zeros((0, D)))
+ref, n, second = C.reference_face(th)
+assert n == 13 and second == 4 and float(ref @ L) > 0.8, (n, second)
+r0, n0, s0 = C.reference_face([faces(A1,1), faces(person(),1), np.zeros((0, D)), faces(A1,1)])
+assert r0 is None and n0 == 2   # nothing clearly common
+b, v = C.choose_with_ref(res, ref, 10); assert v == "ok" and float(b["centroid"] @ L) > 0.95, v
+ra = C._norm(anchors[5] + 0.01)  # reference points to a less common face: still chosen
+b, v = C.choose_with_ref(res, ra, 10); assert float(b["centroid"] @ anchors[5]) > 0.9 and v.startswith("ok, but"), v
+b, v = C.choose_with_ref(res, None, 10); assert v.startswith("uncertain") and float(b["centroid"] @ L) > 0.95
+print("thumbnail reference tests pass")

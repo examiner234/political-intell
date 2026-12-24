@@ -142,3 +142,42 @@ def refine_voice(emb, keep_sim=0.5, rounds=2):
         keep = sims >= keep_sim
     sig = _norm(E[keep].mean(0)) if keep.sum() else _norm(E.mean(0))
     return sig, keep, E @ sig
+
+
+def reference_face(thumb_faces, sim=0.4, min_thumbs=3, lead=1.5):
+    """thumb_faces: face embeddings from the thumbnails of the top 20-30 search results.
+    The leader's face is the one found in the most thumbnails (not every thumbnail needs it).
+    It must be in at least `min_thumbs` and clearly ahead of the next face (`lead` times).
+    Returns (reference or None, thumbnails it is in, thumbnails the runner-up is in)."""
+    T = [_norm(np.asarray(t).reshape(-1, np.asarray(t).shape[-1])) for t in thumb_faces if len(t)]
+    cands = []
+    for i, t in enumerate(T):
+        for f in t:
+            hits = [u[int((u @ f).argmax())] for u in T if (u @ f).max() >= sim]
+            cands.append((len(hits), -i, _norm(np.mean(hits, 0))))
+    if not cands:
+        return None, 0, 0
+    cands.sort(key=lambda c: (c[0], c[1]), reverse=True)
+    n, _, ref = cands[0]
+    second = max([c[0] for c in cands if float(c[2] @ ref) < sim] or [0])
+    if n < min_thumbs or n < lead * second:
+        return None, n, second
+    return ref, n, second
+
+
+def choose_with_ref(res, ref, n_processed, sim=0.4, min_share=0.5):
+    """Pick the video face that matches the thumbnail reference face.
+    No reference, or nothing matches: fall back to the most common face and say uncertain."""
+    if not res:
+        return None, "uncertain: no faces found"
+    if ref is not None:
+        m = [r for r in res if float(r["centroid"] @ ref) >= sim]
+        if m:
+            best = max(m, key=lambda r: (r["n_videos"], r["seconds"]))
+            if best["n_videos"] / max(n_processed, 1) < min_share:
+                return best, f"ok, but the thumbnail face is in only {best['n_videos']} of {n_processed} videos"
+            return best, "ok"
+        best, _ = choose(res, n_processed, min_share)
+        return best, "uncertain: thumbnail face not found in the videos, used the most common face"
+    best, _ = choose(res, n_processed, min_share)
+    return best, "uncertain: no face common to the top thumbnails, used the most common face"

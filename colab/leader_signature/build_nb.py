@@ -10,12 +10,13 @@ md(r"""
 # Leader face and voice signature from YouTube (no hand labelling)
 
 Type a leader's name. The notebook searches YouTube for `<name> speech`, takes the most viewed videos, and finds the
-face that shows up in most of them **and** in their thumbnails. That face is the leader. A video whose thumbnail
-doesn't have that face is dropped as not about the leader. Then it listens only while that face is on screen,
+leader's face like this: the face found in the most thumbnails of the top 30 search results (it need not be in every
+one) is taken as the leader's face, and in the videos it keeps the recurring face that matches it. Anchors and other
+people change from video to video, the leader doesn't. Then it listens only while that face is on screen,
 throws out windows where the voice doesn't match the rest (an anchor talking over the picture), and keeps the
 average as the voice signature.
 
-If no face is in at least half the videos, the result is marked **uncertain**.
+If no face clearly leads in the thumbnails, or the thumbnail face isn't found in the videos, it falls back to the face that recurs most in the videos and marks the result **uncertain**.
 
 **Runtime:** GPU (Runtime > Change runtime type > T4 or better). **How to run:** Runtime > Run all, allow Google Drive.
 Step 1 is a quick test on 4 videos. Look at the faces it shows. Step 2 then does 25 videos and reuses what step 1 saved.
@@ -23,9 +24,9 @@ Step 1 is a quick test on 4 videos. Look at the faces it shows. Step 2 then does
 **Results:** `MyDrive/political-intell/leader_signatures/<leader>/`
 - `videos.csv` search results and what happened to each video
 - `raw/` face embeddings with times, thumbnail faces, one face picture per person per video (kept for later analysis)
-- `clusters.csv` every recurring face, with how many videos and thumbnails it is in
+- `clusters.csv` every recurring face, with how many videos it is in
 - `face_signature.npy`, `face_crops/` the chosen face (look at these to check it is the right person)
-- `segments.csv` where in each kept video the leader's face is on screen (start and end seconds)
+- `segments.csv` where in each video the leader's face is on screen (start and end seconds)
 - `voice_windows.csv`, `voice_signature.npy` the voice windows used and the voice signature
 - `summary.json` the verdict
 
@@ -45,7 +46,7 @@ code(r"""
 code("%%writefile sig_core.py\n" + core)
 
 code(r"""
-import os, sys, json, csv, time, random, subprocess, urllib.request
+import os, sys, glob, json, csv, time, random, subprocess, urllib.request
 import numpy as np, cv2
 sys.path.insert(0, "."); import importlib, sig_core as C; importlib.reload(C)
 from google.colab import drive
@@ -58,7 +59,7 @@ for d in [RAW, f"{RAW}/crops", f"{OUT}/face_crops", WORK]: os.makedirs(d, exist_
 COOKIES = f"{ROOT}/youtube_cookies.txt"
 QUERY = f"{LEADER} speech"
 MAX_MINUTES = 15          # only the first 15 minutes of each video are looked at
-FACE_SIM, THUMB_SIM = 0.4, 0.4
+FACE_SIM = 0.4
 
 import yt_dlp
 def ydl(extra=None):
@@ -70,16 +71,20 @@ def bot_hint(e):
     if "bot" in str(e).lower() or "sign in" in str(e).lower():
         print("YouTube wants a sign-in check. Export your own cookies to", COOKIES, "and run again.")
 
-# Search once, keep the list in Drive
-vpath = f"{OUT}/videos.csv"
+# Search once, keep the list in Drive. Thumbnails: top 30 in search order. Videos: most viewed.
+vpath, tpath = f"{OUT}/videos.csv", f"{OUT}/thumbnail_ids.txt"
 if os.path.exists(vpath):
     VIDEOS = list(csv.DictReader(open(vpath)))
+    THUMB_IDS = open(tpath).read().split()
 else:
     try:
         res = ydl({"extract_flat": "in_playlist"}).extract_info(f"ytsearch80:{QUERY}", download=False)
     except Exception as e:
         bot_hint(e); raise
-    picked = C.pick_videos(res.get("entries") or [], 40)
+    entries = [e for e in (res.get("entries") or []) if e.get("id")]
+    THUMB_IDS = [e["id"] for e in entries[:30]]
+    open(tpath, "w").write("\n".join(THUMB_IDS))
+    picked = C.pick_videos(entries, 40)
     VIDEOS = [{"video_id": e["id"], "title": e.get("title", ""), "views": e.get("view_count") or 0,
                "duration": e.get("duration") or 0, "status": "todo"} for e in picked]
 def save_videos():
@@ -113,7 +118,7 @@ def thumbnail(vid):
             img = cv2.imdecode(np.frombuffer(data, np.uint8), cv2.IMREAD_COLOR)
             if img is not None: cv2.imwrite(f"{RAW}/crops/thumb_{vid}.jpg", img); break
         except Exception: pass
-    emb = np.array([e for e, _, _ in faces_in(img, min_px=30)] if img is not None else np.zeros((0, 512)), np.float32).reshape(-1, 512)
+    emb = np.array([e for e, _, _ in faces_in(img, min_px=30)] if img is not None else [], np.float32).reshape(-1, 512)
     np.savez(p, emb=emb); return emb
 
 def download(vid):
@@ -135,7 +140,6 @@ def audio(vid):
 
 def process(v):
     vid = v["video_id"]; p = f"{RAW}/faces_{vid}.npz"
-    thumbnail(vid)
     if os.path.exists(p): return
     mp4 = download(vid); audio(vid)
     cap = cv2.VideoCapture(mp4); fps = cap.get(cv2.CAP_PROP_FPS) or 25
@@ -191,21 +195,28 @@ def show(paths, title):
     fig.suptitle(title); plt.show()
 
 def build(done):
-    people, thumbs, raw = [], {}, {}
+    people, raw = [], {}
     for v in done:
         vid = v["video_id"]; z = np.load(f"{RAW}/faces_{vid}.npz"); raw[vid] = z
-        people += C.video_people(vid, z["emb"], z["t"]); thumbs[vid] = thumbnail(vid)
-    res = C.score_clusters(people, C.cluster_across(people), thumbs, THUMB_SIM)
-    best, verdict = C.choose(res, len(done))
+        people += C.video_people(vid, z["emb"], z["t"])
+    res = C.score_clusters(people, C.cluster_across(people), {})
+    thumbs = {t: thumbnail(t) for t in THUMB_IDS}
+    ref, n_ref, n_second = C.reference_face(list(thumbs.values()))
+    if ref is not None:
+        np.save(f"{OUT}/thumbnail_face.npy", ref)
+        show([f"{RAW}/crops/thumb_{t}.jpg" for t, e in thumbs.items() if C.thumb_has(e, ref)],
+             f"Thumbnail face: in {n_ref} of {len(thumbs)} top thumbnails (next face: {n_second})")
+    best, verdict = C.choose_with_ref(res, ref, len(done))
     with open(f"{OUT}/clusters.csv", "w", newline="") as f:
-        w = csv.writer(f); w.writerow(["rank", "n_videos", "n_thumbnails", "seconds", "videos", "thumbnail_videos"])
+        w = csv.writer(f); w.writerow(["rank", "n_videos", "seconds", "videos"])
         for r, c in enumerate(res[:30], 1):
-            w.writerow([r, c["n_videos"], c["n_thumbs"], c["seconds"], " ".join(c["videos"]), " ".join(c["thumb_videos"])])
+            w.writerow([r, c["n_videos"], c["seconds"], " ".join(c["videos"])])
     gid = {id(p): g for p, g in zip(people, C.cluster_across(people))}
     for r, c in enumerate(res[:3], 1):   # top three faces, to eyeball
         crops = [f"{RAW}/crops/{p['video_id']}_{p['local']}.jpg" for p in people if gid[id(p)] == c["gid"]]
-        show(crops, f"#{r}: in {c['n_videos']} videos, {c['n_thumbs']} thumbnails, {c['seconds']} s")
-    summary = {"leader": LEADER, "query": QUERY, "videos_processed": len(done), "verdict": verdict}
+        show(crops, f"#{r}: in {c['n_videos']} videos, {c['seconds']} s on screen")
+    summary = {"leader": LEADER, "query": QUERY, "videos_processed": len(done), "verdict": verdict,
+               "thumbnail_face_in": n_ref, "thumbnails_checked": len(thumbs), "next_face_in": n_second}
     if best is None:
         json.dump(summary, open(f"{OUT}/summary.json", "w"), indent=1); print(verdict); return
     cen = best["centroid"]; np.save(f"{OUT}/face_signature.npy", cen)
@@ -213,18 +224,16 @@ def build(done):
         if gid[id(p)] == best["gid"]:
             src = f"{RAW}/crops/{p['video_id']}_{p['local']}.jpg"
             if os.path.exists(src): cv2.imwrite(f"{OUT}/face_crops/{p['video_id']}.jpg", cv2.imread(src))
-    # Keep a video only if the leader's face is in its thumbnail and on screen
+    show(sorted(glob.glob(f"{OUT}/face_crops/*.jpg")), f"Chosen face ({verdict})")
+    # Where the leader's face is on screen in each video
     segs_all, wins = [], []
     for v in done:
         vid = v["video_id"]; z = raw[vid]
-        in_thumb = C.thumb_has(thumbs[vid], cen, THUMB_SIM)
         hit = z["t"][(z["emb"] @ cen) >= FACE_SIM] if len(z["emb"]) else []
         segs = C.segments(hit)
-        v["status"] = "done" if in_thumb and segs else ("dropped: leader not in thumbnail" if not in_thumb else "dropped: leader not on screen")
-        if v["status"] != "done": continue
+        if not segs: continue
         segs_all += [(vid, a, b) for a, b in segs]
         wins += [(vid, a, b) for a, b in C.windows(segs)]
-    save_videos()
     with open(f"{OUT}/segments.csv", "w", newline="") as f:
         w = csv.writer(f); w.writerow(["video_id", "start_sec", "end_sec", "url"])
         for vid, a, b in segs_all: w.writerow([vid, round(a, 1), round(b, 1), f"https://youtu.be/{vid}?t={int(a)}"])
@@ -239,8 +248,8 @@ def build(done):
             batch = torch.tensor(np.stack([c for _, c in clips[i:i + 64]]))
             e = SPK.encode_batch(batch).squeeze(1).cpu().numpy()
             embs += [(vid, ab[0], ab[1], x) for (ab, _), x in zip(clips[i:i + 64], e)]
-    summary.update({"face": {k: best[k] for k in ["n_videos", "n_thumbs", "seconds"]},
-                    "videos_kept": sum(v["status"] == "done" for v in done), "segments": len(segs_all)})
+    summary.update({"face": {k: best[k] for k in ["n_videos", "seconds"]},
+                    "videos_with_leader": len(set(s[0] for s in segs_all)), "segments": len(segs_all)})
     if embs:
         sig, keep, sims = C.refine_voice(np.stack([e[3] for e in embs]))
         np.save(f"{OUT}/voice_signature.npy", sig)
@@ -254,7 +263,7 @@ def build(done):
     print(json.dumps(summary, indent=1)); print("Saved in", OUT)
 """)
 
-md("## Step 1: quick test on 4 videos\nLook at face #1 below. It should be the leader in every picture.")
+md("## Step 1: quick test on 4 videos\nLook at the pictures under **Chosen face**. They should all be the leader. The top three recurring faces are shown above them for comparison.")
 code(r"""
 build(run(4))
 """)
