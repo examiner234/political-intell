@@ -12,6 +12,7 @@ SHORT = {'Andhra Pradesh': 'AP', 'Telangana': 'TG'}
 WANT = ['name', 'place_id', 'lat', 'lng', 'state', 'district', 'mandal', 'ac_no_2008', 'ac_name',
         'business_status', 'g_businessStatus']
 OPEN = {'OPERATIONAL'}
+CHURCH_TYPES = True   # church type from the name; False for other places
 POLLING = None   # set to (polling_stations_df, seat_geo) to fix city seats
 
 # Blue sequential ramp (light to dark) and text inks
@@ -21,10 +22,15 @@ INK, INK2, INK3, GRID = '#1a1a1a', '#555555', '#8a8a8a', '#e6e6e6'
 
 
 def read_churches(paths):
-    """Read the church CSVs (only the columns needed, so the 200 MB file fits in memory)."""
+    """Read church files (CSV or Excel). Only lat and lng are required; name, place_id, business_status,
+    state, district, mandal and ac_no_2008 are used when present. Only the needed columns are read."""
     frames = []
     for p in paths:
-        d = pd.read_csv(p, usecols=lambda c: c in WANT, dtype={'place_id': str}, low_memory=False)
+        keep = lambda c: c in WANT or c in ('id', 'latitude', 'longitude', 'lon')
+        if p.lower().endswith(('.xlsx', '.xls')): d = pd.read_excel(p, usecols=keep)
+        else: d = pd.read_csv(p, usecols=keep, dtype={'place_id': str, 'id': str}, low_memory=False)
+        d = d.rename(columns={'latitude': 'lat', 'longitude': 'lng', 'lon': 'lng'})
+        if 'place_id' not in d: d['place_id'] = d['id'] if 'id' in d else d.lat.round(5).astype(str) + ',' + d.lng.round(5).astype(str)
         d['source_file'] = p.split('/')[-1]
         frames.append(d)
         print(f'{p.split("/")[-1]}: {len(d):,} rows')
@@ -56,6 +62,23 @@ def fix_city_seats(d, ps, seat_geo, min_votes=5, dense_km=1.5):
     return d, int(move.sum())
 
 
+def fill_tags(d, mandals, seats):
+    """Rows with no state, district, mandal or seat get them from their coordinates
+    (point in polygon, nearest polygon for points on a border or the coast)."""
+    for c in ('state', 'district', 'mandal', 'ac_no_2008'):
+        if c not in d: d[c] = np.nan
+    d[['state', 'district', 'mandal']] = d[['state', 'district', 'mandal']].astype(object)
+    need = d[['state', 'district', 'mandal', 'ac_no_2008']].isna().any(axis=1) & d.lat.notna() & d.lng.notna()
+    if not need.any(): return d, 0
+    pts = gpd.GeoDataFrame(d.loc[need, ['lat', 'lng']], geometry=gpd.points_from_xy(d.loc[need, 'lng'], d.loc[need, 'lat']), crs=4326).to_crs(32644)
+    for layer, cols in ((mandals, ['state', 'district', 'mandal']), (seats, ['ac_no_2008'])):
+        L = layer[cols + ['geometry']].to_crs(32644)
+        j = gpd.sjoin_nearest(pts[['geometry']], L, how='left', max_distance=5000)
+        j = j[~j.index.duplicated()]
+        for c in cols: d.loc[need, c] = d.loc[need, c].fillna(j[c])
+    return d, int(need.sum())
+
+
 def clean(d, mandal_seat):
     """Keep churches marked open (or with no status), one row per place ID, seat in the church's own state."""
     log = {'rows_read': len(d)}
@@ -82,7 +105,7 @@ def clean(d, mandal_seat):
     d['ac_no_2008'] = d.ac_no_2008.astype(int)
     if POLLING is not None:
         d, log['moved_by_polling_stations'] = fix_city_seats(d, *POLLING)
-    d['type'] = church_types(d)
+    d['type'] = church_types(d) if CHURCH_TYPES else NO_NAME
     log['types'] = {f'{a} | {b}': int(n) for (a, b), n in d.groupby('state').type.value_counts().items()}
     return d, log
 
@@ -447,6 +470,9 @@ def state_thread(state, s, p, handle):
 
 
 # ---------------- Colourful versions (dark background, bright map and numbers). Saved as *_color.png
+# The same pictures work for any kind of place: set PLACE_WORD (e.g. 'temples') before drawing.
+PLACE_WORD = 'churches'
+PLACE_DATE = 'Dec 2026'
 C_BG, C_BG2 = '#15123a', '#2a1660'
 C_TXT, C_TXT2, C_TXT3 = '#ffffff', '#c9c3ee', '#8f88c4'
 C_NUM, C_NUM2 = '#ffd23f', '#ff6b9a'
@@ -473,16 +499,15 @@ def _chead(fig, title, sub, n, per1k):
     fig.text(0.06, 0.955, title, fontsize=25, weight='bold', va='top', color=C_TXT)
     fig.text(0.06, 0.895, sub, fontsize=14, color=C_TXT2, va='top')
     fig.text(0.055, 0.85, f'{n:,}', fontsize=70 if n < 10000 else 54, weight='bold', color=C_NUM, va='top')
-    fig.text(0.06, 0.737, 'churches on Google Maps', fontsize=13, color=C_TXT2, va='top')
+    fig.text(0.06, 0.737, f'{PLACE_WORD} on Google Maps', fontsize=13, color=C_TXT2, va='top')
     fig.text(0.06, 0.70, f'{per1k:.2f}', fontsize=28, weight='bold', color=C_NUM2, va='top')
     fig.text(0.215, 0.692, 'per 1,000 people', fontsize=13, color=C_TXT2, va='top')
 
 
-C_SOURCE = 'Google Maps listings, Dec 2026 · Census 2011 · not an official count'
 
 
 def _cfoot(fig, source, handle):
-    fig.text(0.06, 0.03, C_SOURCE, fontsize=8.5, color=C_TXT3, va='bottom')
+    fig.text(0.06, 0.03, f'Google Maps listings, {PLACE_DATE} · Census 2011 · not an official count', fontsize=8.5, color=C_TXT3, va='bottom')
     fig.text(0.94, 0.025, handle, fontsize=16, weight='bold', color=C_BG, ha='right', va='bottom',
              bbox=dict(boxstyle='round,pad=0.45', fc=C_NUM, ec='none'))
 
@@ -499,7 +524,7 @@ def _cmap_layer(ax, g, labels, size):
 def _clegend(fig, cols, lo, hi, y):
     leg = fig.legend(handles=[Patch(facecolor=c, edgecolor='none', label=f'{a:.2f}-{b:.2f}') for c, a, b in zip(cols, lo, hi)],
                      loc='lower left', bbox_to_anchor=(0.05, y), ncol=5, frameon=False, fontsize=9.5, handlelength=1.1,
-                     columnspacing=0.8, handletextpad=0.4, title='Map colour: churches per 1,000 people', title_fontsize=9.5,
+                     columnspacing=0.8, handletextpad=0.4, title=f'Map colour: {PLACE_WORD} per 1,000 people', title_fontsize=9.5,
                      alignment='left', labelcolor=C_TXT2)
     leg.get_title().set_color(C_TXT2)
 
@@ -538,7 +563,7 @@ def pc_png_color(s, p, d, seat_geo, state, pc_no, out, source, handle):
     _chead(fig, f'{r.pc_name} Lok Sabha', f'{state}: its 7 assembly seats', r.churches, r.churches_per_1000)
     y0, dy = 0.60, 0.040
     fig.text(0.13, y0, 'Assembly seat', fontsize=12, color=C_TXT3)
-    fig.text(0.74, y0, 'Churches', fontsize=12, color=C_TXT3, ha='right')
+    fig.text(0.74, y0, PLACE_WORD.capitalize(), fontsize=12, color=C_TXT3, ha='right')
     fig.text(0.94, y0, 'Per 1,000', fontsize=12, color=C_TXT3, ha='right')
     for i, row in enumerate(t.itertuples()):
         y = y0 - dy * (i + 1)
@@ -563,7 +588,7 @@ def state_png_color(p, d, pc_geo, state, out, source, handle):
     fig = _cfig()
     _cmap_layer(fig.add_axes([0.53, 0.62, 0.45, 0.28]), g, [str(int(a)) for a in g.pc_no], 8)
     n, pop = t.churches.sum(), t.pop_2011.sum()
-    _chead(fig, f'Churches in {state}', 'By Lok Sabha seat', n, n / pop * 1000)
+    _chead(fig, f'{PLACE_WORD.capitalize()} in {state}', 'By Lok Sabha seat', n, n / pop * 1000)
     half = (len(t) + 1) // 2
     for i, row in enumerate(t.itertuples()):
         x = 0.06 if i < half else 0.53
