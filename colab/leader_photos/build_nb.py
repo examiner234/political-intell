@@ -10,8 +10,9 @@ md(r"""
 # One reference photo per leader (AP and Telangana)
 
 Gives each leader one photo, with where it came from: our election list (1,879 people: AP and Telangana MLA and MP winners and
-runners-up, 2004 to 2024) plus leaders and spokespersons who may never have won (`extra_leaders.csv`, and your own
-`youtube_transcripts/leaders.csv` from Drive if it is there).
+runners-up, 2004 to 2024) plus leaders, spokespersons and party office bearers who may never have won (`extra_leaders.csv`: TDP Politburo, AP and Telangana
+BJP office bearers and spokespersons, APCC and TPCC office bearers, YSRCP Political Advisory Committee, each with its news source;
+and your own `youtube_transcripts/leaders.csv` from Drive if it is there). Add names to that file any time.
 
 **Where the photos come from, in this order**
 1. **PRS Legislative Research** MLA and MP pages (prsindia.org, site licence CC BY 4.0). Every sitting MLA and MP has a photo there:
@@ -47,24 +48,28 @@ RAW = "https://raw.githubusercontent.com/examiner234/political-intell/claude/pro
 UA = "political-intell-research/0.1 (Colab notebook)"
 def tsv(name, sep="\t"): return list(csv.DictReader(urllib.request.urlopen(RAW + name).read().decode("utf-8-sig").splitlines(), delimiter=sep))
 PEOPLE, CONTESTS = tsv("people.tsv"), tsv("contests.tsv")
-for p in PEOPLE: p["role"] = ""
+for p in PEOPLE: p["role"], p["lists"], p["list_link"] = "", "Election results", ""
 # Leaders and spokespersons who may never have won: our extra list, plus your own leaders.csv from the YouTube notebook if it is in Drive
 EXTRA = tsv("extra_leaders.csv", ",")
 mine = "/content/drive/MyDrive/political-intell/youtube_transcripts/leaders.csv"
 if os.path.exists(mine):
-    EXTRA += [{"name": r.get("name_en", ""), "party": r.get("party", ""), "role": r.get("role", ""), "state": "Andhra Pradesh"}
+    EXTRA += [{"name": r.get("name_en", ""), "party": r.get("party", ""), "role": r.get("role", ""), "state": "Andhra Pradesh",
+               "list": "Your leaders.csv (YouTube notebook)", "list_url": ""}
               for r in csv.DictReader(open(mine, encoding="utf-8-sig"))]
 n = 0
 for e in EXTRA:
     if not e["name"]: continue
     p = P.find_leader(e["name"], PEOPLE)
     if p is not None:
-        p["role"] = p["role"] or e["role"]; continue
+        if e["role"] and e["role"] not in p["role"]: p["role"] = "; ".join(x for x in [p["role"], e["role"]] if x)
+        if e["list"] not in p["lists"]: p["lists"] += "; " + e["list"]
+        p["list_link"] = p["list_link"] or e.get("list_url", ""); continue
     n += 1
     PEOPLE.append({"person_id": f"X-{n:04d}", "name": e["name"], "state": e["state"], "latest_party": e["party"],
-                   "latest_constituency": "", "times_won": "0", "role": e["role"] or "Leader / spokesperson"})
+                   "latest_constituency": "", "times_won": "0", "role": e["role"] or "Leader / spokesperson",
+                   "lists": e["list"], "list_link": e.get("list_url", "")})
 BY_ID = {p["person_id"]: p for p in PEOPLE}
-print(n, "leaders and spokespersons added who are not in the election list")
+print(n, "leaders, spokespersons and party office bearers added who are not in the election list")
 print(len(PEOPLE), "people,", len(CONTESTS), "contests")
 
 _robots = {}
@@ -141,7 +146,7 @@ def wikidata(name):
     return {}
 
 csv_path = f"{OUT}/photos.csv"
-FIELDS = ["person_id", "name", "state", "party", "seat", "role", "times_won", "photo_source", "photo_url",
+FIELDS = ["person_id", "name", "state", "party", "seat", "role", "lists", "list_link", "times_won", "photo_source", "photo_url",
           "link_1", "link_2", "link_3", "drive_file", "match"]
 DONE = {r["person_id"]: r for r in csv.DictReader(open(csv_path))} if os.path.exists(csv_path) else {}
 def save_csv():
@@ -162,7 +167,7 @@ def photo_for(p):
         except Exception as e: print("photo failed", p["name"], str(e)[:80]); url = src = ""
     links = [x for x in [prs.get("page"), wd.get("wiki"), wd.get("commons_page") or (f"https://www.wikidata.org/wiki/{wd['qid']}" if wd.get("qid") else "")] if x]
     DONE[pid] = {"person_id": pid, "name": p["name"], "state": p["state"], "party": p["latest_party"], "seat": p["latest_constituency"],
-                 "role": p.get("role", ""), "times_won": p["times_won"], "photo_source": src, "photo_url": url,
+                 "role": p.get("role", ""), "lists": p.get("lists", ""), "list_link": p.get("list_link", ""), "times_won": p["times_won"], "photo_source": src, "photo_url": url,
                  "link_1": (links + ["", "", ""])[0], "link_2": (links + ["", "", ""])[1], "link_3": (links + ["", "", ""])[2],
                  "drive_file": f"political-intell/leader_photos/{pid}.jpg" if url else "", "match": how}
     save_csv(); return DONE[pid]
@@ -189,8 +194,8 @@ def write_sheet(title="Leader photos (AP and Telangana)"):
                              fields="files(id)").execute()["files"]
     sh = gc.open_by_key(found[0]["id"]) if found else gc.create(title, folder_id=folder[0]["id"] if folder else None)
     ws = sh.sheet1
-    head = ["Photo", "Name", "State", "Party", "Seat", "Role", "Times won", "Photo from", "Photo link", "Link 1", "Link 2", "Link 3", "Drive file"]
-    rows = [[f'=IMAGE("{r["photo_url"]}")' if r["photo_url"] else "", r["name"], r["state"], r["party"], r["seat"], r.get("role", ""), r["times_won"],
+    head = ["Photo", "Name", "State", "Party", "Seat", "Role", "From list", "List source", "Times won", "Photo from", "Photo link", "Link 1", "Link 2", "Link 3", "Drive file"]
+    rows = [[f'=IMAGE("{r["photo_url"]}")' if r["photo_url"] else "", r["name"], r["state"], r["party"], r["seat"], r.get("role", ""), r.get("lists", ""), r.get("list_link", ""), r["times_won"],
              r["photo_source"], r["photo_url"], r["link_1"], r["link_2"], r["link_3"], r["drive_file"]]
             for r in sorted(DONE.values(), key=lambda r: (r["state"], -int(r["times_won"] or 0), r["name"]))]
     ws.clear(); ws.update([head] + rows, value_input_option="USER_ENTERED")

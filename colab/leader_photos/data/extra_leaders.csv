@@ -1,52 +1,152 @@
-name,party,role,state
-N. Chandrababu Naidu,TDP,Chief Minister,Andhra Pradesh
-Y. S. Jagan Mohan Reddy,YSRCP,Party president,Andhra Pradesh
-Pawan Kalyan,JSP,Deputy Chief Minister,Andhra Pradesh
-Nara Lokesh,TDP,Minister,Andhra Pradesh
-K. Atchannaidu,TDP,Minister,Andhra Pradesh
-Palla Srinivasa Rao,TDP,Leader / spokesperson,Andhra Pradesh
-Payyavula Keshav,TDP,Minister,Andhra Pradesh
-Vangalapudi Anitha,TDP,Minister,Andhra Pradesh
-Nimmala Ramanaidu,TDP,Minister,Andhra Pradesh
-Kollu Ravindra,TDP,Minister,Andhra Pradesh
-Ponguru Narayana,TDP,Minister,Andhra Pradesh
-Anagani Satya Prasad,TDP,Minister,Andhra Pradesh
-Ram Mohan Naidu Kinjarapu,TDP,Union Minister,Andhra Pradesh
-Kommareddy Pattabhi Ram,TDP,Spokesperson,Andhra Pradesh
-Buddha Venkanna,TDP,Leader / spokesperson,Andhra Pradesh
-Bonda Umamaheswara Rao,TDP,Leader / spokesperson,Andhra Pradesh
-Devineni Umamaheswara Rao,TDP,Leader / spokesperson,Andhra Pradesh
-Somireddy Chandramohan Reddy,TDP,Leader / spokesperson,Andhra Pradesh
-Varla Ramaiah,TDP,Leader / spokesperson,Andhra Pradesh
-Nadendla Manohar,JSP,Minister,Andhra Pradesh
-Kandula Durgesh,JSP,Minister,Andhra Pradesh
-Konidela Nagababu,JSP,Leader / spokesperson,Andhra Pradesh
-Daggubati Purandeswari,BJP,MP,Andhra Pradesh
-Satya Kumar Yadav,BJP,Minister,Andhra Pradesh
-PVN Madhav,BJP,Leader / spokesperson,Andhra Pradesh
-Sujana Chowdary,BJP,Leader / spokesperson,Andhra Pradesh
-C. M. Ramesh,BJP,MP,Andhra Pradesh
-Sajjala Ramakrishna Reddy,YSRCP,Leader / spokesperson,Andhra Pradesh
-Botcha Satyanarayana,YSRCP,Leader / spokesperson,Andhra Pradesh
-Perni Nani,YSRCP,Leader / spokesperson,Andhra Pradesh
-Kodali Nani,YSRCP,Leader / spokesperson,Andhra Pradesh
-Ambati Rambabu,YSRCP,Leader / spokesperson,Andhra Pradesh
-R. K. Roja,YSRCP,Leader / spokesperson,Andhra Pradesh
-Gudivada Amarnath,YSRCP,Leader / spokesperson,Andhra Pradesh
-Vidadala Rajini,YSRCP,Leader / spokesperson,Andhra Pradesh
-Peddireddy Ramachandra Reddy,YSRCP,Leader / spokesperson,Andhra Pradesh
-Dharmana Prasada Rao,YSRCP,Leader / spokesperson,Andhra Pradesh
-Anil Kumar Yadav,YSRCP,Leader / spokesperson,Andhra Pradesh
-Jogi Ramesh,YSRCP,Leader / spokesperson,Andhra Pradesh
-Kakani Govardhan Reddy,YSRCP,Leader / spokesperson,Andhra Pradesh
-Y. V. Subba Reddy,YSRCP,Leader / spokesperson,Andhra Pradesh
-Y. S. Avinash Reddy,YSRCP,MP,Andhra Pradesh
-P. V. Midhun Reddy,YSRCP,MP,Andhra Pradesh
-Bhumana Karunakar Reddy,YSRCP,Leader / spokesperson,Andhra Pradesh
-Kurasala Kannababu,YSRCP,Leader / spokesperson,Andhra Pradesh
-Vellampalli Srinivas,YSRCP,Leader / spokesperson,Andhra Pradesh
-Gadikota Srikanth Reddy,YSRCP,Leader / spokesperson,Andhra Pradesh
-Pothina Mahesh,YSRCP,Leader / spokesperson,Andhra Pradesh
-Y. S. Sharmila,INC,Leader / spokesperson,Andhra Pradesh
-K. Ramakrishna,CPI,Leader / spokesperson,Andhra Pradesh
-V. Srinivasa Rao,CPM,Leader / spokesperson,Andhra Pradesh
+name,party,role,state,list,list_url
+N. Chandrababu Naidu,TDP,Chief Minister,Andhra Pradesh,YouTube leaders starter list (Dec 2026),
+Y. S. Jagan Mohan Reddy,YSRCP,Party president,Andhra Pradesh,YouTube leaders starter list (Dec 2026),
+Pawan Kalyan,JSP,Deputy Chief Minister,Andhra Pradesh,YouTube leaders starter list (Dec 2026),
+Nara Lokesh,TDP,Minister,Andhra Pradesh,YouTube leaders starter list (Dec 2026),
+K. Atchannaidu,TDP,Minister,Andhra Pradesh,YouTube leaders starter list (Dec 2026),
+Palla Srinivasa Rao,TDP,Leader / spokesperson,Andhra Pradesh,YouTube leaders starter list (Dec 2026),
+Payyavula Keshav,TDP,Minister,Andhra Pradesh,YouTube leaders starter list (Dec 2026),
+Vangalapudi Anitha,TDP,Minister,Andhra Pradesh,YouTube leaders starter list (Dec 2026),
+Nimmala Ramanaidu,TDP,Minister,Andhra Pradesh,YouTube leaders starter list (Dec 2026),
+Kollu Ravindra,TDP,Minister,Andhra Pradesh,YouTube leaders starter list (Dec 2026),
+Ponguru Narayana,TDP,Minister,Andhra Pradesh,YouTube leaders starter list (Dec 2026),
+Anagani Satya Prasad,TDP,Minister,Andhra Pradesh,YouTube leaders starter list (Dec 2026),
+Ram Mohan Naidu Kinjarapu,TDP,Union Minister,Andhra Pradesh,YouTube leaders starter list (Dec 2026),
+Kommareddy Pattabhi Ram,TDP,Spokesperson,Andhra Pradesh,YouTube leaders starter list (Dec 2026),
+Buddha Venkanna,TDP,Leader / spokesperson,Andhra Pradesh,YouTube leaders starter list (Dec 2026),
+Bonda Umamaheswara Rao,TDP,Leader / spokesperson,Andhra Pradesh,YouTube leaders starter list (Dec 2026),
+Devineni Umamaheswara Rao,TDP,Leader / spokesperson,Andhra Pradesh,YouTube leaders starter list (Dec 2026),
+Somireddy Chandramohan Reddy,TDP,Leader / spokesperson,Andhra Pradesh,YouTube leaders starter list (Dec 2026),
+Varla Ramaiah,TDP,Leader / spokesperson,Andhra Pradesh,YouTube leaders starter list (Dec 2026),
+Nadendla Manohar,JSP,Minister,Andhra Pradesh,YouTube leaders starter list (Dec 2026),
+Kandula Durgesh,JSP,Minister,Andhra Pradesh,YouTube leaders starter list (Dec 2026),
+Konidela Nagababu,JSP,Leader / spokesperson,Andhra Pradesh,YouTube leaders starter list (Dec 2026),
+Daggubati Purandeswari,BJP,MP,Andhra Pradesh,YouTube leaders starter list (Dec 2026),
+Satya Kumar Yadav,BJP,Minister,Andhra Pradesh,YouTube leaders starter list (Dec 2026),
+PVN Madhav,BJP,Leader / spokesperson,Andhra Pradesh,YouTube leaders starter list (Dec 2026),
+Sujana Chowdary,BJP,Leader / spokesperson,Andhra Pradesh,YouTube leaders starter list (Dec 2026),
+C. M. Ramesh,BJP,MP,Andhra Pradesh,YouTube leaders starter list (Dec 2026),
+Sajjala Ramakrishna Reddy,YSRCP,Leader / spokesperson,Andhra Pradesh,YouTube leaders starter list (Dec 2026),
+Botcha Satyanarayana,YSRCP,Leader / spokesperson,Andhra Pradesh,YouTube leaders starter list (Dec 2026),
+Perni Nani,YSRCP,Leader / spokesperson,Andhra Pradesh,YouTube leaders starter list (Dec 2026),
+Kodali Nani,YSRCP,Leader / spokesperson,Andhra Pradesh,YouTube leaders starter list (Dec 2026),
+Ambati Rambabu,YSRCP,Leader / spokesperson,Andhra Pradesh,YouTube leaders starter list (Dec 2026),
+R. K. Roja,YSRCP,Leader / spokesperson,Andhra Pradesh,YouTube leaders starter list (Dec 2026),
+Gudivada Amarnath,YSRCP,Leader / spokesperson,Andhra Pradesh,YouTube leaders starter list (Dec 2026),
+Vidadala Rajini,YSRCP,Leader / spokesperson,Andhra Pradesh,YouTube leaders starter list (Dec 2026),
+Peddireddy Ramachandra Reddy,YSRCP,Leader / spokesperson,Andhra Pradesh,YouTube leaders starter list (Dec 2026),
+Dharmana Prasada Rao,YSRCP,Leader / spokesperson,Andhra Pradesh,YouTube leaders starter list (Dec 2026),
+Anil Kumar Yadav,YSRCP,Leader / spokesperson,Andhra Pradesh,YouTube leaders starter list (Dec 2026),
+Jogi Ramesh,YSRCP,Leader / spokesperson,Andhra Pradesh,YouTube leaders starter list (Dec 2026),
+Kakani Govardhan Reddy,YSRCP,Leader / spokesperson,Andhra Pradesh,YouTube leaders starter list (Dec 2026),
+Y. V. Subba Reddy,YSRCP,Leader / spokesperson,Andhra Pradesh,YouTube leaders starter list (Dec 2026),
+Y. S. Avinash Reddy,YSRCP,MP,Andhra Pradesh,YouTube leaders starter list (Dec 2026),
+P. V. Midhun Reddy,YSRCP,MP,Andhra Pradesh,YouTube leaders starter list (Dec 2026),
+Bhumana Karunakar Reddy,YSRCP,Leader / spokesperson,Andhra Pradesh,YouTube leaders starter list (Dec 2026),
+Kurasala Kannababu,YSRCP,Leader / spokesperson,Andhra Pradesh,YouTube leaders starter list (Dec 2026),
+Vellampalli Srinivas,YSRCP,Leader / spokesperson,Andhra Pradesh,YouTube leaders starter list (Dec 2026),
+Gadikota Srikanth Reddy,YSRCP,Leader / spokesperson,Andhra Pradesh,YouTube leaders starter list (Dec 2026),
+Pothina Mahesh,YSRCP,Leader / spokesperson,Andhra Pradesh,YouTube leaders starter list (Dec 2026),
+Y. S. Sharmila,INC,Leader / spokesperson,Andhra Pradesh,YouTube leaders starter list (Dec 2026),
+K. Ramakrishna,CPI,Leader / spokesperson,Andhra Pradesh,YouTube leaders starter list (Dec 2026),
+V. Srinivasa Rao,CPM,Leader / spokesperson,Andhra Pradesh,YouTube leaders starter list (Dec 2026),
+Yanamala Ramakrishnudu,TDP,Politburo member (Oct 2020 list),Andhra Pradesh,"TDP Politburo, Oct 2020",https://telanganatoday.com/tdp-politburo-revamped
+P. Ashok Gajapathi Raju,TDP,Politburo member (Oct 2020 list),Andhra Pradesh,"TDP Politburo, Oct 2020",https://telanganatoday.com/tdp-politburo-revamped
+Ch. Ayyanna Patrudu,TDP,Politburo member (Oct 2020 list),Andhra Pradesh,"TDP Politburo, Oct 2020",https://telanganatoday.com/tdp-politburo-revamped
+KE Krishnamurthy,TDP,Politburo member (Oct 2020 list),Andhra Pradesh,"TDP Politburo, Oct 2020",https://telanganatoday.com/tdp-politburo-revamped
+N. Chinarajappa,TDP,Politburo member (Oct 2020 list),Andhra Pradesh,"TDP Politburo, Oct 2020",https://telanganatoday.com/tdp-politburo-revamped
+S. Chandramohan Reddy,TDP,Politburo member (Oct 2020 list),Andhra Pradesh,"TDP Politburo, Oct 2020",https://telanganatoday.com/tdp-politburo-revamped
+Kalva Srinivasulu,TDP,Politburo member (Oct 2020 list),Andhra Pradesh,"TDP Politburo, Oct 2020",https://telanganatoday.com/tdp-politburo-revamped
+Nandamuri Balakrishna,TDP,Politburo member (Oct 2020 list),Andhra Pradesh,"TDP Politburo, Oct 2020",https://telanganatoday.com/tdp-politburo-revamped
+Varla Ramaiah,TDP,Politburo member (Oct 2020 list),Andhra Pradesh,"TDP Politburo, Oct 2020",https://telanganatoday.com/tdp-politburo-revamped
+Kala Venkatarao,TDP,Politburo member (Oct 2020 list),Andhra Pradesh,"TDP Politburo, Oct 2020",https://telanganatoday.com/tdp-politburo-revamped
+Nakka Anandababu,TDP,Politburo member (Oct 2020 list),Andhra Pradesh,"TDP Politburo, Oct 2020",https://telanganatoday.com/tdp-politburo-revamped
+Gorantla Butchaiah Chowdary,TDP,Politburo member (Oct 2020 list),Andhra Pradesh,"TDP Politburo, Oct 2020",https://telanganatoday.com/tdp-politburo-revamped
+Bonda Umamaheswara Rao,TDP,Politburo member (Oct 2020 list),Andhra Pradesh,"TDP Politburo, Oct 2020",https://telanganatoday.com/tdp-politburo-revamped
+NMD Farooq,TDP,Politburo member (Oct 2020 list),Andhra Pradesh,"TDP Politburo, Oct 2020",https://telanganatoday.com/tdp-politburo-revamped
+Galla Jayadev,TDP,Politburo member (Oct 2020 list),Andhra Pradesh,"TDP Politburo, Oct 2020",https://telanganatoday.com/tdp-politburo-revamped
+R. Srinivasa Reddy,TDP,Politburo member (Oct 2020 list),Andhra Pradesh,"TDP Politburo, Oct 2020",https://telanganatoday.com/tdp-politburo-revamped
+Pithani Satyanarayana,TDP,Politburo member (Oct 2020 list),Andhra Pradesh,"TDP Politburo, Oct 2020",https://telanganatoday.com/tdp-politburo-revamped
+Kollu Ravindra,TDP,Politburo member (Oct 2020 list),Andhra Pradesh,"TDP Politburo, Oct 2020",https://telanganatoday.com/tdp-politburo-revamped
+Vangalapudi Anitha,TDP,Politburo member (Oct 2020 list),Andhra Pradesh,"TDP Politburo, Oct 2020",https://telanganatoday.com/tdp-politburo-revamped
+G. Sandhyarani,TDP,Politburo member (Oct 2020 list),Andhra Pradesh,"TDP Politburo, Oct 2020",https://telanganatoday.com/tdp-politburo-revamped
+R. Chandrasekhar Reddy,TDP,Politburo member (Oct 2020 list),Andhra Pradesh,"TDP Politburo, Oct 2020",https://telanganatoday.com/tdp-politburo-revamped
+Aravind Kumar Goud,TDP,Politburo member (Oct 2020 list),Andhra Pradesh,"TDP Politburo, Oct 2020",https://telanganatoday.com/tdp-politburo-revamped
+L. Ramana,TDP,Politburo member (Oct 2020 list),Andhra Pradesh,"TDP Politburo, Oct 2020",https://telanganatoday.com/tdp-politburo-revamped
+Palla Srinivasa Rao,TDP,State president,Andhra Pradesh,"TDP revamp, Apr 2026",https://newsarenaindia.com/states/tdp-revamp-nara-named-working-head-new-committees-signal-reset/74776
+Byreddy Shabari,TDP,National general secretary,Andhra Pradesh,"TDP revamp, Apr 2026",https://newsarenaindia.com/states/tdp-revamp-nara-named-working-head-new-committees-signal-reset/74776
+Gantyada Sridevi,TDP,Politburo member,Andhra Pradesh,"TDP revamp, Apr 2026",https://newsarenaindia.com/states/tdp-revamp-nara-named-working-head-new-committees-signal-reset/74776
+Guttikonda Dhanunjay,TDP,Politburo member,Andhra Pradesh,"TDP revamp, Apr 2026",https://newsarenaindia.com/states/tdp-revamp-nara-named-working-head-new-committees-signal-reset/74776
+Vakati Narayana Reddy,BJP,State spokesperson,Andhra Pradesh,"AP BJP spokespersons, Aug 2025",https://www.deccanchronicle.com/southern-states/andhra-pradesh/andhra-pradesh-bjp-chief-madhav-names-14-spokespersons-1900205
+Pudi Tirupathi Rao,BJP,State spokesperson,Andhra Pradesh,"AP BJP spokespersons, Aug 2025",https://www.deccanchronicle.com/southern-states/andhra-pradesh/andhra-pradesh-bjp-chief-madhav-names-14-spokespersons-1900205
+Sadineni Yamini Sharma,BJP,State spokesperson,Andhra Pradesh,"AP BJP spokespersons, Aug 2025",https://www.deccanchronicle.com/southern-states/andhra-pradesh/andhra-pradesh-bjp-chief-madhav-names-14-spokespersons-1900205
+Peddireddy Ravi Kiran,BJP,State spokesperson,Andhra Pradesh,"AP BJP spokespersons, Aug 2025",https://www.deccanchronicle.com/southern-states/andhra-pradesh/andhra-pradesh-bjp-chief-madhav-names-14-spokespersons-1900205
+Mullapudi Renuka,BJP,State spokesperson,Andhra Pradesh,"AP BJP spokespersons, Aug 2025",https://www.deccanchronicle.com/southern-states/andhra-pradesh/andhra-pradesh-bjp-chief-madhav-names-14-spokespersons-1900205
+Vinusha Reddy,BJP,State spokesperson,Andhra Pradesh,"AP BJP spokespersons, Aug 2025",https://www.deccanchronicle.com/southern-states/andhra-pradesh/andhra-pradesh-bjp-chief-madhav-names-14-spokespersons-1900205
+K. Suhasini Anand,BJP,State spokesperson,Andhra Pradesh,"AP BJP spokespersons, Aug 2025",https://www.deccanchronicle.com/southern-states/andhra-pradesh/andhra-pradesh-bjp-chief-madhav-names-14-spokespersons-1900205
+Nalla Pavan Kumar,BJP,State spokesperson,Andhra Pradesh,"AP BJP spokespersons, Aug 2025",https://www.deccanchronicle.com/southern-states/andhra-pradesh/andhra-pradesh-bjp-chief-madhav-names-14-spokespersons-1900205
+Jalli Madhusudhan,BJP,State spokesperson,Andhra Pradesh,"AP BJP spokespersons, Aug 2025",https://www.deccanchronicle.com/southern-states/andhra-pradesh/andhra-pradesh-bjp-chief-madhav-names-14-spokespersons-1900205
+KBNB Narasinga Rao,BJP,State spokesperson,Andhra Pradesh,"AP BJP spokespersons, Aug 2025",https://www.deccanchronicle.com/southern-states/andhra-pradesh/andhra-pradesh-bjp-chief-madhav-names-14-spokespersons-1900205
+Darsanam Srinivas,BJP,State spokesperson,Andhra Pradesh,"AP BJP spokespersons, Aug 2025",https://www.deccanchronicle.com/southern-states/andhra-pradesh/andhra-pradesh-bjp-chief-madhav-names-14-spokespersons-1900205
+Vangala Shashi Bhushan Reddy,BJP,State spokesperson,Andhra Pradesh,"AP BJP spokespersons, Aug 2025",https://www.deccanchronicle.com/southern-states/andhra-pradesh/andhra-pradesh-bjp-chief-madhav-names-14-spokespersons-1900205
+Chiruvolu Buchiraju,BJP,State spokesperson,Andhra Pradesh,"AP BJP spokespersons, Aug 2025",https://www.deccanchronicle.com/southern-states/andhra-pradesh/andhra-pradesh-bjp-chief-madhav-names-14-spokespersons-1900205
+Shaik Baji,BJP,State spokesperson,Andhra Pradesh,"AP BJP spokespersons, Aug 2025",https://www.deccanchronicle.com/southern-states/andhra-pradesh/andhra-pradesh-bjp-chief-madhav-names-14-spokespersons-1900205
+Burra Narsaiah Goud,BJP,Vice-president,Telangana,"Telangana BJP office bearers, Sep 2025",https://www.thenewsminute.com/telangana/bjp-announces-22-office-bearers-for-telangana-unit
+Kasam Venkateswarlu Yadav,BJP,Vice-president,Telangana,"Telangana BJP office bearers, Sep 2025",https://www.thenewsminute.com/telangana/bjp-announces-22-office-bearers-for-telangana-unit
+Bhandari Shanthi Kumar,BJP,Vice-president,Telangana,"Telangana BJP office bearers, Sep 2025",https://www.thenewsminute.com/telangana/bjp-announces-22-office-bearers-for-telangana-unit
+M Jayasree,BJP,Vice-president,Telangana,"Telangana BJP office bearers, Sep 2025",https://www.thenewsminute.com/telangana/bjp-announces-22-office-bearers-for-telangana-unit
+Kolli Madhavi,BJP,Vice-president,Telangana,"Telangana BJP office bearers, Sep 2025",https://www.thenewsminute.com/telangana/bjp-announces-22-office-bearers-for-telangana-unit
+Jarupulavath Gopi,BJP,Vice-president,Telangana,"Telangana BJP office bearers, Sep 2025",https://www.thenewsminute.com/telangana/bjp-announces-22-office-bearers-for-telangana-unit
+Raghu Nath Rao,BJP,Vice-president,Telangana,"Telangana BJP office bearers, Sep 2025",https://www.thenewsminute.com/telangana/bjp-announces-22-office-bearers-for-telangana-unit
+Banda Karthika Reddy,BJP,Vice-president,Telangana,"Telangana BJP office bearers, Sep 2025",https://www.thenewsminute.com/telangana/bjp-announces-22-office-bearers-for-telangana-unit
+N Goutham Rao,BJP,General secretary,Telangana,"Telangana BJP office bearers, Sep 2025",https://www.thenewsminute.com/telangana/bjp-announces-22-office-bearers-for-telangana-unit
+T Veerender Goud,BJP,General secretary,Telangana,"Telangana BJP office bearers, Sep 2025",https://www.thenewsminute.com/telangana/bjp-announces-22-office-bearers-for-telangana-unit
+Vemula Ashok,BJP,General secretary,Telangana,"Telangana BJP office bearers, Sep 2025",https://www.thenewsminute.com/telangana/bjp-announces-22-office-bearers-for-telangana-unit
+O Srinivas Reddy,BJP,Secretary,Telangana,"Telangana BJP office bearers, Sep 2025",https://www.thenewsminute.com/telangana/bjp-announces-22-office-bearers-for-telangana-unit
+Koppu Bhasha,BJP,Secretary,Telangana,"Telangana BJP office bearers, Sep 2025",https://www.thenewsminute.com/telangana/bjp-announces-22-office-bearers-for-telangana-unit
+Bharat Prashad,BJP,Secretary,Telangana,"Telangana BJP office bearers, Sep 2025",https://www.thenewsminute.com/telangana/bjp-announces-22-office-bearers-for-telangana-unit
+Bandaru Vijayalakshmi,BJP,Secretary,Telangana,"Telangana BJP office bearers, Sep 2025",https://www.thenewsminute.com/telangana/bjp-announces-22-office-bearers-for-telangana-unit
+Sravanthi Reddy,BJP,Secretary,Telangana,"Telangana BJP office bearers, Sep 2025",https://www.thenewsminute.com/telangana/bjp-announces-22-office-bearers-for-telangana-unit
+Karnam Parinitha,BJP,Secretary,Telangana,"Telangana BJP office bearers, Sep 2025",https://www.thenewsminute.com/telangana/bjp-announces-22-office-bearers-for-telangana-unit
+Baddam Mahipal Reddy,BJP,Secretary,Telangana,"Telangana BJP office bearers, Sep 2025",https://www.thenewsminute.com/telangana/bjp-announces-22-office-bearers-for-telangana-unit
+Tutupalli Ravi Kumar,BJP,Secretary,Telangana,"Telangana BJP office bearers, Sep 2025",https://www.thenewsminute.com/telangana/bjp-announces-22-office-bearers-for-telangana-unit
+Devki Vasudev,BJP,Treasurer,Telangana,"Telangana BJP office bearers, Sep 2025",https://www.thenewsminute.com/telangana/bjp-announces-22-office-bearers-for-telangana-unit
+Vijay Surana Jain,BJP,Joint treasurer,Telangana,"Telangana BJP office bearers, Sep 2025",https://www.thenewsminute.com/telangana/bjp-announces-22-office-bearers-for-telangana-unit
+NV Subhash,BJP,Chief spokesperson,Telangana,"Telangana BJP office bearers, Sep 2025",https://www.thenewsminute.com/telangana/bjp-announces-22-office-bearers-for-telangana-unit
+N. Ramchander Rao,BJP,State president,Telangana,"Telangana BJP office bearers, Sep 2025",https://www.thenewsminute.com/telangana/bjp-announces-22-office-bearers-for-telangana-unit
+Raghuveer Reddy,INC,Vice-president,Telangana,"TPCC office bearers, Jun 2025 (partial: names in the article)",https://www.siasat.com/tpcc-forms-new-committee-with-27-vice-presidents-69-general-secretaries-3231040
+Naini Rajender Reddy,INC,Vice-president,Telangana,"TPCC office bearers, Jun 2025 (partial: names in the article)",https://www.siasat.com/tpcc-forms-new-committee-with-27-vice-presidents-69-general-secretaries-3231040
+C Vamsi Krishna,INC,Vice-president,Telangana,"TPCC office bearers, Jun 2025 (partial: names in the article)",https://www.siasat.com/tpcc-forms-new-committee-with-27-vice-presidents-69-general-secretaries-3231040
+Balmoor Venkat Narsing Rao,INC,Vice-president,Telangana,"TPCC office bearers, Jun 2025 (partial: names in the article)",https://www.siasat.com/tpcc-forms-new-committee-with-27-vice-presidents-69-general-secretaries-3231040
+Baswaraj Saraiah,INC,Vice-president,Telangana,"TPCC office bearers, Jun 2025 (partial: names in the article)",https://www.siasat.com/tpcc-forms-new-committee-with-27-vice-presidents-69-general-secretaries-3231040
+Vedma Bojju,INC,General secretary,Telangana,"TPCC office bearers, Jun 2025 (partial: names in the article)",https://www.siasat.com/tpcc-forms-new-committee-with-27-vice-presidents-69-general-secretaries-3231040
+Ch Parnika Reddy,INC,General secretary,Telangana,"TPCC office bearers, Jun 2025 (partial: names in the article)",https://www.siasat.com/tpcc-forms-new-committee-with-27-vice-presidents-69-general-secretaries-3231040
+Kota Sathyanarayana,INC,APCC vice president,Andhra Pradesh,"APCC office bearers, Sep 2024",https://thehansindia.com/andhra-pradesh/congress-appoints-vice-presidents-general-secretaries-of-apcc-905197
+Valiboyina Gurunadham,INC,APCC vice president,Andhra Pradesh,"APCC office bearers, Sep 2024",https://thehansindia.com/andhra-pradesh/congress-appoints-vice-presidents-general-secretaries-of-apcc-905197
+Sripathi Prakasam,INC,APCC vice president,Andhra Pradesh,"APCC office bearers, Sep 2024",https://thehansindia.com/andhra-pradesh/congress-appoints-vice-presidents-general-secretaries-of-apcc-905197
+K. Venugopal Reddy,INC,APCC vice president,Andhra Pradesh,"APCC office bearers, Sep 2024",https://thehansindia.com/andhra-pradesh/congress-appoints-vice-presidents-general-secretaries-of-apcc-905197
+M. Surya Nayak,INC,APCC vice president,Andhra Pradesh,"APCC office bearers, Sep 2024",https://thehansindia.com/andhra-pradesh/congress-appoints-vice-presidents-general-secretaries-of-apcc-905197
+Udatha Venkata Rao Yadav,INC,APCC vice president,Andhra Pradesh,"APCC office bearers, Sep 2024",https://thehansindia.com/andhra-pradesh/congress-appoints-vice-presidents-general-secretaries-of-apcc-905197
+K. Vinaya Kumar,INC,APCC vice president,Andhra Pradesh,"APCC office bearers, Sep 2024",https://thehansindia.com/andhra-pradesh/congress-appoints-vice-presidents-general-secretaries-of-apcc-905197
+M. Venkata Siva Prasad,INC,APCC vice president,Andhra Pradesh,"APCC office bearers, Sep 2024",https://thehansindia.com/andhra-pradesh/congress-appoints-vice-presidents-general-secretaries-of-apcc-905197
+K. Shivaji,INC,APCC vice president,Andhra Pradesh,"APCC office bearers, Sep 2024",https://thehansindia.com/andhra-pradesh/congress-appoints-vice-presidents-general-secretaries-of-apcc-905197
+S. Martin Luther,INC,APCC vice president,Andhra Pradesh,"APCC office bearers, Sep 2024",https://thehansindia.com/andhra-pradesh/congress-appoints-vice-presidents-general-secretaries-of-apcc-905197
+K. Srinivasu,INC,APCC vice president,Andhra Pradesh,"APCC office bearers, Sep 2024",https://thehansindia.com/andhra-pradesh/congress-appoints-vice-presidents-general-secretaries-of-apcc-905197
+Vegi Venkatesh,INC,APCC vice president,Andhra Pradesh,"APCC office bearers, Sep 2024",https://thehansindia.com/andhra-pradesh/congress-appoints-vice-presidents-general-secretaries-of-apcc-905197
+D. Rambhupal Reddy,INC,APCC vice president,Andhra Pradesh,"APCC office bearers, Sep 2024",https://thehansindia.com/andhra-pradesh/congress-appoints-vice-presidents-general-secretaries-of-apcc-905197
+Sajjala Ramakrishna Reddy,YSRCP,PAC convenor,Andhra Pradesh,YSRCP Political Advisory Committee (partial: names in the article),https://www.ap7am.com/en/98767/jagan-announces-33-member-ysrcp-advisory-panel-sajjala-named-convenor
+Ayodhya Ramireddy,YSRCP,Political Advisory Committee member,Andhra Pradesh,YSRCP Political Advisory Committee (partial: names in the article),https://www.ap7am.com/en/98767/jagan-announces-33-member-ysrcp-advisory-panel-sajjala-named-convenor
+Tammineni Sitaram,YSRCP,Political Advisory Committee member,Andhra Pradesh,YSRCP Political Advisory Committee (partial: names in the article),https://www.ap7am.com/en/98767/jagan-announces-33-member-ysrcp-advisory-panel-sajjala-named-convenor
+Buggana Rajendranath Reddy,YSRCP,Political Advisory Committee member,Andhra Pradesh,YSRCP Political Advisory Committee (partial: names in the article),https://www.ap7am.com/en/98767/jagan-announces-33-member-ysrcp-advisory-panel-sajjala-named-convenor
+Amjad Basha,YSRCP,Political Advisory Committee member,Andhra Pradesh,YSRCP Political Advisory Committee (partial: names in the article),https://www.ap7am.com/en/98767/jagan-announces-33-member-ysrcp-advisory-panel-sajjala-named-convenor
+Adimulapu Suresh,YSRCP,Political Advisory Committee member,Andhra Pradesh,YSRCP Political Advisory Committee (partial: names in the article),https://www.ap7am.com/en/98767/jagan-announces-33-member-ysrcp-advisory-panel-sajjala-named-convenor
+K. Narayanaswamy,YSRCP,Political Advisory Committee member,Andhra Pradesh,YSRCP Political Advisory Committee (partial: names in the article),https://www.ap7am.com/en/98767/jagan-announces-33-member-ysrcp-advisory-panel-sajjala-named-convenor
+Mudragada Padmanabham,YSRCP,Political Advisory Committee member,Andhra Pradesh,YSRCP Political Advisory Committee (partial: names in the article),https://www.ap7am.com/en/98767/jagan-announces-33-member-ysrcp-advisory-panel-sajjala-named-convenor
+Sake Sailajanath,YSRCP,Political Advisory Committee member,Andhra Pradesh,YSRCP Political Advisory Committee (partial: names in the article),https://www.ap7am.com/en/98767/jagan-announces-33-member-ysrcp-advisory-panel-sajjala-named-convenor
+Nandigam Suresh,YSRCP,Political Advisory Committee member,Andhra Pradesh,YSRCP Political Advisory Committee (partial: names in the article),https://www.ap7am.com/en/98767/jagan-announces-33-member-ysrcp-advisory-panel-sajjala-named-convenor
+Y. S. Avinash Reddy,YSRCP,Political Advisory Committee member,Andhra Pradesh,YSRCP Political Advisory Committee (partial: names in the article),https://www.ap7am.com/en/98767/jagan-announces-33-member-ysrcp-advisory-panel-sajjala-named-convenor
+R. K. Roja,YSRCP,Political Advisory Committee member,Andhra Pradesh,YSRCP Political Advisory Committee (partial: names in the article),https://www.ap7am.com/en/98767/jagan-announces-33-member-ysrcp-advisory-panel-sajjala-named-convenor
+Vidadala Rajini,YSRCP,Political Advisory Committee member,Andhra Pradesh,YSRCP Political Advisory Committee (partial: names in the article),https://www.ap7am.com/en/98767/jagan-announces-33-member-ysrcp-advisory-panel-sajjala-named-convenor
+Kodali Nani,YSRCP,Political Advisory Committee member,Andhra Pradesh,YSRCP Political Advisory Committee (partial: names in the article),https://www.ap7am.com/en/98767/jagan-announces-33-member-ysrcp-advisory-panel-sajjala-named-convenor
+Vellampalli Srinivas,YSRCP,Political Advisory Committee member,Andhra Pradesh,YSRCP Political Advisory Committee (partial: names in the article),https://www.ap7am.com/en/98767/jagan-announces-33-member-ysrcp-advisory-panel-sajjala-named-convenor
+Anil Kumar Yadav,YSRCP,Political Advisory Committee member,Andhra Pradesh,YSRCP Political Advisory Committee (partial: names in the article),https://www.ap7am.com/en/98767/jagan-announces-33-member-ysrcp-advisory-panel-sajjala-named-convenor
