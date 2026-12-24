@@ -13,7 +13,7 @@ Reads `churches_ap_tg.csv` and `churches_tg.csv` from your Drive and, for Andhra
 3. saves `church_counts.xlsx` (States, Districts, Seats, Method) and `church_counts_by_seat.csv`;
 4. draws six pictures for X (a seat map, highest and lowest 10 seats, and all districts, for each state);
 5. fills in the thread draft and saves `thread_filled.txt`;
-6. **by Lok Sabha seat**: one picture for the whole state, then one picture per Lok Sabha seat with its 7 assembly seats, church numbers and church types (from the church name: Pentecostal / Independent, Pentecostal (original), Catholic and so on), with your X handle at the bottom; and a ready thread per state, `thread_ap.txt` and `thread_tg.txt`.
+6. **by Lok Sabha seat**: one picture for the whole state, then one picture per Lok Sabha seat with its 7 assembly seats, church numbers and church types (from the church name: Pentecostal / Independent, Pentecostal (original), Catholic and so on), with your X handle at the bottom, in two styles: plain white and colourful (`*_color.png`, dark background, bright colours); and a ready thread per state, `thread_ap.txt` and `thread_tg.txt`.
 
 **City seats.** The seat boundary map is off inside cities, so churches in dense city areas are placed by the nearest ECI polling stations (2017 list, with their seat numbers) instead.\n\nEverything goes to `MyDrive/political-intell/churches/thread`. No Google API calls and no key needed. Run all.
 
@@ -80,12 +80,14 @@ p.to_csv(OUT + 'church_counts_by_lok_sabha.csv', index=False)
 for state, k in tc.SHORT.items():
     k = k.lower()
     tc.state_png(p, d, pg, state, OUT + f'state_{k}.png', SOURCE, HANDLE)
+    tc.state_png_color(p, d, pg, state, OUT + f'state_{k}_color.png', SOURCE, HANDLE)   # colourful version
     for n in p[p.state == state].pc_no:
         tc.pc_png(s, p, d, sg, state, n, OUT + f'pc_{k}_{int(n):02d}.png', SOURCE, HANDLE)
+        tc.pc_png_color(s, p, d, sg, state, n, OUT + f'pc_{k}_{int(n):02d}_color.png', SOURCE, HANDLE)
     text, over = tc.state_thread(state, s, p, HANDLE)
     open(OUT + f'thread_{k}.txt', 'w').write(text)
     print(state, '- posts over 280 characters:', over or 'none')
-display(Image(OUT + 'state_ap.png', width=420)); display(Image(OUT + 'pc_ap_01.png', width=420))
+display(Image(OUT + 'state_ap_color.png', width=420)); display(Image(OUT + 'pc_ap_01_color.png', width=420))
 print(open(OUT + 'thread_ap.txt').read()[:2500])''')
 nb = {'nbformat': 4, 'nbformat_minor': 5, 'metadata': {'colab': {'provenance': []}, 'kernelspec': {'name': 'python3', 'display_name': 'Python 3'}}, 'cells': cells}
 json.dump(nb, open('churches_thread.ipynb', 'w'), indent=1)

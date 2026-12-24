@@ -444,3 +444,136 @@ def state_thread(state, s, p, handle):
         if len(body) > 280: over.append((i, len(body)))
         out.append(body + (f'\n[Image: {im}]' if im else ''))
     return f'# {state} thread. [Image] lines say which picture goes with that post; they are not part of the text.\n\n' + '\n\n'.join(out) + '\n', over
+
+
+# ---------------- Colourful versions (dark background, bright map and numbers). Saved as *_color.png
+C_BG, C_BG2 = '#15123a', '#2a1660'
+C_TXT, C_TXT2, C_TXT3 = '#ffffff', '#c9c3ee', '#8f88c4'
+C_NUM, C_NUM2 = '#ffd23f', '#ff6b9a'
+C_RAMP = ['#3b2f9e', '#7b2cbf', '#d6336c', '#f76707', '#ffd23f']   # violet -> pink -> orange -> yellow
+C_TYPES = {'Pentecostal / Independent': '#ff6b9a', 'Pentecostal (original)': '#ff9f1c', 'Catholic': '#4cc9f0',
+           'CSI, Lutheran, Methodist': '#7bd389', 'Baptist': '#b892ff', 'Other named churches': '#ffd23f',
+           'Christian, type not clear': '#a3a0c8', 'No clue in name': '#6c6896'}
+
+
+def _cfig():
+    plt.rcParams.update({'font.family': 'DejaVu Sans', 'font.size': 13, 'text.color': C_TXT})
+    fig = plt.figure(figsize=(7.2, 9), dpi=150, facecolor=C_BG)
+    bg = fig.add_axes([0, 0, 1, 1], zorder=-10); bg.set_axis_off()
+    g = np.linspace(0, 1, 256).reshape(-1, 1)
+    from matplotlib.colors import LinearSegmentedColormap
+    bg.imshow(g, aspect='auto', cmap=LinearSegmentedColormap.from_list('bg', [C_BG2, C_BG]), extent=[0, 1, 0, 1])
+    band = fig.add_axes([0, 0.985, 1, 0.015], zorder=-5); band.set_axis_off()
+    band.imshow(np.linspace(0, 1, 256).reshape(1, -1), aspect='auto',
+                cmap=LinearSegmentedColormap.from_list('band', ['#4cc9f0', '#b892ff', '#ff6b9a', '#ff9f1c', '#ffd23f']))
+    return fig
+
+
+def _chead(fig, title, sub, n, per1k):
+    fig.text(0.06, 0.955, title, fontsize=25, weight='bold', va='top', color=C_TXT)
+    fig.text(0.06, 0.895, sub, fontsize=14, color=C_TXT2, va='top')
+    fig.text(0.055, 0.85, f'{n:,}', fontsize=70 if n < 10000 else 54, weight='bold', color=C_NUM, va='top')
+    fig.text(0.06, 0.737, 'churches on Google Maps', fontsize=13, color=C_TXT2, va='top')
+    fig.text(0.06, 0.70, f'{per1k:.2f}', fontsize=28, weight='bold', color=C_NUM2, va='top')
+    fig.text(0.215, 0.692, 'per 1,000 people', fontsize=13, color=C_TXT2, va='top')
+
+
+C_SOURCE = 'Google Maps listings, Dec 2026 · Census 2011 · not an official count'
+
+
+def _cfoot(fig, source, handle):
+    fig.text(0.06, 0.03, C_SOURCE, fontsize=8.5, color=C_TXT3, va='bottom')
+    fig.text(0.94, 0.025, handle, fontsize=16, weight='bold', color=C_BG, ha='right', va='bottom',
+             bbox=dict(boxstyle='round,pad=0.45', fc=C_NUM, ec='none'))
+
+
+def _cmap_layer(ax, g, labels, size):
+    g.plot(ax=ax, color=g.col, edgecolor=C_BG, linewidth=1.3)
+    for row, lab in zip(g.itertuples(), labels):
+        pt = row.geometry.representative_point()
+        ax.text(pt.x, pt.y, lab, ha='center', va='center', fontsize=size, weight='bold', color=C_BG,
+                bbox=dict(boxstyle='circle,pad=0.2', fc='white', ec='none', alpha=0.95))
+    ax.set_axis_off(); ax.set_aspect('equal')
+
+
+def _clegend(fig, cols, lo, hi, y):
+    leg = fig.legend(handles=[Patch(facecolor=c, edgecolor='none', label=f'{a:.2f}-{b:.2f}') for c, a, b in zip(cols, lo, hi)],
+                     loc='lower left', bbox_to_anchor=(0.05, y), ncol=5, frameon=False, fontsize=9.5, handlelength=1.1,
+                     columnspacing=0.8, handletextpad=0.4, title='Map colour: churches per 1,000 people', title_fontsize=9.5,
+                     alignment='left', labelcolor=C_TXT2)
+    leg.get_title().set_color(C_TXT2)
+
+
+def _ctypes(fig, sub, y):
+    tl = type_lines(sub)
+    if tl is None: return
+    fig.text(0.06, y, 'Church type (from the name)', fontsize=13, weight='bold', color=C_TXT)
+    # one colourful bar of the mix, then the counts
+    x0, w = 0.06, 0.88
+    tot = sum(k for _, k, _ in tl) or 1
+    for t, k, _ in tl:
+        fig.add_artist(plt.Rectangle((x0, y - 0.026), w * k / tot, 0.014, color=C_TYPES[t], transform=fig.transFigure))
+        x0 += w * k / tot
+    for i, (t, k, pct) in enumerate(tl):
+        x = 0.06 if i < 4 else 0.53
+        yy = y - 0.026 - 0.025 * (i % 4 + 1)
+        fig.text(x, yy + 0.003, '●', fontsize=11, color=C_TYPES[t])
+        fig.text(x + 0.165, yy, f'{k:,}', fontsize=14, weight='bold', color=C_TYPES[t], ha='right')
+        fig.text(x + 0.18, yy, t, fontsize=10.5, color=C_TXT2)
+
+
+def _cbins(v):
+    edges = _bins(v)
+    return edges, C_RAMP[len(C_RAMP) - 1 - len(edges):]
+
+
+def pc_png_color(s, p, d, seat_geo, state, pc_no, out, source, handle):
+    t = s[(s.state == state) & (s.pc_no == pc_no)].sort_values('ac_no')
+    r = p[(p.state == state) & (p.pc_no == pc_no)].iloc[0]
+    edges, cols = _cbins(s[s.state == state].churches_per_1000.values)
+    g = seat_geo[['ac_no_2008', 'geometry']].merge(t[['ac_no_2008', 'ac_no', 'churches_per_1000']], on='ac_no_2008').to_crs(32644)
+    g['col'] = [cols[i] for i in np.digitize(g.churches_per_1000.values, edges)]
+    fig = _cfig()
+    _cmap_layer(fig.add_axes([0.50, 0.64, 0.46, 0.25]), g, [str(int(a)) for a in g.ac_no], 10)
+    _chead(fig, f'{r.pc_name} Lok Sabha', f'{state}: its 7 assembly seats', r.churches, r.churches_per_1000)
+    y0, dy = 0.60, 0.040
+    fig.text(0.13, y0, 'Assembly seat', fontsize=12, color=C_TXT3)
+    fig.text(0.74, y0, 'Churches', fontsize=12, color=C_TXT3, ha='right')
+    fig.text(0.94, y0, 'Per 1,000', fontsize=12, color=C_TXT3, ha='right')
+    for i, row in enumerate(t.itertuples()):
+        y = y0 - dy * (i + 1)
+        col = cols[np.digitize([row.churches_per_1000], edges)[0]]
+        fig.text(0.06, y, str(int(row.ac_no)), fontsize=13, weight='bold', color=C_BG,
+                 bbox=dict(boxstyle='round,pad=0.25', fc=col, ec='none'))
+        fig.text(0.13, y, row.ac_name, fontsize=14, color=C_TXT)
+        fig.text(0.74, y, f'{row.churches:,}', fontsize=21, weight='bold', color=C_NUM, ha='right')
+        fig.text(0.94, y, f'{row.churches_per_1000:.2f}', fontsize=15, weight='bold', color=C_NUM2, ha='right')
+    sv = s[s.state == state].churches_per_1000
+    _ctypes(fig, d[(d.state == state) & d.ac_no_2008.isin(t.ac_no_2008)], 0.27)
+    _clegend(fig, cols, [sv.min()] + edges, edges + [sv.max()], 0.06)
+    _cfoot(fig, source, handle)
+    fig.savefig(out, dpi=150, facecolor=C_BG); plt.close(fig)
+
+
+def state_png_color(p, d, pc_geo, state, out, source, handle):
+    t = p[p.state == state].sort_values('pc_no')
+    edges, cols = _cbins(t.churches_per_1000.values)
+    g = pc_geo[pc_geo.state == state].merge(t[['pc_no', 'churches_per_1000']], on='pc_no').to_crs(32644)
+    g['col'] = [cols[i] for i in np.digitize(g.churches_per_1000.values, edges)]
+    fig = _cfig()
+    _cmap_layer(fig.add_axes([0.53, 0.62, 0.45, 0.28]), g, [str(int(a)) for a in g.pc_no], 8)
+    n, pop = t.churches.sum(), t.pop_2011.sum()
+    _chead(fig, f'Churches in {state}', 'By Lok Sabha seat', n, n / pop * 1000)
+    half = (len(t) + 1) // 2
+    for i, row in enumerate(t.itertuples()):
+        x = 0.06 if i < half else 0.53
+        y = 0.60 - 0.0255 * (i % half)
+        col = cols[np.digitize([row.churches_per_1000], edges)[0]]
+        fig.text(x, y + 0.004, '●', fontsize=11, color=col)
+        fig.text(x + 0.03, y, f'{int(row.pc_no)}', fontsize=10, color=C_TXT3)
+        fig.text(x + 0.07, y, row.pc_name, fontsize=12, color=C_TXT)
+        fig.text(x + 0.41, y, f'{row.churches:,}', fontsize=16, weight='bold', color=C_NUM, ha='right')
+    _ctypes(fig, d[d.state == state], 0.268)
+    _clegend(fig, cols, [t.churches_per_1000.min()] + edges, edges + [t.churches_per_1000.max()], 0.06)
+    _cfoot(fig, source, handle)
+    fig.savefig(out, dpi=150, facecolor=C_BG); plt.close(fig)
