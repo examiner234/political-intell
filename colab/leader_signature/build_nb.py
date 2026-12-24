@@ -10,7 +10,8 @@ md(r"""
 # Leader face and voice signature from YouTube (no hand labelling)
 
 Type a leader's name. The notebook searches YouTube for `<name> speech`, takes the most viewed videos, and finds the
-leader's face like this: the face found in the most thumbnails of the top 30 search results (it need not be in every
+leader's face like this: if the leader photos notebook has saved a photo of this leader, that photo is the first reference.
+Otherwise the face found in the most thumbnails of the top 30 search results (it need not be in every
 one) is taken as the leader's face, and in the videos it keeps the recurring face that matches it. Anchors and other
 people change from video to video, the leader doesn't. Then it listens only while that face is on screen,
 throws out windows where the voice doesn't match the rest (an anchor talking over the picture), and keeps the
@@ -46,6 +47,7 @@ import os; os.environ["PATH"] = "/root/.deno/bin:" + os.environ["PATH"]
 """)
 
 code("%%writefile sig_core.py\n" + core)
+code("%%writefile photo_core.py\n" + open(os.path.join(HERE, "..", "leader_photos", "photo_core.py")).read())
 
 code(r"""
 import os, sys, glob, json, csv, time, random, subprocess, urllib.request
@@ -212,7 +214,29 @@ def build(done):
         np.save(f"{OUT}/thumbnail_face.npy", ref)
         show([f"{RAW}/crops/thumb_{t}.jpg" for t, e in thumbs.items() if C.thumb_has(e, ref)],
              f"Thumbnail face: in {n_ref} of {len(thumbs)} top thumbnails (next face: {n_second})")
-    best, verdict = C.choose_with_ref(res, ref, len(done))
+    # A photo from the leader photos notebook, if there is one, is the first reference: a loose match picks
+    # the video face, then that face's own average (tight) becomes the signature.
+    photo_ref, photo_row = None, None
+    pp = f"{ROOT}/leader_photos/photos.csv"
+    if os.path.exists(pp):
+        import photo_core as PC
+        rows = [r for r in csv.DictReader(open(pp)) if r.get("photo_url")]
+        photo_row = PC.find_leader(LEADER, rows)
+        if photo_row:
+            img = cv2.imread(f"{ROOT}/leader_photos/{photo_row['person_id']}.jpg")
+            fs = faces_in(img, min_px=30) if img is not None else []
+            if fs:
+                big = max(fs, key=lambda f: (f[1][2] - f[1][0]) * (f[1][3] - f[1][1]))
+                photo_ref = big[0]; np.save(f"{OUT}/photo_face.npy", photo_ref)
+                show([f"{ROOT}/leader_photos/{photo_row['person_id']}.jpg"], f"Reference photo: {photo_row['name']} ({photo_row['photo_source']})")
+    if photo_ref is not None:
+        best, verdict = C.choose_with_ref(res, photo_ref, len(done), sim=0.3)
+        verdict = "photo: " + verdict
+        if ref is not None and best is not None and float(best["centroid"] @ ref) < 0.4:
+            verdict += " (the top thumbnail face is someone else)"
+    else:
+        best, verdict = C.choose_with_ref(res, ref, len(done))
+        verdict = "thumbnails: " + verdict
     with open(f"{OUT}/clusters.csv", "w", newline="") as f:
         w = csv.writer(f); w.writerow(["rank", "n_videos", "seconds", "videos"])
         for r, c in enumerate(res[:30], 1):
@@ -222,7 +246,8 @@ def build(done):
         crops = [f"{RAW}/crops/{p['video_id']}_{p['local']}.jpg" for p in people if gid[id(p)] == c["gid"]]
         show(crops, f"#{r}: in {c['n_videos']} videos, {c['seconds']} s on screen")
     summary = {"leader": LEADER, "query": QUERY, "videos_processed": len(done), "verdict": verdict,
-               "thumbnail_face_in": n_ref, "thumbnails_checked": len(thumbs), "next_face_in": n_second}
+               "thumbnail_face_in": n_ref, "thumbnails_checked": len(thumbs), "next_face_in": n_second,
+               "reference_photo": photo_row["person_id"] + " " + photo_row["name"] if photo_row and photo_ref is not None else ""}
     if best is None:
         json.dump(summary, open(f"{OUT}/summary.json", "w"), indent=1); print(verdict); return
     cen = best["centroid"]; np.save(f"{OUT}/face_signature.npy", cen)
