@@ -81,6 +81,7 @@ for state, k in tc.SHORT.items():
     k = k.lower()
     tc.state_png(p, d, pg, state, OUT + f'state_{k}.png', SOURCE, HANDLE)
     tc.state_png_color(p, d, pg, state, OUT + f'state_{k}_color.png', SOURCE, HANDLE)   # colourful version
+    tc.dots_png_color(d, sg, pg, state, OUT + f'dots_{k}_color.png', HANDLE)                # every church as a dot
     for n in p[p.state == state].pc_no:
         tc.pc_png(s, p, d, sg, state, n, OUT + f'pc_{k}_{int(n):02d}.png', SOURCE, HANDLE)
         tc.pc_png_color(s, p, d, sg, state, n, OUT + f'pc_{k}_{int(n):02d}_color.png', SOURCE, HANDLE)

@@ -8,6 +8,7 @@ def code(s): cells.append({'cell_type': 'code', 'metadata': {}, 'execution_count
 md('''# Colourful pictures from a places file (churches, temples, mosques...)
 
 Give it one file of places in AP and/or Telangana and it makes, for each state:
+- one picture of the whole state with every place as a small dot, coloured by how dense the area is,
 - one picture of the whole state by Lok Sabha seat, and
 - one picture per Lok Sabha seat with its 7 assembly seats,
 
@@ -34,7 +35,7 @@ drive.mount('/content/drive')
 RAW = '{RAW}'
 T = '/content/places/'; os.makedirs(T, exist_ok=True); os.makedirs(OUT, exist_ok=True)
 for f in ['thread/thread_core.py', 'thread/classify.py', 'thread/seat_population.csv', 'thread/district_population.csv',
-          'thread/mandal_main_seat.csv', 'thread/seats_ap_tg.geojson.gz', 'thread/seat_pc.csv', 'thread/pc_ap_tg.geojson.gz',
+          'thread/mandal_main_seat.csv', 'thread/districts_ap_tg.geojson.gz', 'thread/seats_ap_tg.geojson.gz', 'thread/seat_pc.csv', 'thread/pc_ap_tg.geojson.gz',
           'thread/polling_stations_2017.csv', 'geo/mandals_ap_tg.geojson.gz']:
     urllib.request.urlretrieve(RAW + '/' + f, T + f.split('/')[-1])
 sys.path.insert(0, T)
@@ -60,11 +61,14 @@ SRC = ''
 for state, k in tc.SHORT.items():
     if not (s.state == state).any() or s[s.state == state].churches.sum() == 0: continue
     k = k.lower()
+    tc.dots_png_color(d, seat_geo, pg, state, OUT + f'dots_{k}_color.png', HANDLE)          # every place as a dot
     tc.state_png_color(p, d, pg, state, OUT + f'state_{k}_color.png', SRC, HANDLE)
     for n in p[p.state == state].pc_no:
         tc.pc_png_color(s, p, d, seat_geo, state, n, OUT + f'pc_{k}_{int(n):02d}_color.png', SRC, HANDLE)
 print(len([f for f in os.listdir(OUT) if f.endswith('.png')]), 'pictures saved to', OUT)
-for f in sorted(os.listdir(OUT))[:2]:
+for f in ['dots_ap_color.png', 'dots_tg_color.png']:
+    if os.path.exists(OUT + f): display(Image(OUT + f, width=420))
+for f in []:
     if f.endswith('.png'): display(Image(OUT + f, width=420))''')
 nb = {'nbformat': 4, 'nbformat_minor': 5, 'metadata': {'colab': {'provenance': []}, 'kernelspec': {'name': 'python3', 'display_name': 'Python 3'}}, 'cells': cells}
 json.dump(nb, open('places_pictures.ipynb', 'w'), indent=1)

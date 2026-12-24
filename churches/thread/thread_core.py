@@ -602,3 +602,40 @@ def state_png_color(p, d, pc_geo, state, out, source, handle):
     _clegend(fig, cols, [t.churches_per_1000.min()] + edges, edges + [t.churches_per_1000.max()], 0.06)
     _cfoot(fig, source, handle)
     fig.savefig(out, dpi=150, facecolor=C_BG); plt.close(fig)
+
+
+def dots_png_color(d, seat_geo, pc_geo, state, out, handle, cell_km=2.0):
+    """Whole state, every place as a small dot, coloured by how many places are near it (density)."""
+    t = d[d.state == state]
+    pts = gpd.GeoSeries(gpd.points_from_xy(t.lng, t.lat), crs=4326).to_crs(32644)
+    x, y = pts.x.values, pts.y.values
+    c = cell_km * 1000
+    key = pd.Series(list(zip((x // c).astype(int), (y // c).astype(int))))
+    dens = key.map(key.value_counts()).values                       # places in the same 2 km square
+    edges = sorted(set(np.quantile(dens, [0.4, 0.65, 0.85, 0.95]).round()))
+    cols = np.array(C_RAMP[len(C_RAMP) - 1 - len(edges):])
+    k = np.digitize(dens, edges); order = np.argsort(dens)           # dense dots on top
+    fig = _cfig()
+    ax = fig.add_axes([0.02, 0.10, 0.96, 0.67])
+    sg = seat_geo[seat_geo.state == state].to_crs(32644)
+    pg = pc_geo[pc_geo.state == state].to_crs(32644)
+    sg.plot(ax=ax, color='#221a52', edgecolor='#352d6e', linewidth=0.35)      # assembly seats, faint
+    pg.boundary.plot(ax=ax, color='#5a519e', linewidth=0.7)                    # Lok Sabha seats
+    pg.dissolve().boundary.plot(ax=ax, color='#7d74c9', linewidth=0.9)
+    ax.scatter(x[order], y[order], s=2.2, c=cols[k[order]], linewidths=0, alpha=0.9)
+    ax.set_axis_off(); ax.set_aspect('equal')
+    one = {'churches': 'church'}.get(PLACE_WORD, PLACE_WORD[:-1] if PLACE_WORD.endswith('s') else PLACE_WORD)
+    fig.text(0.06, 0.955, f'Every {one} in {state}',
+             fontsize=25, weight='bold', va='top', color=C_TXT)
+    fig.text(0.055, 0.90, f'{len(t):,}', fontsize=54, weight='bold', color=C_NUM, va='top')
+    fig.text(0.06, 0.80, f'{PLACE_WORD} on Google Maps, one dot each. Brighter = more close together.\n'
+             'Thin lines: assembly seats. Lighter lines: Lok Sabha seats.', fontsize=12, color=C_TXT2, va='top', linespacing=1.5)
+    lo = [dens.min()] + edges; hi = [e - 1 for e in edges] + [dens.max()]
+    leg = fig.legend(handles=[plt.Line2D([], [], marker='o', ls='', color=cc, markersize=7,
+                                         label=f'{int(a)}' if a >= b else f'{int(a)}-{int(b)}') for cc, a, b in zip(cols, lo, hi)],
+                     loc='lower left', bbox_to_anchor=(0.05, 0.065), ncol=5, frameon=False, fontsize=9.5, columnspacing=0.8,
+                     handletextpad=0.2, title=f'{PLACE_WORD.capitalize()} within the same {cell_km:g} km square', title_fontsize=9.5,
+                     alignment='left', labelcolor=C_TXT2)
+    leg.get_title().set_color(C_TXT2)
+    _cfoot(fig, '', handle)
+    fig.savefig(out, dpi=150, facecolor=C_BG); plt.close(fig)
