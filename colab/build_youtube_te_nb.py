@@ -14,9 +14,9 @@ auto-captions** (only when Telugu is the video's own spoken language, not a mach
 Each caption line is saved with its start and end second.
 
 1. Run cell 1: it tests one video and prints the first lines.
-2. Put video links or channel links in cell 2 and run it. One CSV per video lands in `MyDrive/political-intell/youtube_transcripts/`,
+2. Cells 2 and 3 find videos by searching leaders week by week (see below). Cell 4 gets their transcripts; you can also give it video or channel links yourself. One CSV per video lands in `MyDrive/political-intell/youtube_transcripts/`,
    plus `index.csv` (one row per finished video, including ones with no Telugu) and `failed.csv` (videos to retry later).
-   It goes slowly with pauses on purpose. If Colab stops, run cell 1 and cell 2 again: it carries on where it stopped.
+   It goes slowly with pauses on purpose. If Colab stops, run cell 1 and the cell you were on again: it carries on where it stopped.
 
 **If YouTube says "Sign in to confirm you're not a bot":** Colab's address is blocked for a while. Either try again later,
 or export a cookies file from your own browser while signed in to YouTube (a "Get cookies.txt LOCALLY" type extension),
@@ -37,6 +37,13 @@ for r in rows[:10]:
     print(f"{r['start']:8.1f} - {r['end']:8.1f}  {r['text']}")
 """)
 
+md(r"""
+## Find videos by leader, week by week
+Cell 2 tests one leader for one week. Cell 3 searches every leader in `leaders.csv` (Drive) for each week, newest week first,
+about 2 years back, and adds the videos to the queue. Cell 4 then gets the transcripts. You can stop cell 3 any time and run cell 4.
+""")
+code(open(os.path.join(here, "yt_te_leaders_test.py"), encoding="utf-8").read())
+code(open(os.path.join(here, "yt_te_leaders_run.py"), encoding="utf-8").read())
 code(open(os.path.join(here, "yt_te_cell2.py"), encoding="utf-8").read())
 
 nb = {"cells": cells, "metadata": {"colab": {"provenance": []}, "kernelspec": {"name": "python3", "display_name": "Python 3"},

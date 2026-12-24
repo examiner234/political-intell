@@ -1,13 +1,13 @@
-# Cell 2: the big run. Slow and steady, resumes after a Colab restart, failed videos go to failed.csv and are retried later.
+# Cell 4: transcripts for the queue (from cell 3, or your own video/channel links). Slow and steady, resumes after a restart, failed videos go to failed.csv and are retried later.
 import csv, os, re, time, random
 from google.colab import drive
 drive.mount("/content/drive")
 OUT = "/content/drive/MyDrive/political-intell/youtube_transcripts"
 os.makedirs(OUT, exist_ok=True)
 
-# Video links and/or channel links (e.g. https://www.youtube.com/@etvandhrapradesh). Channels are listed newest first.
+# Leave empty to use the queue from cell 3. Or add video links and/or channel links (e.g. https://www.youtube.com/@etvandhrapradesh); channels come newest first.
 SOURCES = """
-https://www.youtube.com/watch?v=PUT_VIDEO_ID_HERE
+
 """.split()
 MAX_PER_CHANNEL = None      # e.g. 2000 to take only each channel's newest 2000 videos
 REFRESH_QUEUE = False       # True = list the channels again (new uploads); False = reuse the saved queue
