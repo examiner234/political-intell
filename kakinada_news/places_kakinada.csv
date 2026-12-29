@@ -1,0 +1,981 @@
+place_id,name_en,level,mandal,district,ac,pc,lat,lon
+GP199110,Borrampalem,panchayat,Gandepalle,Kakinada,Jaggampeta,KAKINADA,17.14177,82.01373
+GP199111,Gandepalle,panchayat,Gandepalle,Kakinada,Jaggampeta,KAKINADA,17.14698,81.94814
+GP199112,K. Nayakampalle,panchayat,Gandepalle,Kakinada,Jaggampeta,KAKINADA,17.11074,82.04541
+GP199113,K.Gopalapuram,panchayat,Gandepalle,Kakinada,Jaggampeta,KAKINADA,17.16832,81.97581
+GP199115,Murari,panchayat,Gandepalle,Kakinada,Jaggampeta,KAKINADA,17.13774,81.92428
+GP199116,N.T.Rajapuram,panchayat,Gandepalle,Kakinada,Jaggampeta,KAKINADA,17.17631,81.95628
+GP199119,P.Surampalem,panchayat,Gandepalle,Kakinada,Jaggampeta,KAKINADA,17.09262,82.06257
+GP199121,Singarampalem,panchayat,Gandepalle,Kakinada,Jaggampeta,KAKINADA,17.1832,81.9239
+GP199122,Subbayamma Peta,panchayat,Gandepalle,Kakinada,Jaggampeta,KAKINADA,17.17588,81.99371
+GP199123,Talluru,panchayat,Gandepalle,Kakinada,Jaggampeta,KAKINADA,17.14857,82.03272
+GP199125,Yellamilli,panchayat,Gandepalle,Kakinada,Jaggampeta,KAKINADA,17.11415,82.02145
+GP199126,Yerrampalem,panchayat,Gandepalle,Kakinada,Jaggampeta,KAKINADA,17.12698,82.06569
+GP199159,Chebrolu,panchayat,Gollaprolu,Kakinada,Pithapuram,KAKINADA,17.19268,82.31878
+GP199160,Chendurthi,panchayat,Gollaprolu,Kakinada,Pithapuram,KAKINADA,17.21812,82.2969
+GP199161,China Jaggampeta,panchayat,Gollaprolu,Kakinada,Pithapuram,KAKINADA,17.19365,82.25397
+GP199162,Durgada,panchayat,Gollaprolu,Kakinada,Pithapuram,KAKINADA,17.21892,82.34441
+GP199163,K. Mallavaram,panchayat,Gollaprolu,Kakinada,Pithapuram,KAKINADA,17.16745,82.35335
+GP199164,Kodavali,panchayat,Gollaprolu,Kakinada,Pithapuram,KAKINADA,17.23265,82.27186
+GP199166,Tatiparthi,panchayat,Gollaprolu,Kakinada,Pithapuram,KAKINADA,17.18667,82.28008
+GP199167,Vannepudi,panchayat,Gollaprolu,Kakinada,Pithapuram,KAKINADA,17.20692,82.27251
+GP199168,Vijayanagaram,panchayat,Gollaprolu,Kakinada,Tuni,KAKINADA,17.19755,82.36181
+GP199183,Gollalagunta,panchayat,Jaggampeta,Kakinada,Jaggampeta,KAKINADA,17.22145,82.0487
+GP199184,Govindapuram,panchayat,Jaggampeta,Kakinada,Jaggampeta,KAKINADA,17.25397,81.99921
+GP199185,Gurrappalem,panchayat,Jaggampeta,Kakinada,Jaggampeta,KAKINADA,17.20818,82.05439
+GP199186,Irripaka,panchayat,Jaggampeta,Kakinada,Jaggampeta,KAKINADA,17.24238,82.07809
+GP199187,J.Kothuru,panchayat,Jaggampeta,Kakinada,Jaggampeta,KAKINADA,17.19913,82.02515
+GP199188,Jaggampeta,panchayat,Jaggampeta,Kakinada,Jaggampeta,KAKINADA,17.16791,82.05385
+GP199189,Kandregula,panchayat,Jaggampeta,Kakinada,Jaggampeta,KAKINADA,17.23824,82.0399
+GP199190,Katravulapalle,panchayat,Jaggampeta,Kakinada,Jaggampeta,KAKINADA,17.13067,82.08926
+GP199191,Mallisala,panchayat,Jaggampeta,Kakinada,Jaggampeta,KAKINADA,17.22379,81.96632
+GP199192,Mamidada,panchayat,Jaggampeta,Kakinada,Rampachodavaram(ST),ARAKU (ST),17.27355,82.08037
+GP199193,Manyanvari Palem,panchayat,Jaggampeta,Kakinada,Jaggampeta,KAKINADA,17.23307,82.01153
+GP199194,Marripaka,panchayat,Jaggampeta,Kakinada,Jaggampeta,KAKINADA,17.20976,82.08213
+GP199195,Narendrapatnam,panchayat,Jaggampeta,Kakinada,Jaggampeta,KAKINADA,17.26939,82.03834
+GP199196,Rajapudi,panchayat,Jaggampeta,Kakinada,Jaggampeta,KAKINADA,17.21425,82.0051
+GP199197,Ramavaram,panchayat,Jaggampeta,Kakinada,Jaggampeta,KAKINADA,17.16938,82.08501
+GP199210,Andrangi,panchayat,Kajuluru,Kakinada,Ramachandrapuram,AMALAPURAM (SC),16.79151,82.11985
+GP199211,Aryavatam,panchayat,Kajuluru,Kakinada,Ramachandrapuram,AMALAPURAM (SC),16.8458,82.15739
+GP199212,Bandanapudi,panchayat,Kajuluru,Kakinada,Ramachandrapuram,AMALAPURAM (SC),16.82952,82.17402
+GP199213,Cheduvada,panchayat,Kajuluru,Kakinada,Ramachandrapuram,AMALAPURAM (SC),16.81375,82.16289
+GP199214,Duggudurru,panchayat,Kajuluru,Kakinada,Ramachandrapuram,AMALAPURAM (SC),16.7808,82.1549
+GP199215,Gollapalem,panchayat,Kajuluru,Kakinada,Kakinada Rural,KAKINADA,16.84969,82.17048
+GP199216,Ithapudi,panchayat,Kajuluru,Kakinada,Ramachandrapuram,AMALAPURAM (SC),16.79539,82.13935
+GP199217,Jagannadhagiri,panchayat,Kajuluru,Kakinada,Kakinada Rural,KAKINADA,16.8264,82.11808
+GP199218,Kajuluru,panchayat,Kajuluru,Kakinada,Ramachandrapuram,AMALAPURAM (SC),16.80094,82.16679
+GP199219,Kolanka,panchayat,Kajuluru,Kakinada,Ramachandrapuram,AMALAPURAM (SC),16.7484,82.15861
+GP199220,Kuyyeru,panchayat,Kajuluru,Kakinada,Ramachandrapuram,AMALAPURAM (SC),16.77008,82.12812
+GP199221,Manjeru,panchayat,Kajuluru,Kakinada,Ramachandrapuram,AMALAPURAM (SC),16.81427,82.20398
+GP199222,Mathukumilli,panchayat,Kajuluru,Kakinada,Ramachandrapuram,AMALAPURAM (SC),16.82647,82.15207
+GP199225,Palli Palem,panchayat,Kajuluru,Kakinada,Ramachandrapuram,AMALAPURAM (SC),16.76715,82.18398
+GP199227,Penumalla,panchayat,Kajuluru,Kakinada,Ramachandrapuram,AMALAPURAM (SC),16.80642,82.11734
+GP199228,Seela,panchayat,Kajuluru,Kakinada,Ramachandrapuram,AMALAPURAM (SC),16.79719,82.19435
+GP199229,Selapaka,panchayat,Kajuluru,Kakinada,Ramachandrapuram,AMALAPURAM (SC),16.84394,82.19133
+GP199231,Tanumalla,panchayat,Kajuluru,Kakinada,Ramachandrapuram,AMALAPURAM (SC),16.80433,82.13337
+GP199232,Tarlampudi,panchayat,Kajuluru,Kakinada,Kakinada Rural,KAKINADA,16.82001,82.13903
+GP199235,Uppumilli,panchayat,Kajuluru,Kakinada,Ramachandrapuram,AMALAPURAM (SC),16.7654,82.14865
+GP199237,Ganganapalli,panchayat,Kakinada (Rural),Kakinada,Kakinada Rural,KAKINADA,16.98394,82.25477
+GP199239,Kovvada,panchayat,Kakinada (Rural),Kakinada,Anaparthy,RAJAHMUNDRY,16.9631,82.19877
+GP199240,Kovvuru,panchayat,Kakinada (Rural),Kakinada,Kakinada Rural,KAKINADA,16.9377,82.1963
+GP199241,Nemam,panchayat,Kakinada (Rural),Kakinada,Kakinada Rural,KAKINADA,17.0389,82.29247
+GP199242,P.Venkatapuram,panchayat,Kakinada (Rural),Kakinada,Kakinada Rural,KAKINADA,17.05381,82.26144
+GP199244,Penumarthi,panchayat,Kakinada (Rural),Kakinada,Kakinada Rural,KAKINADA,17.02936,82.2683
+GP199246,Repuru,panchayat,Kakinada (Rural),Kakinada,Kakinada Rural,KAKINADA,16.94587,82.1935
+GP199249,Suryarao Peta,panchayat,Kakinada (Rural),Kakinada,Kakinada Rural,KAKINADA,17.02679,82.27575
+GP199252,Thimmapuram,panchayat,Kakinada (Rural),Kakinada,Kakinada Rural,KAKINADA,17.0262,82.24917
+GP199275,Aratlakatta,panchayat,Karapa,Kakinada,Kakinada Rural,KAKINADA,16.93265,82.16784
+GP199276,G. Bhavaram,panchayat,Karapa,Kakinada,Kakinada Rural,KAKINADA,16.84926,82.10725
+GP199278,Gorripudi,panchayat,Karapa,Kakinada,Kakinada Rural,KAKINADA,16.87447,82.19234
+GP199279,Gurajanapalle,panchayat,Karapa,Kakinada,Kakinada Rural,KAKINADA,16.90162,82.22706
+GP199280,Karapa,panchayat,Karapa,Kakinada,Kakinada Rural,KAKINADA,16.89449,82.17204
+GP199281,Kongodu,panchayat,Karapa,Kakinada,Kakinada Rural,KAKINADA,16.86506,82.17407
+GP199282,Koripalle,panchayat,Karapa,Kakinada,Kakinada Rural,KAKINADA,16.91151,82.1767
+GP199283,Kurada,panchayat,Karapa,Kakinada,Anaparthy,RAJAHMUNDRY,16.88495,82.11855
+GP199284,Nadakuduru,panchayat,Karapa,Kakinada,Kakinada Rural,KAKINADA,16.91715,82.20987
+GP199285,Patharlagadda,panchayat,Karapa,Kakinada,Kakinada Rural,KAKINADA,16.88711,82.18788
+GP199286,Peda Kothuru,panchayat,Karapa,Kakinada,Kakinada Rural,KAKINADA,16.8534,82.12302
+GP199287,Peddapurappadu,panchayat,Karapa,Kakinada,Kakinada Rural,KAKINADA,16.84876,82.14291
+GP199288,Penuguduru,panchayat,Karapa,Kakinada,Kakinada Rural,KAKINADA,16.90784,82.19516
+GP199289,Siripuram,panchayat,Karapa,Kakinada,Ramachandrapuram,AMALAPURAM (SC),16.8454,82.09518
+GP199291,Vakada,panchayat,Karapa,Kakinada,Anaparthy,RAJAHMUNDRY,16.8815,82.13555
+GP199292,Valasapakulu,panchayat,Karapa,Kakinada,Kakinada Rural,KAKINADA,16.88508,82.15369
+GP199293,Velangi,panchayat,Karapa,Kakinada,Kakinada Rural,KAKINADA,16.86432,82.11005
+GP199297,Z. Bhavaram,panchayat,Karapa,Kakinada,Kakinada Rural,KAKINADA,16.9204,82.17994
+GP199314,Bhupalapatnam,panchayat,Kirlampudi,Kakinada,Jaggampeta,KAKINADA,17.19029,82.1506
+GP199315,Burugupudi,panchayat,Kirlampudi,Kakinada,Jaggampeta,KAKINADA,17.19814,82.09681
+GP199316,Geddanapalle,panchayat,Kirlampudi,Kakinada,Jaggampeta,KAKINADA,17.19957,82.15788
+GP199317,Goneda,panchayat,Kirlampudi,Kakinada,Jaggampeta,KAKINADA,17.17789,82.10906
+GP199318,Jagapathinagaram,panchayat,Kirlampudi,Kakinada,Jaggampeta,KAKINADA,17.20882,82.17909
+GP199319,Krishnavaram,panchayat,Kirlampudi,Kakinada,Jaggampeta,KAKINADA,17.21526,82.11393
+GP199320,Mukkollu,panchayat,Kirlampudi,Kakinada,Jaggampeta,KAKINADA,17.16676,82.18251
+GP199322,Rajupalem,panchayat,Kirlampudi,Kakinada,Jaggampeta,KAKINADA,17.16593,82.1678
+GP199324,Ramakrishnapuram,panchayat,Kirlampudi,Kakinada,Jaggampeta,KAKINADA,17.18005,82.17431
+GP199325,S.Thimmapuram,panchayat,Kirlampudi,Kakinada,Jaggampeta,KAKINADA,17.18837,82.13285
+GP199328,Somavaram,panchayat,Kirlampudi,Kakinada,Prathipadu,KAKINADA,17.22962,82.10743
+GP199329,Sungarayunipalem,panchayat,Kirlampudi,Kakinada,Prathipadu,KAKINADA,17.20416,82.13301
+GP199330,Thamarada,panchayat,Kirlampudi,Kakinada,Jaggampeta,KAKINADA,17.18457,82.12053
+GP199331,Veeravaram,panchayat,Kirlampudi,Kakinada,Jaggampeta,KAKINADA,17.17056,82.15251
+GP199332,Velanka,panchayat,Kirlampudi,Kakinada,Prathipadu,KAKINADA,17.22096,82.16037
+GP199353,A.Mallavaram,panchayat,Rowthulapudi,Kakinada,Tuni,KAKINADA,17.40065,82.40214
+GP199354,Allipudi,panchayat,Kotananduru,Kakinada,Tuni,KAKINADA,17.51077,82.46881
+GP199355,Balarmpuram,panchayat,Rowthulapudi,Kakinada,Tuni,KAKINADA,17.39758,82.37937
+GP199356,Bhimavarapukota,panchayat,Kotananduru,Kakinada,Tuni,KAKINADA,17.4914,82.5236
+GP199357,Billananduru,panchayat,Kotananduru,Kakinada,Tuni,KAKINADA,17.47558,82.54116
+GP199358,Bodhavaram,panchayat,Kotananduru,Kakinada,Tuni,KAKINADA,17.44792,82.50781
+GP199359,Diguva Sivada,panchayat,Rowthulapudi,Kakinada,Tuni,KAKINADA,17.46913,82.37945
+GP199360,Gangavaram,panchayat,Rowthulapudi,Kakinada,Tuni,KAKINADA,17.44176,82.35582
+GP199361,Gummaregula,panchayat,Sankhavaram,Kakinada,Prathipadu,KAKINADA,17.36915,82.32286
+GP199362,Indugapalle,panchayat,Kotananduru,Kakinada,Tuni,KAKINADA,17.46404,82.55552
+GP199364,Jaldam,panchayat,Rowthulapudi,Kakinada,Tuni,KAKINADA,17.44188,82.33162
+GP199365,K.A.Mallavaram,panchayat,Kotananduru,Kakinada,Tuni,KAKINADA,17.45393,82.48085
+GP199366,K.E.Chinnayyapalem,panchayat,Kotananduru,Kakinada,Tuni,KAKINADA,17.4597,82.42463
+GP199367,K.Kottam,panchayat,Kotananduru,Kakinada,Tuni,KAKINADA,17.44883,82.45194
+GP199368,K.O.Agraharam,panchayat,Kotananduru,Kakinada,Tuni,KAKINADA,17.41729,82.45121
+GP199369,Kakarapalle,panchayat,Kotananduru,Kakinada,Tuni,KAKINADA,17.48162,82.50682
+GP199370,Kotananduru,panchayat,Rowthulapudi,Kakinada,Tuni,KAKINADA,17.47922,82.47728
+GP199371,Kothuru,panchayat,Rowthulapudi,Kakinada,Tuni,KAKINADA,17.44335,82.38836
+GP199372,Lakshmidevipeta,panchayat,Kotananduru,Kakinada,Tuni,KAKINADA,17.48114,82.4579
+GP199373,Latchireddipalem,panchayat,Rowthulapudi,Kakinada,Tuni,KAKINADA,17.39433,82.43438
+GP199374,Mulagapudi,panchayat,Rowthulapudi,Kakinada,Tuni,KAKINADA,17.41926,82.39119
+GP199376,Raghavapatnam,panchayat,Rowthulapudi,Kakinada,Tuni,KAKINADA,17.47848,82.35102
+GP199377,Rajavaram,panchayat,Rowthulapudi,Kakinada,Tuni,KAKINADA,17.38856,82.46511
+GP199378,S.Pydipala,panchayat,Rowthulapudi,Kakinada,Tuni,KAKINADA,17.41487,82.35104
+GP199380,T.J.Nagaram,panchayat,Kotananduru,Kakinada,Tuni,KAKINADA,17.4434,82.51796
+GP199381,Amaravilli,panchayat,Kothapalle,Kakinada,Pithapuram,KAKINADA,17.10314,82.34641
+GP199382,Aminabada,panchayat,Kothapalle,Kakinada,Pithapuram,KAKINADA,17.08974,82.33988
+GP199383,Gorsa,panchayat,Kothapalle,Kakinada,Pithapuram,KAKINADA,17.0688,82.27532
+GP199384,Isukapalli,panchayat,Kothapalle,Kakinada,Pithapuram,KAKINADA,17.12231,82.30314
+GP199385,Komaragiri,panchayat,Kothapalle,Kakinada,Pithapuram,KAKINADA,17.06793,82.30245
+GP199386,Kondevaram,panchayat,Kothapalle,Kakinada,Pithapuram,KAKINADA,17.10616,82.28746
+GP199387,Kothapalle,panchayat,Kothapalle,Kakinada,Pithapuram,KAKINADA,17.09057,82.31238
+GP199388,Kutukudumilli,panchayat,Kothapalle,Kakinada,Pithapuram,KAKINADA,17.08383,82.30138
+GP199389,Mulapeta,panchayat,Kothapalle,Kakinada,Pithapuram,KAKINADA,17.1259,82.36676
+GP199390,Nagulapalle,panchayat,Kothapalle,Kakinada,Pithapuram,KAKINADA,17.13124,82.33477
+GP199392,Ramanakkapeta,panchayat,Kothapalle,Kakinada,Pithapuram,KAKINADA,17.15561,82.38921
+GP199394,Uppada,panchayat,Kothapalle,Kakinada,Pithapuram,KAKINADA,17.07664,82.32552
+GP199395,Vakatippa,panchayat,Kothapalle,Kakinada,Pithapuram,KAKINADA,17.09679,82.30464
+GP199396,Yendapalle,panchayat,Kothapalle,Kakinada,Pithapuram,KAKINADA,17.10369,82.32976
+GP199531,Atchutapuratrayam,panchayat,Pedapudi,Kakinada,Anaparthy,RAJAHMUNDRY,16.97171,82.18074
+GP199532,Chintapalle,panchayat,Pedapudi,Kakinada,Anaparthy,RAJAHMUNDRY,16.91215,82.08718
+GP199533,Domada,panchayat,Pedapudi,Kakinada,Anaparthy,RAJAHMUNDRY,16.96327,82.14396
+GP199534,G. Mamidada,panchayat,Pedapudi,Kakinada,Anaparthy,RAJAHMUNDRY,16.94664,82.07827
+GP199535,Gandredu,panchayat,Pedapudi,Kakinada,Anaparthy,RAJAHMUNDRY,16.92426,82.08504
+GP199536,Kaikavolu,panchayat,Pedapudi,Kakinada,Anaparthy,RAJAHMUNDRY,16.93596,82.14424
+GP199537,Kandregula,panchayat,Pedapudi,Kakinada,Anaparthy,RAJAHMUNDRY,16.90393,82.13561
+GP199538,Karakuduru,panchayat,Pedapudi,Kakinada,Anaparthy,RAJAHMUNDRY,16.95673,82.15837
+GP199539,Kumarapriyam,panchayat,Pedapudi,Kakinada,Anaparthy,RAJAHMUNDRY,16.92964,82.1144
+GP199540,Pedapudi,panchayat,Pedapudi,Kakinada,Anaparthy,RAJAHMUNDRY,16.96039,82.11865
+GP199541,Peddada,panchayat,Pedapudi,Kakinada,Anaparthy,RAJAHMUNDRY,16.9475,82.09951
+GP199542,Puttakonda,panchayat,Pedapudi,Kakinada,Anaparthy,RAJAHMUNDRY,16.92421,82.10167
+GP199543,Pyna,panchayat,Pedapudi,Kakinada,Anaparthy,RAJAHMUNDRY,16.90715,82.06679
+GP199544,Rajupalem,panchayat,Pedapudi,Kakinada,Anaparthy,RAJAHMUNDRY,16.92426,82.07013
+GP199546,Sampara,panchayat,Pedapudi,Kakinada,Anaparthy,RAJAHMUNDRY,16.90185,82.10961
+GP199547,Sehapuram,panchayat,Pedapudi,Kakinada,Anaparthy,RAJAHMUNDRY,16.92237,82.13677
+GP199548,Vendra,panchayat,Pedapudi,Kakinada,Anaparthy,RAJAHMUNDRY,16.89376,82.08568
+GP199549,Anuru,panchayat,Peddapuram,Kakinada,Anaparthy,RAJAHMUNDRY,17.05518,82.05458
+GP199550,Chadalada,panchayat,Peddapuram,Kakinada,Peddapuram,KAKINADA,17.14162,82.15015
+GP199552,Chinabrahmadevam,panchayat,Peddapuram,Kakinada,Peddapuram,KAKINADA,17.03154,82.08961
+GP199553,Divlli,panchayat,Peddapuram,Kakinada,Peddapuram,KAKINADA,17.13884,82.16485
+GP199554,G. Ragampeta,panchayat,Peddapuram,Kakinada,Peddapuram,KAKINADA,17.07518,82.17021
+GP199555,Gorinta,panchayat,Peddapuram,Kakinada,Pithapuram,KAKINADA,17.115,82.16628
+GP199556,J. Thimmapuram,panchayat,Peddapuram,Kakinada,Peddapuram,KAKINADA,17.11992,82.09847
+GP199557,Kandrakota,panchayat,Peddapuram,Kakinada,Peddapuram,KAKINADA,17.1498,82.11747
+GP199558,Kattamuru,panchayat,Peddapuram,Kakinada,Peddapuram,KAKINADA,17.11386,82.1135
+GP199560,Marlava,panchayat,Peddapuram,Kakinada,Peddapuram,KAKINADA,17.16216,82.13623
+GP199561,Pulimeru,panchayat,Peddapuram,Kakinada,Peddapuram,KAKINADA,17.12722,82.16284
+GP199562,R.B.Kothuru,panchayat,Peddapuram,Kakinada,Peddapuram,KAKINADA,17.04662,82.10574
+GP199564,Sirivada,panchayat,Peddapuram,Kakinada,Peddapuram,KAKINADA,17.12827,82.13846
+GP199565,Tatiparthi,panchayat,Peddapuram,Kakinada,Peddapuram,KAKINADA,17.15125,82.16717
+GP199566,Tirupati,panchayat,Peddapuram,Kakinada,Peddapuram,KAKINADA,17.15136,82.15202
+GP199568,Ulimeswaram,panchayat,Peddapuram,Kakinada,Peddapuram,KAKINADA,17.14184,82.14063
+GP199569,Vadlamuru,panchayat,Peddapuram,Kakinada,Peddapuram,KAKINADA,17.09252,82.1688
+GP199570,Valuthimmapuram,panchayat,Peddapuram,Kakinada,Peddapuram,KAKINADA,17.07523,82.08232
+GP199571,B Prathipadu,panchayat,Pithapuram,Kakinada,Pithapuram,KAKINADA,17.15507,82.26171
+GP199572,B. Kothuru,panchayat,Pithapuram,Kakinada,Pithapuram,KAKINADA,17.17296,82.2014
+GP199573,Bhogapuram,panchayat,Pithapuram,Kakinada,Pithapuram,KAKINADA,17.13309,82.24557
+GP199574,Chitrada,panchayat,Pithapuram,Kakinada,Pithapuram,KAKINADA,17.08254,82.24732
+GP199575,Fakruddinpalem,panchayat,Pithapuram,Kakinada,Pithapuram,KAKINADA,17.10482,82.21098
+GP199576,Gokivada,panchayat,Pithapuram,Kakinada,Pithapuram,KAKINADA,17.15733,82.20363
+GP199577,Jalluru,panchayat,Pithapuram,Kakinada,Pithapuram,KAKINADA,17.10303,82.19669
+GP199578,Jamulapalli,panchayat,Pithapuram,Kakinada,Pithapuram,KAKINADA,17.1416,82.22843
+GP199579,Kandarada,panchayat,Pithapuram,Kakinada,Pithapuram,KAKINADA,17.09144,82.21466
+GP199580,Kolanka,panchayat,Pithapuram,Kakinada,Pithapuram,KAKINADA,17.14108,82.20715
+GP199581,Kumarapuram,panchayat,Pithapuram,Kakinada,Pithapuram,KAKINADA,17.10075,82.22928
+GP199583,Madhavapuram,panchayat,Pithapuram,Kakinada,Pithapuram,KAKINADA,17.12601,82.28298
+GP199584,Mallam,panchayat,Pithapuram,Kakinada,Pithapuram,KAKINADA,17.11407,82.18323
+GP199585,Mangiturthi,panchayat,Pithapuram,Kakinada,Pithapuram,KAKINADA,17.14441,82.19103
+GP199587,Navakandravada,panchayat,Pithapuram,Kakinada,Pithapuram,KAKINADA,17.09476,82.25564
+GP199588,P Donthamuru,panchayat,Pithapuram,Kakinada,Pithapuram,KAKINADA,17.20287,82.21003
+GP199589,P Rayavaram,panchayat,Pithapuram,Kakinada,Pithapuram,KAKINADA,17.16828,82.23378
+GP199591,Raparthi,panchayat,Pithapuram,Kakinada,Pithapuram,KAKINADA,17.15477,82.23741
+GP199593,Virava,panchayat,Pithapuram,Kakinada,Pithapuram,KAKINADA,17.13387,82.18095
+GP199594,Virawada,panchayat,Pithapuram,Kakinada,Pithapuram,KAKINADA,17.12171,82.21478
+GP199595,Bavuruvaka,panchayat,Prathipadu,Kakinada,Prathipadu,KAKINADA,17.33324,82.29498
+GP199596,Buradakota,panchayat,Prathipadu,Kakinada,Prathipadu,KAKINADA,17.33771,82.19664
+GP199597,Chinasankarlapudi,panchayat,Prathipadu,Kakinada,Prathipadu,KAKINADA,17.2819,82.15858
+GP199598,Chintaluru,panchayat,Prathipadu,Kakinada,Prathipadu,KAKINADA,17.29811,82.28014
+GP199599,Dharmavaram,panchayat,Prathipadu,Kakinada,Pithapuram,KAKINADA,17.21821,82.23359
+GP199600,Gajjanapudi,panchayat,Prathipadu,Kakinada,Prathipadu,KAKINADA,17.30971,82.27872
+GP199601,Gokavaram,panchayat,Prathipadu,Kakinada,Prathipadu,KAKINADA,17.36476,82.22658
+GP199602,Lampakalova,panchayat,Prathipadu,Kakinada,Prathipadu,KAKINADA,17.2897,82.19716
+GP199603,Peda Sankarlapudi,panchayat,Prathipadu,Kakinada,Prathipadu,KAKINADA,17.29226,82.17826
+GP199604,Peddipalem,panchayat,Prathipadu,Kakinada,Prathipadu,KAKINADA,17.31886,82.22621
+GP199605,Pothuluru,panchayat,Prathipadu,Kakinada,Prathipadu,KAKINADA,17.25942,82.2658
+GP199606,Prathipadu,panchayat,Prathipadu,Kakinada,Prathipadu,KAKINADA,17.23933,82.17917
+GP199607,Rachapalle,panchayat,Prathipadu,Kakinada,Prathipadu,KAKINADA,17.24316,82.22768
+GP199608,Sarabhavaram,panchayat,Prathipadu,Kakinada,Prathipadu,KAKINADA,17.28304,82.25483
+GP199609,U.Jagannadhapuram,panchayat,Prathipadu,Kakinada,Prathipadu,KAKINADA,17.29737,82.32533
+GP199611,Vakapalle,panchayat,Prathipadu,Kakinada,Prathipadu,KAKINADA,17.2803,82.28032
+GP199612,Venkatanagaram,panchayat,Prathipadu,Kakinada,Prathipadu,KAKINADA,17.2989,82.30078
+GP199613,Vommangi,panchayat,Prathipadu,Kakinada,Prathipadu,KAKINADA,17.26996,82.22567
+GP199614,Yeluru,panchayat,Prathipadu,Kakinada,Prathipadu,KAKINADA,17.26552,82.15843
+GP199785,Atcham Peta,panchayat,Samalkota,Kakinada,Peddapuram,KAKINADA,17.02814,82.22381
+GP199786,Boyanapudi,panchayat,Samalkota,Kakinada,Peddapuram,KAKINADA,16.99878,82.18946
+GP199787,Chandram Palem,panchayat,Samalkota,Kakinada,Peddapuram,KAKINADA,17.07164,82.23409
+GP199788,G. Kothuru,panchayat,Samalkota,Kakinada,Peddapuram,KAKINADA,16.99901,82.1068
+GP199791,Hussianpuram,panchayat,Samalkota,Kakinada,Peddapuram,KAKINADA,17.044,82.15944
+GP199792,Kapavaram,panchayat,Samalkota,Kakinada,Peddapuram,KAKINADA,17.07447,82.19469
+GP199793,Madhavapatnam,panchayat,Samalkota,Kakinada,Peddapuram,KAKINADA,16.98774,82.20066
+GP199794,Navara,panchayat,Samalkota,Kakinada,Peddapuram,KAKINADA,17.05474,82.22711
+GP199799,Pedabrahmadevam,panchayat,Samalkota,Kakinada,Peddapuram,KAKINADA,16.98719,82.07759
+GP199800,Unduru,panchayat,Samalkota,Kakinada,Peddapuram,KAKINADA,17.02984,82.20538
+GP199801,Venkatakrishnarayapuram,panchayat,Samalkota,Kakinada,Peddapuram,KAKINADA,17.01029,82.18434
+GP199802,Vetlapalem,panchayat,Samalkota,Kakinada,Peddapuram,KAKINADA,17.0115,82.13502
+GP199803,Annavaram,panchayat,Sankhavaram,Kakinada,Prathipadu,KAKINADA,17.28639,82.40957
+GP199804,Bangarayyapeta,panchayat,Sankhavaram,Kakinada,Prathipadu,KAKINADA,17.36686,82.36783
+GP199805,Gidajam,panchayat,Sankhavaram,Kakinada,Prathipadu,KAKINADA,17.36628,82.40623
+GP199806,Gondhi Kothapalli,panchayat,Sankhavaram,Kakinada,Prathipadu,KAKINADA,17.32604,82.33715
+GP199807,Gowrampeta,panchayat,Sankhavaram,Kakinada,Prathipadu,KAKINADA,17.33496,82.32472
+GP199808,Jaggampeta,panchayat,Sankhavaram,Kakinada,Prathipadu,KAKINADA,17.31838,82.34711
+GP199809,Kathipudi,panchayat,Sankhavaram,Kakinada,Prathipadu,KAKINADA,17.23906,82.33092
+GP199810,Konthangi,panchayat,Sankhavaram,Kakinada,Prathipadu,KAKINADA,17.28936,82.35047
+GP199811,Mandapam,panchayat,Sankhavaram,Kakinada,Prathipadu,KAKINADA,17.31478,82.40236
+GP199812,Nellipudi,panchayat,Sankhavaram,Kakinada,Prathipadu,KAKINADA,17.27626,82.35717
+GP199813,Pallapu Chamavaram,panchayat,Sankhavaram,Kakinada,Prathipadu,KAKINADA,17.34033,82.37305
+GP199814,Parupaka,panchayat,Sankhavaram,Kakinada,Prathipadu,KAKINADA,17.34118,82.39945
+GP199815,Pedamallapuram,panchayat,Sankhavaram,Kakinada,Prathipadu,KAKINADA,17.39731,82.2968
+GP199817,Sankhavaram,panchayat,Sankhavaram,Kakinada,Prathipadu,KAKINADA,17.30952,82.37096
+GP199818,Srungadhara Agraharam,panchayat,Sankhavaram,Kakinada,Prathipadu,KAKINADA,17.34232,82.43213
+GP199819,Srungavaram,panchayat,Sankhavaram,Kakinada,Prathipadu,KAKINADA,17.3462,82.34635
+GP199820,Vazrakutam,panchayat,Sankhavaram,Kakinada,Prathipadu,KAKINADA,17.26309,82.31306
+GP199821,Velangi,panchayat,Sankhavaram,Kakinada,Prathipadu,KAKINADA,17.41294,82.29185
+GP199839,Chollangi,panchayat,Thallarevu,Kakinada,Mummidivaram,AMALAPURAM (SC),16.82223,82.27391
+GP199840,Chollangi Peta,panchayat,Thallarevu,Kakinada,Mummidivaram,AMALAPURAM (SC),16.86593,82.23514
+GP199841,G. Vemavaram,panchayat,Thallarevu,Kakinada,Mummidivaram,AMALAPURAM (SC),16.86618,82.21526
+GP199842,Gadimoga,panchayat,Thallarevu,Kakinada,Mummidivaram,AMALAPURAM (SC),16.77098,82.25244
+GP199843,George Peta,panchayat,Thallarevu,Kakinada,Mummidivaram,AMALAPURAM (SC),16.74022,82.22705
+GP199844,Govalanka,panchayat,Thallarevu,Kakinada,Mummidivaram,AMALAPURAM (SC),16.71758,82.17324
+GP199845,Injaram,panchayat,Thallarevu,Kakinada,Ramachandrapuram,AMALAPURAM (SC),16.73689,82.17047
+GP199846,Koringa,panchayat,Thallarevu,Kakinada,Mummidivaram,AMALAPURAM (SC),16.79931,82.2298
+GP199847,Latchipalem,panchayat,Thallarevu,Kakinada,Ramachandrapuram,AMALAPURAM (SC),16.75845,82.20566
+GP199849,P. Mallavaram,panchayat,Thallarevu,Kakinada,Mummidivaram,AMALAPURAM (SC),16.74955,82.25629
+GP199850,Patavala,panchayat,Thallarevu,Kakinada,Mummidivaram,AMALAPURAM (SC),16.83472,82.22215
+GP199855,Uppangala,panchayat,Thallarevu,Kakinada,Ramachandrapuram,AMALAPURAM (SC),16.755,82.19348
+GP199856,A.Kothapalle,panchayat,Thondangi,Kakinada,Tuni,KAKINADA,17.24511,82.41999
+GP199857,A.V.Nagaram,panchayat,Thondangi,Kakinada,Tuni,KAKINADA,17.18784,82.40481
+GP199858,Bendapudi,panchayat,Thondangi,Kakinada,Tuni,KAKINADA,17.26158,82.36783
+GP199859,Danavaipeta,panchayat,Thondangi,Kakinada,Tuni,KAKINADA,17.23294,82.47383
+GP199860,Gollamusalayyapeta,panchayat,Thondangi,Kakinada,Tuni,KAKINADA,17.22154,82.49669
+GP199861,Gopalapatnam,panchayat,Thondangi,Kakinada,Tuni,KAKINADA,17.27644,82.42155
+GP199863,Kommanapalle,panchayat,Thondangi,Kakinada,Tuni,KAKINADA,17.22087,82.40563
+GP199865,Krishanpuram,panchayat,Thondangi,Kakinada,Tuni,KAKINADA,17.24739,82.49278
+GP199866,P.Agraharam,panchayat,Thondangi,Kakinada,Tuni,KAKINADA,17.26774,82.44195
+GP199867,P.E.Chinnayapalem,panchayat,Thondangi,Kakinada,Tuni,KAKINADA,17.24786,82.39142
+GP199868,Pydikonda,panchayat,Thondangi,Kakinada,Tuni,KAKINADA,17.27679,82.5075
+GP199869,Ravikampadu,panchayat,Thondangi,Kakinada,Tuni,KAKINADA,17.22437,82.37839
+GP199871,Srungavruksham,panchayat,Thondangi,Kakinada,Tuni,KAKINADA,17.23873,82.44345
+GP199876,Chamavaram,panchayat,Tuni,Kakinada,Tuni,KAKINADA,17.32697,82.51466
+GP199877,Chepuru,panchayat,Tuni,Kakinada,Tuni,KAKINADA,17.32292,82.49579
+GP199878,D.Polavaram,panchayat,Tuni,Kakinada,Tuni,KAKINADA,17.44376,82.53816
+GP199879,Dondavaka,panchayat,Tuni,Kakinada,Tuni,KAKINADA,17.4177,82.55565
+GP199881,K.O.Mallavaram,panchayat,Tuni,Kakinada,Tuni,KAKINADA,17.47327,82.57835
+GP199882,Kolimeru,panchayat,Tuni,Kakinada,Tuni,KAKINADA,17.41259,82.52139
+GP199883,Kothuru,panchayat,Tuni,Kakinada,Tuni,KAKINADA,17.35727,82.4979
+GP199884,Kummarilova,panchayat,Tuni,Kakinada,Tuni,KAKINADA,17.38286,82.53357
+GP199885,N.N.Patnam,panchayat,Tuni,Kakinada,Tuni,KAKINADA,17.38482,82.50567
+GP199886,N.Suravaram,panchayat,Tuni,Kakinada,Tuni,KAKINADA,17.42468,82.49026
+GP199887,Rapaka,panchayat,Tuni,Kakinada,Tuni,KAKINADA,17.45886,82.58487
+GP199888,Rekhavanipalem,panchayat,Tuni,Kakinada,Tuni,KAKINADA,17.38998,82.5361
+GP199889,S.Annavaram,panchayat,Tuni,Kakinada,Tuni,KAKINADA,17.3429,82.5414
+GP199890,Talluru,panchayat,Tuni,Kakinada,Tuni,KAKINADA,17.36438,82.52133
+GP199891,Tetagunta,panchayat,Tuni,Kakinada,Tuni,KAKINADA,17.31949,82.45434
+GP199929,Bhadravaram,panchayat,Yeleswaram,Kakinada,Prathipadu,KAKINADA,17.2747,82.14129
+GP199930,C.Rayavaram,panchayat,Yeleswaram,Kakinada,Prathipadu,KAKINADA,17.29626,82.10391
+GP199931,East Lakshmipuram,panchayat,Yeleswaram,Kakinada,Prathipadu,KAKINADA,17.32464,82.12701
+GP199932,Jeddangi Annavaram,panchayat,Yeleswaram,Kakinada,Prathipadu,KAKINADA,17.36855,82.09292
+GP199933,Lingamparthi,panchayat,Yeleswaram,Kakinada,Prathipadu,KAKINADA,17.29142,82.13523
+GP199934,Marriveedu,panchayat,Yeleswaram,Kakinada,Prathipadu,KAKINADA,17.36997,82.06291
+GP199935,Peddanapalle,panchayat,Yeleswaram,Kakinada,Prathipadu,KAKINADA,17.22012,82.14283
+GP199936,Peravaram,panchayat,Yeleswaram,Kakinada,Prathipadu,KAKINADA,17.26524,82.136
+GP199937,Ramanayya Peta,panchayat,Yeleswaram,Kakinada,Prathipadu,KAKINADA,17.3206,82.09115
+GP199938,Siripuram,panchayat,Yeleswaram,Kakinada,Prathipadu,KAKINADA,17.24749,82.15096
+GP199939,Thirumali,panchayat,Yeleswaram,Kakinada,Prathipadu,KAKINADA,17.2533,82.11248
+GP199940,Yerravaram,panchayat,Yeleswaram,Kakinada,Prathipadu,KAKINADA,17.22976,82.13015
+GP257931,Gudivada,panchayat,Peddapuram,Kakinada,Peddapuram,KAKINADA,17.12806,82.14881
+GP296661,H.Kothuru,panchayat,Tuni,Kakinada,Tuni,KAKINADA,17.28977,82.48955
+GP296664,Agraharam,panchayat,Tuni,Kakinada,Tuni,KAKINADA,17.31479,82.52371
+GP296665,Seetayyammapeta,panchayat,Sankhavaram,Kakinada,Tuni,KAKINADA,17.25153,82.35082
+GP296666,Atchampeta,panchayat,Sankhavaram,Kakinada,Prathipadu,KAKINADA,17.30897,82.33023
+GP296667,Bhapa Bhupalapatnam,panchayat,Rowthulapudi,Kakinada,Tuni,KAKINADA,17.38751,82.4114
+GP296668,Uppampalem,panchayat,Rowthulapudi,Kakinada,Tuni,KAKINADA,17.39392,82.33565
+GP296669,Dhara Jagannadhapuram,panchayat,Sankhavaram,Kakinada,Tuni,KAKINADA,17.35848,82.45168
+GP296670,Mallampeta,panchayat,Rowthulapudi,Kakinada,Tuni,KAKINADA,17.40917,82.33697
+GP296671,T.Rayavaram,panchayat,Prathipadu,Kakinada,Prathipadu,KAKINADA,17.27321,82.18708
+GP296672,Pandavulapalem,panchayat,Prathipadu,Kakinada,Prathipadu,KAKINADA,17.32386,82.26126
+GP296673,Rowthulapalem,panchayat,Prathipadu,Kakinada,Prathipadu,KAKINADA,17.30269,82.2146
+GP296674,Appalarajupeta,panchayat,Kotananduru,Kakinada,Tuni,KAKINADA,17.50659,82.54966
+GP296675,M.Chamavaram,panchayat,Sankhavaram,Kakinada,Prathipadu,KAKINADA,17.33523,82.34615
+GP296678,Addaripeta,panchayat,Thondangi,Kakinada,Tuni,KAKINADA,17.25754,82.5212
+GP296680,Koduru,panchayat,Sankhavaram,Kakinada,Prathipadu,KAKINADA,17.35771,82.41688
+MD5289,Dhone,outside_mandal,Dhone,Nandyal,,,15.37489,77.83852
+MD5197,Sullurpeta,outside_mandal,Sullurpeta,Tirupati,,,13.69362,80.11007
+MD4825,Gajapathinagaram,outside_mandal,Gajapathinagaram,Vizianagaram,,,18.29934,83.34894
+MD4869,Gajuwaka,outside_mandal,Gajuwaka,Visakhapatanam,,,17.68178,83.18042
+MD4814,Seethanagaram,outside_mandal,Seethanagaram,Parvathipuram Manyam,,,18.66286,83.39535
+MD5153,Seetharamapuram,outside_mandal,Seetharamapuram,Spsr Nellore,,,14.96009,79.16795
+MD5287,Gospadu,outside_mandal,Gospadu,Nandyal,,,15.34799,78.42872
+MD5205,Brahmamgarimattam,outside_mandal,Brahmamgarimattam,Y.S.R.,,,14.82349,78.91094
+MD5320,Brahmasamudram,outside_mandal,Brahmasamudram,Anantapur,,,14.56126,76.96622
+MD4840,Bhogapuram,outside_mandal,Bhogapuram,Vizianagaram,,,17.99451,83.50287
+MD5209,B.Kodur,outside_mandal,B.Kodur,Y.S.R.,,,14.85416,79.00484
+MD5366,Chilamathur,outside_mandal,Chilamathur,Sri Sathya Sai,,,13.83682,77.70442
+MD5102,Donakonda,outside_mandal,Donakonda,Prakasam,,,15.81414,79.42373
+MD5119,Konakanamitla,outside_mandal,Konakanamitla,Prakasam,,,15.61777,79.45003
+MD5339,Mudigubba,outside_mandal,Mudigubba,Sri Sathya Sai,,,14.36718,78.00965
+MD4891,Rowthulapudi,mandal,Rowthulapudi,Kakinada,Tuni,KAKINADA,17.43863,82.36036
+MD5002,Musunuru,outside_mandal,Musunuru,Eluru,,,16.84466,80.94447
+MD5164,Atmakur,outside_mandal,Atmakur,Spsr Nellore,,,14.6692,79.57441
+MD5317,Uravakonda,outside_mandal,Uravakonda,Anantapur,,,14.87247,77.26181
+MD5035,Challapalle,outside_mandal,Challapalle,Krishna,,,16.12642,80.92005
+MD4871,Anakapalle,outside_mandal,Anakapalle,Anakapalli,,,17.71832,82.99619
+MD4863,Anandapuram,outside_mandal,Anandapuram,Visakhapatanam,,,17.88278,83.31035
+MD5226,Chennur,outside_mandal,Chennur,Y.S.R.,,,14.55414,78.81694
+MD4806,Etcherla,outside_mandal,Etcherla,Srikakulam,,,18.2434,83.86439
+MD5097,Yerragondapalem,outside_mandal,Yerragondapalem,Prakasam,,,15.99898,79.29109
+MD4848,G.Madugula,outside_mandal,G.Madugula,Alluri Sitharama Raju,,,18.00546,82.53686
+MD5426,Gudupalle,outside_mandal,Gudupalle,Chittoor,,,12.77682,78.30279
+MD5021,Gudivada,outside_mandal,Gudivada,Krishna,,,16.43631,81.00978
+MD5112,Addanki,outside_mandal,Addanki,Bapatla,,,15.80838,79.96793
+MD4887,Addateegala,outside_mandal,Addateegala,Alluri Sitharama Raju,,,17.48951,82.04471
+MD5271,Adoni,outside_mandal,Adoni,Kurnool,,,15.65479,77.26739
+MD4861,Sabbavaram,outside_mandal,Sabbavaram,Anakapalli,,,17.79449,83.09684
+MD5337,Bathalapalle,outside_mandal,Bathalapalle,Sri Sathya Sai,,,14.48758,77.79485
+MD5236,Chinnamandem,outside_mandal,Chinnamandem,Annamayya,,,13.94429,78.65735
+MD5231,Chinthakommadinne,outside_mandal,Chinthakommadinne,Y.S.R.,,,14.39896,78.8123
+MD5213,Chapad,outside_mandal,Chapad,Y.S.R.,,,14.7095,78.66156
+MD5001,Chatrai,outside_mandal,Chatrai,Eluru,,,16.98459,80.88164
+MD5199,Kondapuram,outside_mandal,Kondapuram,Y.S.R.,,,14.80732,78.16015
+MD5238,T Sundupalle,outside_mandal,T Sundupalle,Annamayya,,,13.97486,78.94464
+MD4878,Atchutapuram,outside_mandal,Atchutapuram,Anakapalli,,,17.56235,83.00264
+MD4981,Achanta,outside_mandal,Achanta,West Godavari,,,16.58435,81.81926
+MD5050,Atchampet,outside_mandal,Atchampet,Palnadu,,,16.68331,80.12313
+MD4933,Ainavilli,outside_mandal,Ainavilli,Konaseema,,,16.66414,82.03117
+MD4975,Akividu,outside_mandal,Akividu,West Godavari,,,16.59686,81.38521
+MD4925,Alamuru,outside_mandal,Alamuru,Konaseema,,,16.81651,81.87962
+MD5298,Allagadda,outside_mandal,Allagadda,Nandyal,,,15.16338,78.50761
+MD5354,Agali,outside_mandal,Agali,Sri Sathya Sai,,,13.81077,77.04098
+MD5005,Agiripalle,outside_mandal,Agiripalle,Eluru,,,16.69268,80.7899
+MD5227,Atlur,outside_mandal,Atlur,Y.S.R.,,,14.56309,79.06545
+MD5265,Atmakur,outside_mandal,Atmakur,Nandyal,,,15.91435,78.7071
+MD5052,Amaravathi,outside_mandal,Amaravathi,Palnadu,,,16.53632,80.38101
+MD4935,Ambajipeta,outside_mandal,Ambajipeta,Konaseema,,,16.57799,82.01716
+MD4917,Anaparthy,outside_mandal,Anaparthy,East Godavari,,,16.90003,81.97446
+MD4919,Atreyapuram,outside_mandal,Atreyapuram,Konaseema,,,16.84485,81.77945
+MD4973,Attili,outside_mandal,Attili,West Godavari,,,16.6716,81.60123
+MD5008,Chandarlapadu,outside_mandal,Chandarlapadu,Ntr,,,16.70055,80.21315
+MD5384,Chandragiri,outside_mandal,Chandragiri,Tirupati,,,13.52259,79.22653
+MD4771,Bhamini,outside_mandal,Bhamini,Parvathipuram Manyam,,,18.90155,83.80825
+MD5186,Dakkili,outside_mandal,Dakkili,Tirupati,,,14.09139,79.5812
+MD4811,Garugubilli,outside_mandal,Garugubilli,Parvathipuram Manyam,,,18.73794,83.49072
+MD5140,Kotha Patnam,outside_mandal,Kotha Patnam,Prakasam,,,15.42922,80.12646
+MD4927,Kothapeta,outside_mandal,Kothapeta,Konaseema,,,16.69619,81.91019
+MD5225,Vallur,outside_mandal,Vallur,Y.S.R.,,,14.56133,78.71171
+MD4785,Vangara,outside_mandal,Vangara,Vizianagaram,,,18.61881,83.5915
+MD5185,Sydapuram,outside_mandal,Sydapuram,Spsr Nellore,,,14.21588,79.69177
+MD4770,Seethampeta,outside_mandal,Seethampeta,Parvathipuram Manyam,,,18.68049,83.78568
+MD6538,Srisailam,outside_mandal,Srisailam,Nandyal,,,16.08967,78.86584
+MD4831,Srungavarapukota,outside_mandal,Srungavarapukota,Vizianagaram,,,18.12311,83.17913
+MD4940,Allavaram,outside_mandal,Allavaram,Konaseema,,,16.4693,82.00646
+MD5167,Allur,outside_mandal,Allur,Spsr Nellore,,,14.69323,80.0673
+MD5274,Alur,outside_mandal,Alur,Kurnool,,,15.42691,77.25751
+MD5361,Amadagur,outside_mandal,Amadagur,Sri Sathya Sai,,,13.94731,78.05904
+MD4941,Amalapuram,outside_mandal,Amalapuram,Konaseema,,,16.57862,81.97426
+MD5351,Amarapuram,outside_mandal,Amarapuram,Sri Sathya Sai,,,14.09085,76.99327
+MD5086,Amruthalur,outside_mandal,Amruthalur,Bapatla,,,16.11959,80.65174
+MD4798,Amadalavalasa,outside_mandal,Amadalavalasa,Srikakulam,,,18.39993,83.85977
+MD4845,Ananthagiri,outside_mandal,Ananthagiri,Alluri Sitharama Raju,,,18.17285,82.99739
+MD5330,Anantapur,outside_mandal,Anantapur,Anantapur,,,14.65347,77.55581
+MD5173,Ananthasagaram,outside_mandal,Ananthasagaram,Spsr Nellore,,,14.57723,79.39164
+MD5165,Anumasamudrampeta,outside_mandal,Anumasamudrampeta,Spsr Nellore,,,14.71554,79.6846
+MD4844,Araku Valley,outside_mandal,Araku Valley,Alluri Sitharama Raju,,,18.29361,82.90626
+MD5116,Ardhaveedu,outside_mandal,Ardhaveedu,Prakasam,,,15.67092,78.93355
+MD5089,Bhattiprolu,outside_mandal,Bhattiprolu,Bapatla,,,16.082,80.78098
+MD4963,Bhimadole,outside_mandal,Bhimadole,Eluru,,,16.75472,81.29176
+MD4816,Bobbili,outside_mandal,Bobbili,Vizianagaram,,,18.57329,83.36504
+MD5431,Gudipala,outside_mandal,Gudipala,Chittoor,,,13.08728,79.14044
+MD4872,Chodavaram,outside_mandal,Chodavaram,Anakapalli,,,17.81672,82.97167
+MD5042,Durgi,outside_mandal,Durgi,Palnadu,,,16.3283,79.50389
+MD5162,Duttalur,outside_mandal,Duttalur,Spsr Nellore,,,14.856,79.41839
+MD5267,Midthur,outside_mandal,Midthur,Nandyal,,,15.74722,78.29862
+MD4839,Denkada,outside_mandal,Denkada,Vizianagaram,,,18.0443,83.44479
+MD5276,Devanakonda,outside_mandal,Devanakonda,Kurnool,,,15.54787,77.61984
+MD5411,Irala,outside_mandal,Irala,Chittoor,,,13.38376,78.97622
+MD4856,Ravikamatham,outside_mandal,Ravikamatham,Anakapalli,,,17.76216,82.74924
+MD4826,Garividi,outside_mandal,Garividi,Vizianagaram,,,18.29878,83.52915
+MD5133,Giddalur,outside_mandal,Giddalur,Prakasam,,,15.40638,78.86181
+MD5210,Badvel,outside_mandal,Badvel,Y.S.R.,,,14.71437,79.04072
+MD5423,Baireddipalle,outside_mandal,Baireddipalle,Chittoor,,,13.09263,78.60662
+MD5342,Gandlapenta,outside_mandal,Gandlapenta,Sri Sathya Sai,,,14.09499,78.28565
+MD5288,Banaganapalle,outside_mandal,Banaganapalle,Nandyal,,,15.35142,78.19962
+MD5429,Bangarupalem,outside_mandal,Bangarupalem,Chittoor,,,13.19093,78.91287
+MD4879,Yelamanchili,outside_mandal,Yelamanchili,Anakapalli,,,17.53335,82.81843
+MD4989,Yelamanchili,outside_mandal,Yelamanchili,West Godavari,,,16.47965,81.77247
+MD5216,Muddanur,outside_mandal,Muddanur,Y.S.R.,,,14.66546,78.36164
+MD5275,Aspari,outside_mandal,Aspari,Kurnool,,,15.52499,77.39581
+MD4998,A.Konduru,outside_mandal,A.Konduru,Ntr,,,16.96257,80.65995
+MD5322,Atmakur,outside_mandal,Atmakur,Anantapur,,,14.61043,77.42853
+MD5037,Avanigadda,outside_mandal,Avanigadda,Krishna,,,16.01105,80.92763
+MD4820,Badangi,outside_mandal,Badangi,Vizianagaram,,,18.49356,83.40363
+MD5004,Bapulapadu,outside_mandal,Bapulapadu,Krishna,,,16.62199,80.92905
+MD5056,Tadikonda,outside_mandal,Tadikonda,Guntur,,,16.42059,80.42225
+MD4897,Gokavaram,outside_mandal,Gokavaram,East Godavari,,,17.25397,81.88518
+MD5188,Balayapalle,outside_mandal,Balayapalle,Tirupati,,,13.9858,79.69155
+MD5105,Ballikurava,outside_mandal,Ballikurava,Bapatla,,,16.00125,80.00738
+MD5283,Bandi Atmakur,outside_mandal,Bandi Atmakur,Nandyal,,,15.53651,78.64686
+MD5019,Bantumilli,outside_mandal,Bantumilli,Krishna,,,16.37344,81.25106
+MD5093,Bapatla,outside_mandal,Bapatla,Bapatla,,,15.90566,80.45338
+MD5256,C.Belagal,outside_mandal,C.Belagal,Kurnool,,,15.81395,77.69365
+MD5049,Bellamkonda,outside_mandal,Bellamkonda,Palnadu,,,16.63459,80.0151
+MD5318,Beluguppa,outside_mandal,Beluguppa,Anantapur,,,14.67466,77.1769
+MD5131,Bestawaripeta,outside_mandal,Bestawaripeta,Prakasam,,,15.387,79.1208
+MD5279,Bethamcherla,outside_mandal,Bethamcherla,Nandyal,,,15.46518,78.1052
+MD4730,Bhadrachalam,outside_mandal,Bhadrachalam,Alluri Sitharama Raju,,,17.68878,80.99788
+MD4984,Bhimavaram,outside_mandal,Bhimavaram,West Godavari,,,16.48178,81.53324
+MD4865,Bheemunipatnam,outside_mandal,Bheemunipatnam,Visakhapatanam,,,17.91192,83.43615
+MD4916,Biccavolu,outside_mandal,Biccavolu,East Godavari,,,16.95092,82.02391
+MD5391,B.Kothakota,outside_mandal,B.Kothakota,Annamayya,,,13.66853,78.32529
+MD5159,Bogole,outside_mandal,Bogole,Spsr Nellore,,,14.78247,80.0108
+MD5061,Bollapalle,outside_mandal,Bollapalle,Palnadu,,,16.22576,79.65344
+MD5307,Bommanahal,outside_mandal,Bommanahal,Anantapur,,,14.95078,77.02824
+MD4829,Bondapalle,outside_mandal,Bondapalle,Vizianagaram,,,18.21627,83.35608
+MD4873,Butchayyapeta,outside_mandal,Butchayyapeta,Anakapalli,,,17.77379,82.86564
+MD5170,Buchireddipalem,outside_mandal,Buchireddipalem,Spsr Nellore,,,14.5469,79.89358
+MD5345,Bukkapatnam,outside_mandal,Bukkapatnam,Sri Sathya Sai,,,14.2575,77.91962
+MD4794,Burja,outside_mandal,Burja,Srikakulam,,,18.52218,83.83554
+MD5380,Buchinaidu Kandriga,outside_mandal,Buchinaidu Kandriga,Tirupati,,,13.68724,79.87366
+MD4948,Buttayagudem,outside_mandal,Buttayagudem,Eluru,,,17.26839,81.39194
+MD5363,Somandepalle,outside_mandal,Somandepalle,Sri Sathya Sai,,,13.9713,77.56937
+MD4780,Sompeta,outside_mandal,Sompeta,Srikakulam,,,18.9165,84.5566
+MD5316,Vajrakarur,outside_mandal,Vajrakarur,Anantapur,,,15.00568,77.34789
+MD4781,Vajrapukothuru,outside_mandal,Vajrapukothuru,Srikakulam,,,18.69029,84.41631
+MD5148,Kandukur,outside_mandal,Kandukur,Spsr Nellore,,,15.2231,79.90687
+MD4943,Katrenikona,outside_mandal,Katrenikona,Konaseema,,,16.56896,82.20248
+MD5359,Nallacheruvu,outside_mandal,Nallacheruvu,Sri Sathya Sai,,,14.00929,78.16889
+MD4956,Nallajerla,outside_mandal,Nallajerla,East Godavari,,,16.95682,81.39949
+MD5295,Owk,outside_mandal,Owk,Nandyal,,,15.20714,78.07831
+MD4818,Pachipenta,outside_mandal,Pachipenta,Parvathipuram Manyam,,,18.45227,83.10671
+MD5303,Chagalamarri,outside_mandal,Chagalamarri,Nandyal,,,15.00142,78.61588
+MD4959,Chagallu,outside_mandal,Chagallu,East Godavari,,,16.96768,81.63819
+MD5145,Chandra Sekhara Puram,outside_mandal,Chandra Sekhara Puram,Prakasam,,,15.17487,79.21973
+MD5079,Chebrolu,outside_mandal,Chebrolu,Guntur,,,16.22236,80.52043
+MD5172,Chejerla,outside_mandal,Chejerla,Spsr Nellore,,,14.48309,79.6041
+MD5234,Chakrayapet,outside_mandal,Chakrayapet,Y.S.R.,,,14.23502,78.51298
+MD5401,Pichatur,outside_mandal,Pichatur,Tirupati,,,13.37699,79.75457
+MD5347,Chennekothapalle,outside_mandal,Chennekothapalle,Sri Sathya Sai,,,14.28072,77.70062
+MD4858,Cheedikada,outside_mandal,Cheedikada,Anakapalli,,,17.93428,82.89261
+MD5070,Chilakaluripet H/O.Purushotha*,outside_mandal,Chilakaluripet H/O.Purushotha*,Palnadu,,,16.09327,80.15507
+MD5190,Chillakur,outside_mandal,Chillakur,Tirupati,,,14.14777,80.01777
+MD5128,Chimakurthi,outside_mandal,Chimakurthi,Prakasam,,,15.58543,79.84864
+MD5125,Chinaganjam,outside_mandal,Chinaganjam,Bapatla,,,15.69302,80.23988
+MD5385,Chinnagottigallu,outside_mandal,Chinnagottigallu,Tirupati,,,13.66264,79.14839
+MD5090,Cherukupalle H/O Arumbaka,outside_mandal,Cherukupalle H/O Arumbaka,Bapatla,,,16.05432,80.69592
+MD5076,Duggirala,outside_mandal,Duggirala,Guntur,,,16.3455,80.62627
+MD5203,Duvvur,outside_mandal,Duvvur,Y.S.R.,,,14.86468,78.66689
+MD4955,Dwarakatirumala,outside_mandal,Dwarakatirumala,Eluru,,,16.93841,81.25269
+MD4976,Undi,outside_mandal,Undi,West Godavari,,,16.61005,81.46366
+MD4970,Undrajavaram,outside_mandal,Undrajavaram,East Godavari,,,16.81186,81.68161
+MD5262,Jupadu Bungalow,outside_mandal,Jupadu Bungalow,Nandyal,,,15.85094,78.35914
+MD4944,Chintalapudi,outside_mandal,Chintalapudi,Eluru,,,17.09721,80.96391
+MD4849,Chintapalle,outside_mandal,Chintapalle,Alluri Sitharama Raju,,,17.91717,82.37835
+MD4732,Chintur,outside_mandal,Chintur,Alluri Sitharama Raju,,,17.75753,81.36767
+MD5291,Chippagiri,outside_mandal,Chippagiri,Kurnool,,,15.23463,77.31819
+MD4827,Cheepurupalle,outside_mandal,Cheepurupalle,Vizianagaram,,,18.2688,83.62801
+MD5123,Chirala,outside_mandal,Chirala,Bapatla,,,15.86363,80.38118
+MD5193,Chittamur,outside_mandal,Chittamur,Tirupati,,,13.91317,80.04369
+MD5421,Chittoor,outside_mandal,Chittoor,Chittoor,,,13.16027,79.15307
+MD5245,Chitvel,outside_mandal,Chitvel,Annamayya,,,14.0496,79.39925
+MD5413,Chowdepalle,outside_mandal,Chowdepalle,Chittoor,,,13.44693,78.66437
+MD5085,Tsundur,outside_mandal,Tsundur,Bapatla,,,16.16874,80.60081
+MD5230,Kadapa,outside_mandal,Kadapa,Y.S.R.,,,14.47089,78.8309
+MD5045,Dachepalle,outside_mandal,Dachepalle,Palnadu,,,16.61125,79.75161
+MD5166,Dagadarthi,outside_mandal,Dagadarthi,Spsr Nellore,,,14.67479,79.91928
+MD5114,Darsi,outside_mandal,Darsi,Prakasam,,,15.73404,79.70527
+MD4823,Dattirajeru,outside_mandal,Dattirajeru,Vizianagaram,,,18.39146,83.38364
+MD4967,Denduluru,outside_mandal,Denduluru,Eluru,,,16.77986,81.16916
+MD4859,Devarapalle,outside_mandal,Devarapalle,Anakapalli,,,17.98373,82.93465
+MD4957,Devarapalle,outside_mandal,Devarapalle,East Godavari,,,17.02314,81.5501
+MD4996,Gampalagudem,outside_mandal,Gampalagudem,Ntr,,,17.00544,80.46261
+MD5349,Roddam,outside_mandal,Roddam,Sri Sathya Sai,,,14.0728,77.46248
+MD5297,Rudravaram,outside_mandal,Rudravaram,Nandyal,,,15.27498,78.63043
+MD5204,S.Mydukur,outside_mandal,S.Mydukur,Y.S.R.,,,14.85896,78.77154
+MD4898,Jaggampeta,mandal,Jaggampeta,Kakinada,Jaggampeta,KAKINADA,17.20333,82.02993
+MD4875,Makavarapalem,outside_mandal,Makavarapalem,Anakapalli,,,17.63585,82.71882
+MD4813,Makkuva,outside_mandal,Makkuva,Parvathipuram Manyam,,,18.69524,83.25466
+MD5378,Srikalahasti,outside_mandal,Srikalahasti,Tirupati,,,13.78961,79.64494
+MD5419,Srirangarajapuram,outside_mandal,Srirangarajapuram,Chittoor,,,13.28126,79.32301
+MD4731,Kunavaram,outside_mandal,Kunavaram,Alluri Sitharama Raju,,,17.65454,81.24797
+MD4774,Meliaputti,outside_mandal,Meliaputti,Srikakulam,,,18.7387,84.18849
+MD4902,Gollaprolu,mandal,Gollaprolu,Kakinada,Pithapuram,KAKINADA,17.1895,82.31005
+MD4968,Nidamarru,outside_mandal,Nidamarru,Eluru,,,16.70707,81.40508
+MD5404,Nindra,outside_mandal,Nindra,Chittoor,,,13.38058,79.6979
+MD5094,Nizampatnam,outside_mandal,Nizampatnam,Bapatla,,,15.93518,80.73771
+MD5063,Nuzendla,outside_mandal,Nuzendla,Palnadu,,,15.92722,79.7006
+MD5003,Nuzvid,outside_mandal,Nuzvid,Eluru,,,16.77638,80.83878
+MD5358,Obuladevaracheruvu,outside_mandal,Obuladevaracheruvu,Sri Sathya Sai,,,14.00889,77.98582
+MD5248,Obulavaripalle,outside_mandal,Obulavaripalle,Annamayya,,,14.03467,79.29634
+MD5189,Ojili,outside_mandal,Ojili,Tirupati,,,13.97719,79.80463
+MD5139,Ongole,outside_mandal,Ongole,Prakasam,,,15.50527,80.06031
+MD4847,Paderu,outside_mandal,Paderu,Alluri Sitharama Raju,,,18.04026,82.74605
+MD4910,Samalkota,mandal,Samalkota,Kakinada,Peddapuram,KAKINADA,17.02625,82.17844
+MD4779,Kaviti,outside_mandal,Kaviti,Srikakulam,,,19.00067,84.66998
+MD4885,Devipatnam,outside_mandal,Devipatnam,Alluri Sitharama Raju,,,17.35934,81.67858
+MD5336,Dharmavaram,outside_mandal,Dharmavaram,Sri Sathya Sai,,,14.41957,77.71996
+MD5196,Doravarisatram,outside_mandal,Doravarisatram,Tirupati,,,13.79906,79.99717
+MD5100,Dornala,outside_mandal,Dornala,Prakasam,,,15.94645,79.02269
+MD5299,Dornipadu,outside_mandal,Dornipadu,Nandyal,,,15.21921,78.43697
+MD4893,Yeleswaram,mandal,Yeleswaram,Kakinada,Prathipadu,KAKINADA,17.30408,82.09964
+MD4904,Gandepalle,mandal,Gandepalle,Kakinada,Jaggampeta,KAKINADA,17.14364,81.98064
+MD4926,Ravulapalem,outside_mandal,Ravulapalem,Konaseema,,,16.75469,81.82975
+MD5239,Rayachoti,outside_mandal,Rayachoti,Annamayya,,,14.06274,78.71508
+MD4949,Polavaram,outside_mandal,Polavaram,Eluru,,,17.32355,81.57927
+MD4803,Ponduru,outside_mandal,Ponduru,Srikakulam,,,18.33599,83.78794
+MD4905,Korukonda,outside_mandal,Korukonda,East Godavari,,,17.15806,81.83416
+MD4772,Kothuru,outside_mandal,Kothuru,Srikakulam,,,18.74805,83.92998
+MD4843,Dumbriguda,outside_mandal,Dumbriguda,Alluri Sitharama Raju,,,18.32192,82.78962
+MD5071,Edlapadu,outside_mandal,Edlapadu,Palnadu,,,16.20072,80.23847
+MD4966,Eluru,outside_mandal,Eluru,Eluru,,,16.67525,81.17015
+MD5254,Yemmiganur,outside_mandal,Yemmiganur,Kurnool,,,15.74506,77.51096
+MD5377,Yerpedu,outside_mandal,Yerpedu,Tirupati,,,13.70485,79.58498
+MD5006,G.Konduru,outside_mandal,G.Konduru,Ntr,,,16.69586,80.59326
+MD5281,Gadivemula,outside_mandal,Gadivemula,Nandyal,,,15.64237,78.38336
+MD5235,Galiveedu,outside_mandal,Galiveedu,Annamayya,,,14.06194,78.52958
+MD4974,Ganapavaram,outside_mandal,Ganapavaram,Eluru,,,16.70913,81.52684
+MD5420,Gangadhara Nellore,outside_mandal,Gangadhara Nellore,Chittoor,,,13.22816,79.2257
+MD5417,Gangavaram,outside_mandal,Gangavaram,Chittoor,,,13.23564,78.75265
+MD4894,Gangavaram,outside_mandal,Gangavaram,Alluri Sitharama Raju,,,17.41375,81.92798
+MD4797,Ganguvarisigadam,outside_mandal,Ganguvarisigadam,Srikakulam,,,18.37644,83.68634
+MD4822,Merakamudidam,outside_mandal,Merakamudidam,Vizianagaram,,,18.39015,83.48701
+MD4986,Mogalthur,outside_mandal,Mogalthur,West Godavari,,,16.39858,81.5717
+MD5036,Mopidevi,outside_mandal,Mopidevi,Krishna,,,16.07481,80.93891
+MD5032,Movva,outside_mandal,Movva,Krishna,,,16.2418,80.96809
+MD5020,Mudinepalle,outside_mandal,Mudinepalle,Eluru,,,16.43837,81.17524
+MD5367,Mulakalacheruvu,outside_mandal,Mulakalacheruvu,Annamayya,,,13.81513,78.29158
+MD5305,Rayadurg,outside_mandal,Rayadurg,Anantapur,,,14.71766,76.88775
+MD4921,Rayavaram,outside_mandal,Rayavaram,Konaseema,,,16.8434,81.98914
+MD4937,Razole,outside_mandal,Razole,Konaseema,,,16.46361,81.8513
+MD4999,Reddigudem,outside_mandal,Reddigudem,Ntr,,,16.87922,80.72656
+MD4786,Regidi Amadalavalasa,outside_mandal,Regidi Amadalavalasa,Vizianagaram,,,18.52829,83.71251
+MD5376,Renigunta,outside_mandal,Renigunta,Tirupati,,,13.67888,79.53459
+MD5043,Rentachintala,outside_mandal,Rentachintala,Palnadu,,,16.54975,79.49877
+MD5096,Repalle,outside_mandal,Repalle,Bapatla,,,15.89434,80.86515
+MD5353,Rolla,outside_mandal,Rolla,Sri Sathya Sai,,,13.84608,77.0998
+MD4855,Rolugunta,outside_mandal,Rolugunta,Anakapalli,,,17.72455,82.65059
+MD4846,Hukumpeta,outside_mandal,Hukumpeta,Alluri Sitharama Raju,,,18.12608,82.66275
+MD5065,Ipur,outside_mandal,Ipur,Palnadu,,,16.19559,79.78485
+MD4979,Iragavaram,outside_mandal,Iragavaram,West Godavari,,,16.68366,81.71954
+MD4860,K.Kotapadu,outside_mandal,K.Kotapadu,Anakapalli,,,17.89558,83.06425
+MD5400,Narayanavanam,outside_mandal,Narayanavanam,Tirupati,,,13.46291,79.62676
+MD5143,Ponnaluru,outside_mandal,Ponnaluru,Prakasam,,,15.28624,79.76457
+MD5084,Ponnur,outside_mandal,Ponnur,Guntur,,,16.07982,80.53653
+MD5410,Puthalapattu,outside_mandal,Puthalapattu,Chittoor,,,13.34996,79.09712
+MD5326,Putlur,outside_mandal,Putlur,Anantapur,,,14.7526,77.93966
+MD5373,Rompicherla,outside_mandal,Rompicherla,Chittoor,,,13.69987,79.03088
+MD5066,Rompicherla,outside_mandal,Rompicherla,Palnadu,,,16.2373,79.91664
+MD5394,Sodam,outside_mandal,Sodam,Chittoor,,,13.56514,78.91797
+MD5412,Somala,outside_mandal,Somala,Chittoor,,,13.44961,78.84705
+MD5206,Sri Avadhutha Kasinayana,outside_mandal,Sri Avadhutha Kasinayana,Y.S.R.,,,14.98515,78.86848
+MD4802,Srikakulam,outside_mandal,Srikakulam,Srikakulam,,,18.32161,83.91833
+MD5198,Tada,outside_mandal,Tada,Tirupati,,,13.58218,80.13579
+MD5054,Tadepalle,outside_mandal,Tadepalle,Guntur,,,16.47085,80.61822
+MD4961,Tadepalligudem,outside_mandal,Tadepalligudem,West Godavari,,,16.87994,81.5448
+MD5053,Thullur,outside_mandal,Thullur,Guntur,,,16.51891,80.49454
+MD4890,Tuni,mandal,Tuni,Kakinada,Tuni,KAKINADA,17.37603,82.51409
+MD5154,Udayagiri,outside_mandal,Udayagiri,Spsr Nellore,,,14.93848,79.31099
+MD5152,Ulavapadu,outside_mandal,Ulavapadu,Spsr Nellore,,,15.12927,79.9914
+MD4830,Gantyada,outside_mandal,Gantyada,Vizianagaram,,,18.14999,83.25579
+MD4801,Gara,outside_mandal,Gara,Srikakulam,,,18.2923,84.01942
+MD5304,D.Hirehal,outside_mandal,D.Hirehal,Anantapur,,,14.93493,76.91361
+MD5272,Holagunda,outside_mandal,Holagunda,Kurnool,,,15.50207,77.10283
+MD5372,Kambhamvaripalle,outside_mandal,Kambhamvaripalle,Annamayya,,,13.80947,78.89854
+MD5136,Kanigiri,outside_mandal,Kanigiri,Prakasam,,,15.36616,79.51444
+MD5023,Kankipadu,outside_mandal,Kankipadu,Krishna,,,16.4541,80.77711
+MD5427,Kuppam,outside_mandal,Kuppam,Chittoor,,,12.73204,78.38101
+MD5389,Kurabalakota,outside_mandal,Kurabalakota,Annamayya,,,13.67039,78.4896
+MD5121,Tallur,outside_mandal,Tallur,Prakasam,,,15.69753,79.82952
+MD4857,Madugula,outside_mandal,Madugula,Anakapalli,,,17.88135,82.78255
+MD5013,Unguturu,outside_mandal,Unguturu,Krishna,,,16.52192,80.88251
+MD4962,Unguturu,outside_mandal,Unguturu,Eluru,,,16.82636,81.41704
+MD4942,Uppalaguptam,outside_mandal,Uppalaguptam,Konaseema,,,16.52342,82.08923
+MD5302,Uyyalawada,outside_mandal,Uyyalawada,Nandyal,,,15.07207,78.4008
+MD5399,Vadamalapeta,outside_mandal,Vadamalapeta,Tirupati,,,13.52835,79.50302
+MD5192,Vakadu,outside_mandal,Vakadu,Tirupati,,,13.93822,80.16995
+MD5012,Gannavaram,outside_mandal,Gannavaram,Krishna,,,16.58366,80.77026
+MD5324,Garladinne,outside_mandal,Garladinne,Anantapur,,,14.84899,77.54364
+MD5033,Ghantasala,outside_mandal,Ghantasala,Krishna,,,16.17193,80.92711
+MD4853,Golugonda,outside_mandal,Golugonda,Anakapalli,,,17.67091,82.46858
+MD5270,Gonegandla,outside_mandal,Gonegandla,Kurnool,,,15.70801,77.63349
+MD5211,Gopavaram,outside_mandal,Gopavaram,Y.S.R.,,,14.63084,79.1482
+MD5362,Gorantla,outside_mandal,Gorantla,Sri Sathya Sai,,,13.99375,77.77915
+MD5215,Jammalamadugu,outside_mandal,Jammalamadugu,Y.S.R.,,,14.82587,78.39993
+MD5122,Korisapadu,outside_mandal,Korisapadu,Bapatla,,,15.7293,80.06088
+MD5250,Mantralayam,outside_mandal,Mantralayam,Kurnool,,,15.87923,77.38413
+MD5183,Manubolu,outside_mandal,Manubolu,Spsr Nellore,,,14.24522,79.86922
+MD5163,Marripadu,outside_mandal,Marripadu,Spsr Nellore,,,14.71903,79.33241
+MD5129,Marripudi,outside_mandal,Marripudi,Prakasam,,,15.46936,79.69349
+MD4850,Gudem Kotha Veedhi,outside_mandal,Gudem Kotha Veedhi,Alluri Sitharama Raju,,,17.90486,82.14852
+MD5029,Gudlavalleru,outside_mandal,Gudlavalleru,Krishna,,,16.33845,81.05411
+MD5151,Gudluru,outside_mandal,Gudluru,Spsr Nellore,,,15.06076,79.92743
+MD5184,Gudur,outside_mandal,Gudur,Tirupati,,,14.14527,79.82253
+MD5031,Guduru,outside_mandal,Guduru,Krishna,,,16.22331,81.07448
+MD5257,Gudur,outside_mandal,Gudur,Kurnool,,,15.77823,77.81493
+MD4808,Gummalakshmipuram,outside_mandal,Gummalakshmipuram,Parvathipuram Manyam,,,19.03085,83.61944
+MD5319,Gummagatta,outside_mandal,Gummagatta,Anantapur,,,14.61252,76.84834
+MD5309,Guntakal,outside_mandal,Guntakal,Anantapur,,,15.11981,77.4536
+MD5074,Guntur,outside_mandal,Guntur,Guntur,,,16.30666,80.42103
+MD5044,Gurazala,outside_mandal,Gurazala,Palnadu,,,16.5647,79.63746
+MD4828,Gurla,outside_mandal,Gurla,Vizianagaram,,,18.24887,83.46445
+MD5370,Gurramkonda,outside_mandal,Gurramkonda,Annamayya,,,13.78148,78.60181
+MD5130,Hanumanthuni Padu,outside_mandal,Hanumanthuni Padu,Prakasam,,,15.4755,79.32389
+MD5364,Hindupur,outside_mandal,Hindupur,Sri Sathya Sai,,,13.80857,77.49409
+MD4783,Hiramandalam,outside_mandal,Hiramandalam,Srikakulam,,,18.67868,83.95164
+MD4931,I. Polavaram,outside_mandal,I. Polavaram,Konaseema,,,16.67593,82.23959
+MD5009,Ibrahimpatnam,outside_mandal,Ibrahimpatnam,Ntr,,,16.6546,80.49509
+MD4778,Ichchapuram,outside_mandal,Ichchapuram,Srikakulam,,,19.10416,84.672
+MD5179,Indukurpet,outside_mandal,Indukurpet,Spsr Nellore,,,14.51046,80.11399
+MD5110,Inkollu,outside_mandal,Inkollu,Bapatla,,,15.82736,80.18563
+MD4991,Jaggayyapeta,outside_mandal,Jaggayyapeta,Ntr,,,16.88198,80.07341
+MD5157,Jaladanki,outside_mandal,Jaladanki,Spsr Nellore,,,14.86621,79.87815
+MD4792,Jalumuru,outside_mandal,Jalumuru,Srikakulam,,,18.53438,84.03774
+MD4835,Jami,outside_mandal,Jami,Vizianagaram,,,18.04253,83.2745
+MD5111,Janakavarampanguluru,outside_mandal,Janakavarampanguluru,Bapatla,,,15.82899,80.09137
+MD4953,Jangareddigudem,outside_mandal,Jangareddigudem,Eluru,,,17.09533,81.31534
+MD4947,Jeelugu Milli,outside_mandal,Jeelugu Milli,Eluru,,,17.23648,81.2208
+MD4810,Jiyyammavalasa,outside_mandal,Jiyyammavalasa,Parvathipuram Manyam,,,18.79922,83.5684
+MD5382,K.V.B.Puram,outside_mandal,K.V.B.Puram,Tirupati,,,13.57442,79.70023
+MD4918,Kadiam,outside_mandal,Kadiam,East Godavari,,,16.89484,81.83529
+MD5343,Kadiri,outside_mandal,Kadiri,Sri Sathya Sai,,,14.16545,78.14257
+MD5016,Kaikalur,outside_mandal,Kaikalur,Eluru,,,16.58826,81.29249
+MD4923,Kajuluru,mandal,Kajuluru,Kakinada,Ramachandrapuram,AMALAPURAM (SC),16.79392,82.16136
+MD4913,Kakinada (Rural),mandal,Kakinada (Rural),Kakinada,Kakinada Rural,KAKINADA,16.99641,82.24562
+MD5083,Kakumanu,outside_mandal,Kakumanu,Guntur,,,16.06798,80.41607
+MD5371,Kalakada,outside_mandal,Kalakada,Annamayya,,,13.80271,78.73192
+MD5207,Kalasapadu,outside_mandal,Kalasapadu,Y.S.R.,,,15.1279,78.87571
+MD5017,Kalidindi,outside_mandal,Kalidindi,Eluru,,,16.48836,81.30098
+MD5160,Kaligiri,outside_mandal,Kaligiri,Spsr Nellore,,,14.82832,79.70977
+MD5387,Kalikiri,outside_mandal,Kalikiri,Annamayya,,,13.68293,78.80461
+MD4985,Kalla,outside_mandal,Kalla,West Godavari,,,16.49672,81.42428
+MD5258,Kallur,outside_mandal,Kallur,Kurnool,,,15.71449,77.98229
+MD5174,Kaluvoya,outside_mandal,Kaluvoya,Spsr Nellore,,,14.43366,79.45644
+MD5321,Kalyandurg,outside_mandal,Kalyandurg,Anantapur,,,14.54006,77.21553
+MD5224,Kamalapuram,outside_mandal,Kamalapuram,Y.S.R.,,,14.57154,78.61488
+MD4954,Kamavarapukota,outside_mandal,Kamavarapukota,Eluru,,,16.97049,81.16556
+MD5334,Kambadur,outside_mandal,Kambadur,Anantapur,,,14.39721,77.24262
+MD5117,Cumbum,outside_mandal,Cumbum,Prakasam,,,15.56208,79.05344
+MD5335,Kanaganapalle,outside_mandal,Kanaganapalle,Sri Sathya Sai,,,14.45962,77.44903
+MD5007,Kanchikacherla,outside_mandal,Kanchikacherla,Ntr,,,16.66343,80.37482
+MD4777,Kanchili,outside_mandal,Kanchili,Srikakulam,,,18.99863,84.55731
+MD5306,Kanekal,outside_mandal,Kanekal,Anantapur,,,14.81584,77.07087
+MD4928,Kapileswarapuram,outside_mandal,Kapileswarapuram,Konaseema,,,16.77089,81.94276
+MD5109,Karamchedu,outside_mandal,Karamchedu,Bapatla,,,15.86998,80.27697
+MD4922,Karapa,mandal,Karapa,Kakinada,Kakinada Rural,KAKINADA,16.88878,82.17011
+MD5046,Karempudi,outside_mandal,Karempudi,Palnadu,,,16.46264,79.70068
+MD5092,Karlapalem,outside_mandal,Karlapalem,Bapatla,,,15.94356,80.54343
+MD5408,Karvetinagar,outside_mandal,Karvetinagar,Chittoor,,,13.38589,79.40227
+MD4876,Kasimkota,outside_mandal,Kasimkota,Anakapalli,,,17.64368,82.8845
+MD5158,Kavali,outside_mandal,Kavali,Spsr Nellore,,,14.91051,80.01423
+MD5212,Khajipet,outside_mandal,Khajipet,Y.S.R.,,,14.63868,78.83166
+MD5365,Lepakshi,outside_mandal,Lepakshi,Sri Sathya Sai,,,13.79594,77.5728
+MD5113,Mundlamuru,outside_mandal,Mundlamuru,Prakasam,,,15.83604,79.8579
+MD5268,Orvakal,outside_mandal,Orvakal,Kurnool,,,15.6451,78.15535
+MD4929,K Gangavaram,outside_mandal,K Gangavaram,Konaseema,,,16.73208,82.0647
+MD5028,Pamarru,outside_mandal,Pamarru,Krishna,,,16.32043,80.96796
+MD4900,Prathipadu,mandal,Prathipadu,Kakinada,Prathipadu,KAKINADA,17.31057,82.25112
+MD5214,Proddatur,outside_mandal,Proddatur,Y.S.R.,,,14.75041,78.54986
+MD5241,Ramapuram,outside_mandal,Ramapuram,Annamayya,,,14.20355,78.7727
+MD4795,Santhakaviti,outside_mandal,Santhakaviti,Vizianagaram,,,18.44576,83.76683
+MD5104,Santhamaguluru,outside_mandal,Santhamaguluru,Bapatla,,,16.07298,79.95778
+MD5356,Penukonda,outside_mandal,Penukonda,Sri Sathya Sai,,,14.11637,77.62403
+MD4978,Penumantra,outside_mandal,Penumantra,West Godavari,,,16.64045,81.65407
+MD5134,Komarolu,outside_mandal,Komarolu,Prakasam,,,15.29154,78.98986
+MD5024,Penamaluru,outside_mandal,Penamaluru,Krishna,,,16.47593,80.70253
+MD5409,Penumuru,outside_mandal,Penumuru,Chittoor,,,13.34486,79.18682
+MD5118,Tarlupadu,outside_mandal,Tarlupadu,Prakasam,,,15.65369,79.28863
+MD4899,Kirlampudi,mandal,Kirlampudi,Kakinada,Jaggampeta,KAKINADA,17.19756,82.14167
+MD5169,Kodavalur,outside_mandal,Kodavalur,Spsr Nellore,,,14.59155,79.98558
+MD5269,Kodumur,outside_mandal,Kodumur,Kurnool,,,15.6691,77.87488
+MD5249,Kodur,outside_mandal,Kodur,Annamayya,,,13.89474,79.36323
+MD5039,Koduru,outside_mandal,Koduru,Krishna,,,15.9875,81.05297
+MD5296,Koilkuntla,outside_mandal,Koilkuntla,Nandyal,,,15.23869,78.32412
+MD5301,Kolimigundla,outside_mandal,Kolimigundla,Nandyal,,,15.03737,78.08674
+MD5077,Kollipara,outside_mandal,Kollipara,Guntur,,,16.29907,80.72195
+MD5088,Kollur,outside_mandal,Kollur,Bapatla,,,16.17767,80.79756
+MD4807,Komarada,outside_mandal,Komarada,Parvathipuram Manyam,,,18.90274,83.45613
+MD5195,Pellakur,outside_mandal,Pellakur,Tirupati,,,13.83296,79.80428
+MD5191,Kota,outside_mandal,Kota,Tirupati,,,14.09348,80.10193
+MD4791,Kotabommali,outside_mandal,Kotabommali,Srikakulam,,,18.50488,84.12522
+MD5393,Nimmanapalle,outside_mandal,Nimmanapalle,Annamayya,,,13.53934,78.66074
+MD5182,Venkatachalam,outside_mandal,Venkatachalam,Spsr Nellore,,,14.2919,79.97447
+MD5187,Venkatagiri,outside_mandal,Venkatagiri,Tirupati,,,14.01035,79.48567
+MD4939,Sakhinetipalle,outside_mandal,Sakhinetipalle,Konaseema,,,16.37709,81.75791
+MD4817,Salur,outside_mandal,Salur,Parvathipuram Manyam,,,18.63643,83.11105
+MD4789,Tekkali,outside_mandal,Tekkali,Srikakulam,,,18.61603,84.20582
+MD5293,Tuggali,outside_mandal,Tuggali,Kurnool,,,15.32041,77.59337
+MD5156,Kondapuram,outside_mandal,Kondapuram,Spsr Nellore,,,14.98612,79.65052
+MD4877,Munagapaka,outside_mandal,Munagapaka,Anakapalli,,,17.63415,83.01225
+MD4841,Munchingi Puttu,outside_mandal,Munchingi Puttu,Alluri Sitharama Raju,,,18.37495,82.4954
+MD5068,Muppalla,outside_mandal,Muppalla,Palnadu,,,16.3494,80.09389
+MD4960,Nidadavole,outside_mandal,Nidadavole,East Godavari,,,16.90482,81.65128
+MD4773,Pathapatnam,outside_mandal,Pathapatnam,Srikakulam,,,18.71432,84.0824
+MD5416,Peddapanjani,outside_mandal,Peddapanjani,Chittoor,,,13.2903,78.66928
+MD5137,Kondapi,outside_mandal,Kondapi,Prakasam,,,15.41492,79.83046
+MD4938,Malikipuram,outside_mandal,Malikipuram,Konaseema,,,16.41104,81.87959
+MD5221,Thondur,outside_mandal,Thondur,Y.S.R.,,,14.549,78.31167
+MD5379,Thottambedu,outside_mandal,Thottambedu,Tirupati,,,13.79093,79.73887
+MD5251,Kosigi,outside_mandal,Kosigi,Kurnool,,,15.88409,77.23727
+MD4958,Kovvur,outside_mandal,Kovvur,East Godavari,,,17.00941,81.63079
+MD4784,Palakonda,outside_mandal,Palakonda,Parvathipuram Manyam,,,18.62564,83.73792
+MD5422,Palamaner,outside_mandal,Palamaner,Chittoor,,,13.15034,78.72915
+MD5144,Pedacherlo Palle,outside_mandal,Pedacherlo Palle,Prakasam,,,15.24982,79.58947
+MD4934,P.Gannavaram,outside_mandal,P.Gannavaram,Konaseema,,,16.58926,81.896
+MD5253,Pedda Kadubur,outside_mandal,Pedda Kadubur,Kurnool,,,15.75983,77.35978
+MD4874,Kotauratla,outside_mandal,Kotauratla,Anakapalli,,,17.54353,82.69091
+MD5346,Kothacheruvu,outside_mandal,Kothacheruvu,Sri Sathya Sai,,,14.18518,77.73256
+MD4912,Kothapalle,mandal,Kothapalle,Kakinada,Pithapuram,KAKINADA,17.10841,82.32516
+MD5263,Kothapalle,outside_mandal,Kothapalle,Nandyal,,,15.97581,78.48779
+MD4834,Kothavalasa,outside_mandal,Kothavalasa,Vizianagaram,,,17.90699,83.18545
+MD5252,Kowthalam,outside_mandal,Kowthalam,Kurnool,,,15.80581,77.12986
+MD5178,Kovur,outside_mandal,Kovur,Spsr Nellore,,,14.51527,79.98562
+MD4952,Koyyalagudem,outside_mandal,Koyyalagudem,Eluru,,,17.10556,81.4266
+MD4851,Koyyuru,outside_mandal,Koyyuru,Alluri Sitharama Raju,,,17.71106,82.23039
+MD5277,Krishnagiri,outside_mandal,Krishnagiri,Kurnool,,,15.52797,77.80324
+MD5051,Krosuru,outside_mandal,Krosuru,Palnadu,,,16.52793,80.12858
+MD5018,Kruthivennu,outside_mandal,Kruthivennu,Krishna,,,16.36734,81.41804
+MD5323,Kudair,outside_mandal,Kudair,Anantapur,,,14.77673,77.3982
+MD4735,Kukunoor,outside_mandal,Kukunoor,Eluru,,,17.55678,81.12155
+MD5181,Muthukur,outside_mandal,Muthukur,Spsr Nellore,,,14.28408,80.09302
+MD4832,Vepada,outside_mandal,Vepada,Vizianagaram,,,18.01647,83.07045
+MD5333,Kundurpi,outside_mandal,Kundurpi,Anantapur,,,14.3276,77.05659
+MD5103,Kurichedu,outside_mandal,Kurichedu,Prakasam,,,15.90072,79.58219
+MD5259,Kurnool,outside_mandal,Kurnool,Kurnool,,,15.81935,77.89151
+MD4809,Kurupam,outside_mandal,Kurupam,Parvathipuram Manyam,,,18.88242,83.6397
+MD4776,Mandasa,outside_mandal,Mandasa,Srikakulam,,,18.89552,84.45552
+MD4833,Lakkavarapukota,outside_mandal,Lakkavarapukota,Vizianagaram,,,18.00002,83.15667
+MD5240,Lakkireddipalle,outside_mandal,Lakkireddipalle,Annamayya,,,14.18498,78.66448
+MD4804,Laveru,outside_mandal,Laveru,Srikakulam,,,18.24644,83.7388
+MD5218,Lingala,outside_mandal,Lingala,Y.S.R.,,,14.48717,78.10878
+MD4945,Lingapalem,outside_mandal,Lingapalem,Eluru,,,16.9327,81.03453
+MD5150,Lingasamudram,outside_mandal,Lingasamudram,Spsr Nellore,,,15.05763,79.68664
+MD5048,Machavaram,outside_mandal,Machavaram,Palnadu,,,16.61038,79.85957
+MD5040,Macherla,outside_mandal,Macherla,Palnadu,,,16.50631,79.36785
+MD5034,Machilipatnam,outside_mandal,Machilipatnam,Krishna,,,16.14648,81.13928
+MD5350,Madakasira,outside_mandal,Madakasira,Sri Sathya Sai,,,13.93297,77.26414
+MD5392,Madanapalle,outside_mandal,Madanapalle,Annamayya,,,13.57178,78.47795
+MD5292,Maddikera (East),outside_mandal,Maddikera (East),Kurnool,,,15.28193,77.43458
+MD5127,Maddipadu,outside_mandal,Maddipadu,Prakasam,,,15.62899,80.0141
+MD5285,Mahanandi,outside_mandal,Mahanandi,Nandyal,,,15.45811,78.57992
+MD5200,Mylavaram,outside_mandal,Mylavaram,Y.S.R.,,,14.94383,78.2715
+MD4995,Mylavaram,outside_mandal,Mylavaram,Ntr,,,16.79944,80.64373
+MD5194,Naidupet,outside_mandal,Naidupet,Tirupati,,,13.92814,79.83254
+MD5060,Nekarikallu,outside_mandal,Nekarikallu,Palnadu,,,16.34042,79.84759
+MD5280,Panyam,outside_mandal,Panyam,Nandyal,,,15.5065,78.31987
+MD5369,Peddamandyam,outside_mandal,Peddamandyam,Annamayya,,,13.89906,78.52027
+MD4965,Pedapadu,outside_mandal,Pedapadu,Eluru,,,16.64274,81.05607
+MD5078,Tenali,outside_mandal,Tenali,Guntur,,,16.24458,80.6436
+MD4821,Therlam,outside_mandal,Therlam,Vizianagaram,,,18.48721,83.53371
+MD4936,Mamidikuduru,outside_mandal,Mamidikuduru,Konaseema,,,16.48468,81.93405
+MD4920,Mandapeta,outside_mandal,Mandapeta,Konaseema,,,16.89726,81.9193
+MD4824,Mentada,outside_mandal,Mentada,Vizianagaram,,,18.3542,83.23208
+MD4837,Nellimarla,outside_mandal,Nellimarla,Vizianagaram,,,18.1833,83.57173
+MD5177,Nellore,outside_mandal,Nellore,Spsr Nellore,,,14.43288,79.908
+MD5108,Parchur,outside_mandal,Parchur,Bapatla,,,15.98321,80.33594
+MD5015,Mandavalli,outside_mandal,Mandavalli,Eluru,,,16.53195,81.13849
+MD5055,Mangalagiri,outside_mandal,Mangalagiri,Guntur,,,16.4351,80.54699
+MD4884,Maredumilli,outside_mandal,Maredumilli,Alluri Sitharama Raju,,,17.66382,81.67983
+MD5115,Markapur,outside_mandal,Markapur,Prakasam,,,15.71177,79.23823
+MD5106,Martur,outside_mandal,Martur,Bapatla,,,15.94054,80.08845
+MD5073,Medikonduru,outside_mandal,Medikonduru,Guntur,,,16.3651,80.29825
+MD4932,Mummidivaram,outside_mandal,Mummidivaram,Konaseema,,,16.65516,82.11753
+MD4903,Peddapuram,mandal,Peddapuram,Kakinada,Peddapuram,KAKINADA,17.09618,82.13104
+MD5101,Peda Araveedu,outside_mandal,Peda Araveedu,Prakasam,,,15.85228,79.2619
+MD5294,Peapally,outside_mandal,Peapally,Nandyal,,,15.22139,77.81557
+MD5229,Sidhout,outside_mandal,Sidhout,Y.S.R.,,,14.50564,78.9565
+MD5069,Nadendla,outside_mandal,Nadendla,Palnadu,,,16.18895,80.15484
+MD5403,Nagalapuram,outside_mandal,Nagalapuram,Tirupati,,,13.41227,79.80791
+MD5095,Nagaram,outside_mandal,Nagaram,Bapatla,,,15.99727,80.71585
+MD5406,Nagari,outside_mandal,Nagari,Chittoor,,,13.31211,79.59593
+MD5038,Nagayalanka,outside_mandal,Nagayalanka,Krishna,,,15.84179,80.93983
+MD5126,Naguluppala Padu,outside_mandal,Naguluppala Padu,Prakasam,,,15.67838,80.06628
+MD4880,Nakkapalle,outside_mandal,Nakkapalle,Anakapalli,,,17.3961,82.65705
+MD5341,Nambulipulikunta,outside_mandal,Nambulipulikunta,Sri Sathya Sai,,,14.06792,78.39122
+MD5243,Nandalur,outside_mandal,Nandalur,Annamayya,,,14.33275,79.19579
+MD5255,Nandavaram,outside_mandal,Nandavaram,Kurnool,,,15.8593,77.53157
+MD4782,Nandigam,outside_mandal,Nandigam,Srikakulam,,,18.66485,84.29915
+MD4993,Nandigama,outside_mandal,Nandigama,Ntr,,,16.78406,80.28928
+MD5260,Nandikotkur,outside_mandal,Nandikotkur,Nandyal,,,15.8696,78.23293
+MD5014,Nandivada,outside_mandal,Nandivada,Krishna,,,16.53142,81.03169
+MD5284,Nandyal,outside_mandal,Nandyal,Nandyal,,,15.47357,78.47816
+MD4799,Narasannapeta,outside_mandal,Narasannapeta,Srikakulam,,,18.412,84.00589
+MD4987,Narasapuram,outside_mandal,Narasapuram,West Godavari,,,16.40531,81.67886
+MD5067,Narasaraopet,outside_mandal,Narasaraopet,Palnadu,,,16.22443,80.04489
+MD5328,Narpala,outside_mandal,Narpala,Anantapur,,,14.70971,77.82298
+MD4854,Narsipatnam,outside_mandal,Narsipatnam,Anakapalli,,,17.63955,82.61529
+MD4852,Nathavaram,outside_mandal,Nathavaram,Anakapalli,,,17.54619,82.46409
+MD5237,Sambepalle,outside_mandal,Sambepalle,Annamayya,,,13.9286,78.78903
+MD4864,Padmanabham,outside_mandal,Padmanabham,Visakhapatanam,,,17.99468,83.32998
+MD5261,Pagidyala,outside_mandal,Pagidyala,Nandyal,,,15.95852,78.32925
+MD5396,Pakala,outside_mandal,Pakala,Tirupati,,,13.47746,79.07477
+MD4977,Palacoderu,outside_mandal,Palacoderu,West Godavari,,,16.5739,81.558
+MD4988,Palacole,outside_mandal,Palacole,West Godavari,,,16.52907,81.68748
+MD5247,Pullampeta,outside_mandal,Pullampeta,Annamayya,,,13.95985,79.14988
+MD5415,Punganur,outside_mandal,Punganur,Chittoor,,,13.40417,78.55668
+MD4888,Rajavommangi,outside_mandal,Rajavommangi,Alluri Sitharama Raju,,,17.46962,82.20304
+MD5202,Rajupalem,outside_mandal,Rajupalem,Y.S.R.,,,14.88033,78.56321
+MD5331,Raptadu,outside_mandal,Raptadu,Anantapur,,,14.54913,77.59125
+MD5313,Tadpatri,outside_mandal,Tadpatri,Anantapur,,,14.93883,78.028
+MD5025,Thotlavalluru,outside_mandal,Thotlavalluru,Krishna,,,16.33181,80.79233
+MD5099,Tripuranthakam,outside_mandal,Tripuranthakam,Prakasam,,,15.9808,79.4459
+MD5430,Yadamarri,outside_mandal,Yadamarri,Chittoor,,,13.12225,79.00354
+MD4951,Gopalapuram,outside_mandal,Gopalapuram,East Godavari,,,17.13475,81.52955
+MD4775,Palasa,outside_mandal,Palasa,Srikakulam,,,18.80608,84.42092
+MD5315,Pamidi,outside_mandal,Pamidi,Anantapur,,,14.97017,77.54539
+MD5026,Pamidimukkala,outside_mandal,Pamidimukkala,Krishna,,,16.29925,80.86842
+MD5266,Pamulapadu,outside_mandal,Pamulapadu,Nandyal,,,15.81645,78.51057
+MD5146,Pamur,outside_mandal,Pamur,Prakasam,,,15.13021,79.47698
+MD5355,Parigi,outside_mandal,Parigi,Sri Sathya Sai,,,13.88398,77.46413
+MD4870,Paravada,outside_mandal,Paravada,Anakapalli,,,17.63134,83.0926
+MD4812,Parvathipuram,outside_mandal,Parvathipuram,Parvathipuram Manyam,,,18.76589,83.37093
+MD5290,Pattikonda,outside_mandal,Pattikonda,Kurnool,,,15.41814,77.51411
+MD4881,Payakaraopeta,outside_mandal,Payakaraopeta,Anakapalli,,,17.32181,82.58358
+MD5075,Pedakakani,outside_mandal,Pedakakani,Guntur,,,16.28621,80.61747
+MD5057,Pedakurapadu,outside_mandal,Pedakurapadu,Palnadu,,,16.49102,80.28049
+MD5030,Pedana,outside_mandal,Pedana,Krishna,,,16.32325,81.15529
+MD5348,Ramagiri,outside_mandal,Ramagiri,Sri Sathya Sai,,,14.30593,77.50754
+MD4868,Pedagantyada,outside_mandal,Pedagantyada,Visakhapatanam,,,17.59497,83.16958
+MD5201,Peddamudium,outside_mandal,Peddamudium,Y.S.R.,,,14.95333,78.42625
+MD5082,Pedanandipadu,outside_mandal,Pedanandipadu,Guntur,,,16.09524,80.35612
+MD5390,Pedda Thippasamudram,outside_mandal,Pedda Thippasamudram,Annamayya,,,13.67666,78.14742
+MD4842,Peda Bayalu,outside_mandal,Peda Bayalu,Alluri Sitharama Raju,,,18.19361,82.4674
+MD5022,Pedaparupudi,outside_mandal,Pedaparupudi,Krishna,,,16.42085,80.94043
+MD4915,Pedapudi,mandal,Pedapudi,Kakinada,Anaparthy,RAJAHMUNDRY,16.93699,82.1095
+MD5311,Peddavadugur,outside_mandal,Peddavadugur,Anantapur,,,15.00549,77.73481
+MD4964,Pedavegi,outside_mandal,Pedavegi,Eluru,,,16.80461,81.0898
+MD5244,Penagalur,outside_mandal,Penagalur,Annamayya,,,14.32808,79.32519
+MD5232,Pendlimarri,outside_mandal,Pendlimarri,Y.S.R.,,,14.38892,78.60456
+MD4862,Pendurthi,outside_mandal,Pendurthi,Visakhapatanam,,,17.79803,83.20076
+MD4969,Pentapadu,outside_mandal,Pentapadu,West Godavari,,,16.77214,81.56802
+MD4992,Penuganchiprolu,outside_mandal,Penuganchiprolu,Ntr,,,16.86301,80.26465
+MD4980,Penugonda,outside_mandal,Penugonda,West Godavari,,,16.65601,81.7827
+MD4971,Peravali,outside_mandal,Peravali,East Godavari,,,16.76839,81.74289
+MD5072,Phirangipuram,outside_mandal,Phirangipuram,Guntur,,,16.30778,80.23633
+MD5047,Piduguralla,outside_mandal,Piduguralla,Palnadu,,,16.46526,79.84598
+MD5386,Pileru,outside_mandal,Pileru,Annamayya,,,13.70351,78.92103
+MD4911,Pithapuram,mandal,Pithapuram,Kakinada,Pithapuram,KAKINADA,17.1469,82.22877
+MD5091,Pittalavanipalem,outside_mandal,Pittalavanipalem,Bapatla,,,15.98589,80.6226
+MD4790,Santhabommali,outside_mandal,Santhabommali,Srikakulam,,,18.51901,84.24394
+MD5425,Santhipuram,outside_mandal,Santhipuram,Chittoor,,,12.86068,78.38318
+MD5325,Singanamala,outside_mandal,Singanamala,Anantapur,,,14.84907,77.74087
+MD5149,Singarayakonda,outside_mandal,Singarayakonda,Prakasam,,,15.25321,80.03045
+MD5405,Vijayapuram,outside_mandal,Vijayapuram,Chittoor,,,13.29225,79.71746
+MD5011,Vijayawada (Rural),outside_mandal,Vijayawada (Rural),Ntr,,,16.60334,80.63138
+MD5142,Zarugumalli,outside_mandal,Zarugumalli,Prakasam,,,15.33368,79.96601
+MD5176,Podalakur,outside_mandal,Podalakur,Spsr Nellore,,,14.43369,79.72205
+MD5120,Podili,outside_mandal,Podili,Prakasam,,,15.59006,79.57399
+MD4982,Poduru,outside_mandal,Poduru,West Godavari,,,16.56608,81.74128
+MD4800,Polaki,outside_mandal,Polaki,Srikakulam,,,18.40386,84.11578
+MD5208,Porumamilla,outside_mandal,Porumamilla,Y.S.R.,,,15.00312,79.03211
+MD5395,Pulicherla,outside_mandal,Pulicherla,Chittoor,,,13.5758,79.06195
+MD5219,Pulivendla,outside_mandal,Pulivendla,Y.S.R.,,,14.40861,78.19748
+MD5098,Pullalacheruvu,outside_mandal,Pullalacheruvu,Prakasam,,,16.15537,79.38848
+MD4838,Pusapatirega,outside_mandal,Pusapatirega,Vizianagaram,,,18.08567,83.58498
+MD5357,Puttaparthi,outside_mandal,Puttaparthi,Sri Sathya Sai,,,14.10423,77.8215
+MD5132,Racherla,outside_mandal,Racherla,Prakasam,,,15.49911,78.90901
+MD4907,Rajahmundry Rural,outside_mandal,Rajahmundry Rural,East Godavari,,,17.05943,81.783
+MD4906,Rajahmundry (Urban),outside_mandal,Rajahmundry (Urban),East Godavari,,,16.99896,81.76687
+MD4796,Rajam,outside_mandal,Rajam,Vizianagaram,,,18.44479,83.6408
+MD5246,Rajampet,outside_mandal,Rajampet,Annamayya,,,14.19756,79.11159
+MD4908,Rajanagaram,outside_mandal,Rajanagaram,East Godavari,,,17.05079,81.89051
+MD5059,Rajupalem,outside_mandal,Rajupalem,Palnadu,,,16.42755,79.98396
+MD4819,Ramabhadrapuram,outside_mandal,Ramabhadrapuram,Vizianagaram,,,18.49004,83.27324
+MD4733,Vararamachandrapuram,outside_mandal,Vararamachandrapuram,Alluri Sitharama Raju,,,17.58167,81.40132
+MD4924,Ramachandrapuram,outside_mandal,Ramachandrapuram,Konaseema,,,16.81848,82.06414
+MD5428,Ramakuppam,outside_mandal,Ramakuppam,Chittoor,,,12.85628,78.52804
+MD5414,Ramasamudram,outside_mandal,Ramasamudram,Annamayya,,,13.38551,78.45012
+MD4883,Rambilli,outside_mandal,Rambilli,Anakapalli,,,17.50169,82.91897
+MD5398,Ramachandrapuram,outside_mandal,Ramachandrapuram,Tirupati,,,13.52289,79.3865
+MD4895,Rampachodavaram,outside_mandal,Rampachodavaram,Alluri Sitharama Raju,,,17.41174,81.81872
+MD4805,Ranastalam,outside_mandal,Ranastalam,Srikakulam,,,18.15241,83.69937
+MD4909,Rangampeta,outside_mandal,Rangampeta,East Godavari,,,17.04954,81.99767
+MD5175,Rapur,outside_mandal,Rapur,Spsr Nellore,,,14.28216,79.5296
+MD5171,Sangam,outside_mandal,Sangam,Spsr Nellore,,,14.59449,79.74992
+MD5300,Sanjamala,outside_mandal,Sanjamala,Nandyal,,,15.13404,78.26517
+MD5138,Santhanuthala Padu,outside_mandal,Santhanuthala Padu,Prakasam,,,15.51861,79.94855
+MD4788,Saravakota,outside_mandal,Saravakota,Srikakulam,,,18.61987,84.07168
+MD4793,Sarubujjili,outside_mandal,Sarubujjili,Srikakulam,,,18.50113,83.90731
+MD4882,S.Rayavaram,outside_mandal,S.Rayavaram,Anakapalli,,,17.45465,82.77742
+MD5058,Sattenapalle,outside_mandal,Sattenapalle,Palnadu,,,16.42131,80.16934
+MD5402,Satyavedu,outside_mandal,Satyavedu,Tirupati,,,13.44435,79.92109
+MD5064,Savalyapuram H/O Kanamarlapudi,outside_mandal,Savalyapuram H/O Kanamarlapudi,Palnadu,,,16.10057,79.82716
+MD5217,Simhadripuram,outside_mandal,Simhadripuram,Y.S.R.,,,14.6127,78.1671
+MD4896,Seethanagaram,outside_mandal,Seethanagaram,East Godavari,,,17.1636,81.7115
+MD5332,Settur,outside_mandal,Settur,Anantapur,,,14.42752,77.02068
+MD4892,Sankhavaram,mandal,Sankhavaram,Kakinada,Prathipadu,KAKINADA,17.34229,82.38157
+MD5286,Sirvel,outside_mandal,Sirvel,Nandyal,,,15.3375,78.52795
+MD5338,Tadimarri,outside_mandal,Tadimarri,Sri Sathya Sai,,,14.56601,77.87194
+MD4946,T.Narasapuram,outside_mandal,T.Narasapuram,Eluru,,,17.10584,81.13557
+MD5340,Talupula,outside_mandal,Talupula,Sri Sathya Sai,,,14.22724,78.27075
+MD5360,Tanakal,outside_mandal,Tanakal,Sri Sathya Sai,,,13.90596,78.21871
+MD5141,Tangutur,outside_mandal,Tangutur,Prakasam,,,15.38428,80.00423
+MD4972,Tanuku,outside_mandal,Tanuku,West Godavari,,,16.76475,81.64206
+MD4950,Tallapudi,outside_mandal,Tallapudi,East Godavari,,,17.11417,81.64546
+MD5368,Thamballapalle,outside_mandal,Thamballapalle,Annamayya,,,13.81486,78.41245
+MD5418,Thavanampalle,outside_mandal,Thavanampalle,Chittoor,,,13.28739,78.9613
+MD5375,Tirupati (Rural),outside_mandal,Tirupati (Rural),Tirupati,,,13.58897,79.41534
+MD5397,Vedurukuppam,outside_mandal,Vedurukuppam,Chittoor,,,13.41478,79.29138
+MD5383,Tirupati (Urban),outside_mandal,Tirupati (Urban),Tirupati,,,13.68628,79.36731
+MD4997,Tiruvuru,outside_mandal,Tiruvuru,Ntr,,,17.07465,80.5792
+MD4901,Thondangi,mandal,Thondangi,Kakinada,Tuni,KAKINADA,17.22664,82.43707
+MD5180,Thotapalligudur,outside_mandal,Thotapalligudur,Spsr Nellore,,,14.40835,80.10486
+MD5381,Varadaiahpalem,outside_mandal,Varadaiahpalem,Tirupati,,,13.58241,79.92609
+MD5155,Varikuntapadu,outside_mandal,Varikuntapadu,Spsr Nellore,,,15.02799,79.3888
+MD4990,Vatsavai,outside_mandal,Vatsavai,Ntr,,,16.95507,80.21361
+MD5080,Vatticherukuru,outside_mandal,Vatticherukuru,Guntur,,,16.19705,80.43066
+MD5388,Valmikipuram,outside_mandal,Valmikipuram,Annamayya,,,13.65659,78.69699
+MD5278,Veldurthi,outside_mandal,Veldurthi,Kurnool,,,15.53042,77.96494
+MD5135,Veligandla,outside_mandal,Veligandla,Prakasam,,,15.34493,79.30926
+MD5041,Veldurthi,outside_mandal,Veldurthi,Palnadu,,,16.33156,79.31633
+MD5424,Venkatagirikota,outside_mandal,Venkatagirikota,Chittoor,,,13.01054,78.53471
+MD5228,Vontimitta,outside_mandal,Vontimitta,Y.S.R.,,,14.374,79.09296
+MD5027,Vuyyuru,outside_mandal,Vuyyuru,Krishna,,,16.39744,80.866
+MD4734,Velairpadu,outside_mandal,Velairpadu,Eluru,,,17.4658,81.27739
+MD5282,Velgode,outside_mandal,Velgode,Nandyal,,,15.72921,78.64851
+MD5233,Vempalle,outside_mandal,Vempalle,Y.S.R.,,,14.37771,78.42741
+MD5220,Vemula,outside_mandal,Vemula,Y.S.R.,,,14.40234,78.3243
+MD5087,Vemuru,outside_mandal,Vemuru,Bapatla,,,16.17627,80.72561
+MD5124,Vetapalem,outside_mandal,Vetapalem,Bapatla,,,15.77393,80.32618
+MD5308,Vidapanakal,outside_mandal,Vidapanakal,Anantapur,,,15.0415,77.17789
+MD5168,Vidavalur,outside_mandal,Vidavalur,Spsr Nellore,,,14.61917,80.1027
+MD5010,Vijayawada (Urban),outside_mandal,Vijayawada (Urban),Ntr,,,16.52806,80.62687
+MD5161,Vinjamur,outside_mandal,Vinjamur,Spsr Nellore,,,14.85556,79.54858
+MD5107,Yeddana Pudi,outside_mandal,Yeddana Pudi,Bapatla,,,15.98212,80.19204
+MD5062,Vinukonda,outside_mandal,Vinukonda,Palnadu,,,16.0216,79.66451
+MD5242,Veeraballe,outside_mandal,Veeraballe,Annamayya,,,14.16289,78.90912
+MD4769,Veeraghattam,outside_mandal,Veeraghattam,Parvathipuram Manyam,,,18.67586,83.62779
+MD5222,Veerapunayunipalle,outside_mandal,Veerapunayunipalle,Y.S.R.,,,14.49274,78.46582
+MD4983,Veeravasaram,outside_mandal,Veeravasaram,West Godavari,,,16.54127,81.6248
+MD4994,Veerullapadu,outside_mandal,Veerullapadu,Ntr,,,16.76208,80.42247
+MD4866,Visakhapatnam (Rural),outside_mandal,Visakhapatnam (Rural),Visakhapatanam,,,17.79562,83.34595
+MD4867,Visakhapatnam (Urban),outside_mandal,Visakhapatnam (Urban),Visakhapatanam,,,17.72875,83.28565
+MD5000,Vissannapet,outside_mandal,Vissannapet,Ntr,,,16.98123,80.76173
+MD4836,Vizianagaram,outside_mandal,Vizianagaram,Vizianagaram,,,18.11135,83.40429
+MD5147,Voletivaripalem,outside_mandal,Voletivaripalem,Spsr Nellore,,,15.15616,79.75449
+MD5327,Yellanur,outside_mandal,Yellanur,Anantapur,,,14.65196,78.03708
+MD5374,Yerravaripalem,outside_mandal,Yerravaripalem,Tirupati,,,13.79845,79.10672
+MD5312,Yadiki,outside_mandal,Yadiki,Anantapur,,,15.05466,77.89232
+MD0,YEMMIGANUR MUNCIPALITY,outside_mandal,YEMMIGANUR MUNCIPALITY,Kurnool,,,15.77315,77.4783
+MD5223,Yerraguntla,outside_mandal,Yerraguntla,Y.S.R.,,,14.66127,78.52213
+MD4886,Y. Ramavaram,outside_mandal,Y. Ramavaram,Alluri Sitharama Raju,,,17.76932,81.86397
+MD4787,Lakshminarsupeta,outside_mandal,Lakshminarsupeta,Srikakulam,,,18.6073,83.93135
+MD4889,Kotananduru,mandal,Kotananduru,Kakinada,Tuni,KAKINADA,17.47242,82.50529
+MD4914,Kakinada (Urban),mandal,Kakinada (Urban),Kakinada,Kakinada City,KAKINADA,16.95178,82.23455
+MD5081,Prathipadu,outside_mandal,Prathipadu,Guntur,,,16.17734,80.3413
+MD5344,Nallamada,outside_mandal,Nallamada,Sri Sathya Sai,,,14.16565,78.00679
+MD5329,Bukkaraya Samudram,outside_mandal,Bukkaraya Samudram,Anantapur,,,14.70435,77.69231
+MD5310,Gooty,outside_mandal,Gooty,Anantapur,,,15.13059,77.64259
+MD5273,Halaharvi,outside_mandal,Halaharvi,Kurnool,,,15.28295,77.18186
+MD5432,Palasamudram,outside_mandal,Palasamudram,Chittoor,,,13.20395,79.3669
+MD5407,Puttur,outside_mandal,Puttur,Tirupati,,,13.42038,79.53384
+MD4930,Thallarevu,mandal,Thallarevu,Kakinada,Mummidivaram,AMALAPURAM (SC),16.84689,82.26031
+MD5352,Gudibanda,outside_mandal,Gudibanda,Sri Sathya Sai,,,13.96755,77.09722
+MD4815,Balijipeta,outside_mandal,Balijipeta,Parvathipuram Manyam,,,18.60561,83.52036
+MD5314,Peddapappur,outside_mandal,Peddapappur,Anantapur,,,14.91505,77.84573
