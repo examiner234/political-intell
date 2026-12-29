@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>కాకినాడ వార్తల మ్యాప్</title>
+<meta name="claude:search" content="An interactive district news map in Telugu: a map of mandals and panchayats shaded by how many local news items each place had in a year. Click a place to read its news as a timeline, filter by date, mandal or assembly seat, search the text, and see a month-by-month bar chart. Works like a news atlas or a local news archive browser, with a list of items whose place needs checking by hand.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Noto+Sans+Telugu:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf2,#0d1c24);--panel:light-dark(#fff,#132a35);--ink:light-dark(#13242e,#e6eef1);--soft:light-dark(#4f6570,#9fb6c0);--line:light-dark(#d8ddd3,#24424f);--sea:light-dark(#bfe3ee,#123544);--brown:#a8551b;--acc:#d6127e;--land:light-dark(#f3f1e4,#18303b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans Telugu","Overpass",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Sans Telugu","Overpass",sans-serif;line-height:1.1;margin:0}
+a{color:var(--acc)}
+.band{padding:clamp(18px,3vw,36px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--sea)}
+header h1{font-size:clamp(30px,4.6vw,48px);font-weight:800}
+header p{margin:8px 0 0;color:var(--soft);max-width:70ch}
+.figs{display:flex;flex-wrap:wrap;gap:10px 30px;margin-top:16px}
+.figs div{font-size:14px;color:var(--soft)}
+.figs b{display:block;font:800 30px/1 "Overpass",sans-serif;color:var(--ink)}
+.figs div:first-child b{color:var(--acc)}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:14px}
+.ctl label{display:flex;flex-direction:column;font-size:13px;color:var(--soft);gap:2px}
+input,select,button{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1.5px solid var(--line);border-radius:8px;min-height:44px;padding:6px 10px}
+input:focus-visible,select:focus-visible,button:focus-visible,path:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+#q{width:min(320px,100%)}
+button{cursor:pointer;font-weight:600}
+.seg{display:flex}.seg button{border-radius:0}.seg button:first-child{border-radius:8px 0 0 8px}.seg button:last-child{border-radius:0 8px 8px 0}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:860px){.main{grid-template-columns:minmax(0,1fr)}}
+.mapbox{position:relative;background:var(--panel);border:1.5px solid var(--line);border-radius:14px;overflow:hidden}
+svg{display:block;width:100%;height:auto;touch-action:none;cursor:grab}
+.gp,.md{stroke:var(--line);stroke-width:.6;cursor:pointer;vector-effect:non-scaling-stroke}
+.md{stroke:var(--brown);stroke-width:1.4}
+.acl{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-dasharray:5 4;pointer-events:none;vector-effect:non-scaling-stroke;opacity:.75}
+.sel{stroke:var(--acc)!important;stroke-width:3!important}
+.lab{font:600 11px "Noto Sans Telugu",sans-serif;fill:var(--ink);pointer-events:none;paint-order:stroke;stroke:var(--panel);stroke-width:3px;text-anchor:middle}
+.zoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
+.zoom button{width:44px;padding:0;font-size:22px}
+.key{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:10px 14px;font-size:13px;color:var(--soft);border-top:1.5px solid var(--line)}
+.key i{display:inline-block;width:18px;height:12px;border-radius:2px;vertical-align:middle;margin-right:4px}
+.key .dash{width:22px;height:0;border-top:2px dashed var(--ink);border-radius:0}
+.panel{background:var(--panel);border:1.5px solid var(--line);border-radius:14px;padding:16px}
+.panel h2{font-size:clamp(24px,3vw,32px)}
+.sub{color:var(--soft);font-size:14px;margin:4px 0 12px}
+.trend{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;align-items:end;height:96px;margin:8px 0 2px}
+.trend div{background:var(--acc);border-radius:3px 3px 0 0;min-height:2px;position:relative}
+.trend span{position:absolute;bottom:100%;left:0;right:0;text-align:center;font-size:11px;color:var(--soft)}
+.tl{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;font-size:11px;color:var(--soft);text-align:center;margin-bottom:12px}
+.list{display:flex;flex-direction:column;gap:2px}
+.it{border-left:3px solid var(--line);padding:8px 0 10px 12px}
+.it.rv{border-left-color:var(--acc)}
+.it .m{font-size:13px;color:var(--soft);display:flex;flex-wrap:wrap;gap:4px 10px}
+.it h3{font-size:16px;font-weight:600;line-height:1.35;margin:2px 0 4px}
+.it p{margin:0;font-size:15px;line-height:1.6}
+.it .l{display:flex;gap:12px;font-size:14px;margin-top:4px}
+.chip{background:var(--land);border-radius:999px;padding:0 8px}
+.more{margin-top:10px;width:100%}
+.soon{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.soon div{border:1.5px dashed var(--brown);border-radius:12px;padding:12px 14px}
+.soon h3{font-size:18px;margin-bottom:4px}
+.soon p{margin:0;color:var(--soft);font-size:14px}
+.rvl{max-height:520px;overflow:auto;border:1.5px solid var(--line);border-radius:12px;padding:4px 12px;background:var(--panel)}
+#load{font-size:14px;color:var(--soft)}
+footer{font-size:13px;color:var(--soft)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>కాకినాడ జిల్లా వార్తల మ్యాప్ 2025</h1>
+<p>ప్రతి ఊరు, ప్రతి మండలంలో ఏడాది పొడవునా వచ్చిన స్థానిక వార్తలు. ప్రాంతం మీద నొక్కితే దాని వార్తలు తేదీ వారీగా కనిపిస్తాయి.</p>
+<div class="figs" id="figs"><div><b>…</b>వార్తలు</div></div>
+<p id="load">వార్తలు లోడ్ అవుతున్నాయి…</p>
+</div></header>
+
+<main class="band"><div class="wrap">
+<div class="ctl">
+<label for="q">వెతకండి<input id="q" type="search" placeholder="పేరు, ఊరు, విషయం…"></label>
+<label for="d1">నుంచి<input id="d1" type="date" value="2025-01-01" min="2025-01-01" max="2025-12-31"></label>
+<label for="d2">వరకు<input id="d2" type="date" value="2025-12-31" min="2025-01-01" max="2025-12-31"></label>
+<label for="mdsel">మండలం<select id="mdsel"><option value="">అన్నీ</option></select></label>
+<label for="acsel">నియోజకవర్గం (AC)<select id="acsel"><option value="">అన్నీ</option></select></label>
+<div class="seg" role="group" aria-label="మ్యాప్ స్థాయి"><button id="lvm" aria-pressed="true">మండలాలు</button><button id="lvg" aria-pressed="false">పంచాయతీలు</button></div>
+<button id="clr">అన్నీ చూపించు</button>
+</div>
+
+<div class="main">
+<div class="mapbox">
+<svg id="map" role="img" aria-label="కాకినాడ జిల్లా మ్యాప్"></svg>
+<div class="zoom"><button id="zin" aria-label="దగ్గరగా">+</button><button id="zout" aria-label="దూరంగా">−</button></div>
+<div class="key" id="key"></div>
+</div>
+<section class="panel" aria-live="polite">
+<h2 id="selname">కాకినాడ జిల్లా మొత్తం</h2>
+<div class="sub" id="selsub"></div>
+<div class="trend" id="trend"></div>
+<div class="tl" id="tl"></div>
+<div class="list" id="list"></div>
+<button class="more" id="more" hidden>ఇంకా 40 చూపించు</button>
+</section>
+</div>
+</div></main>
+
+<section class="band" style="background:var(--land)"><div class="wrap">
+<h2 style="font-size:28px;margin-bottom:6px">తర్వాతి steps లో వచ్చేవి</h2>
+<p class="sub">ఇవి ఇంకా తయారవలేదు. ఇక్కడ ఏదీ ఊహించి చూపించలేదు.</p>
+<div class="soon">
+<div><h3>నాయకులు</h3><p>ప్రతి వార్తలో పేర్కొన్న నాయకులు, మన నాయకుల జాబితాతో match చేసి. ప్రతి నాయకుడికి సొంత timeline.</p></div>
+<div><h3>పార్టీ చరిత్ర</h3><p>ఏ తేదీన ఏ నాయకుడు ఏ పార్టీలో ఉన్నారో (ఎన్నికల ఫలితాలు, MyNeta, చేరికలు/రాజీనామాలు).</p></div>
+<div><h3>అంశాలు (AI tags)</h3><p>ప్రతి వార్తకు అంశం: రోడ్లు, నీరు, నేరాలు, రాజకీయ చేరికలు వంటివి. Gemini Flash-Lite test తర్వాత.</p></div>
+<div><h3>నెలవారీ సారాంశాలు</h3><p>ప్రతి మండలం, ప్రతి నాయకుడికి నెలకో సారాంశం, ప్రతి వాక్యం పక్కన article ID తో.</p></div>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2 style="font-size:28px;margin-bottom:6px" id="rvh">చేతితో చూడాల్సిన వార్తలు</h2>
+<p class="sub">వీటిలో ఊరి పేరు ఒకటి కంటే ఎక్కువ మండలాల్లో ఉంది. ప్రోగ్రామ్ మొదటి దాన్ని తీసుకుంది; సరైనదో కాదో చూడాలి.</p>
+<div class="rvl"><div class="list" id="rvlist"></div></div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+ఆధారం: స్థానిక తెలుగు short-news database, కాకినాడ, 2025 (6,041 వార్తలు). ప్రాంతాలు title, text లోని ఊరి పేర్లను LGD పంచాయతీ, మండలాల జాబితాతో ప్రోగ్రామ్ match చేసి పెట్టినవి, AI కాదు. "కాకినాడ" ఒక్కటే ఉంటే నగరంగా తీసుకుంటుంది. ఫోటోలు, వీడియోలు ఈ పేజీలో తెరుచుకోవు, link తో బయట తెరుచుకుంటాయి. సరిహద్దులు: LGD పంచాయతీలు (2023 కాపీ), మండలాలు, నియోజకవర్గాలు.
+</div></footer>
+
+<script>
+{
+const $ = i => document.getElementById(i);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TE = {'Gandepalle':'గండేపల్లి','Gollaprolu':'గొల్లప్రోలు','Jaggampeta':'జగ్గంపేట','Kajuluru':'కాజులూరు','Kakinada (Rural)':'కాకినాడ రూరల్','Kakinada (Urban)':'కాకినాడ అర్బన్','Karapa':'కరప','Kirlampudi':'కిర్లంపూడి','Kotananduru':'కోటనందూరు','Kothapalle':'యు.కొత్తపల్లి','Peddapuram':'పెద్దాపురం','Pithapuram':'పిఠాపురం','Prathipadu':'ప్రత్తిపాడు','Samalkota':'సామర్లకోట','Thallarevu':'తాళ్లరేవు','Thondangi':'తొండంగి','Tuni':'తుని','Yeleswaram':'ఏలేశ్వరం','Rowthulapudi':'రౌతులపూడి','Sankhavaram':'శంఖవరం','Pedapudi':'పెదపూడి',
+ 'Kakinada City':'కాకినాడ సిటీ','Kakinada Rural':'కాకినాడ రూరల్','Anaparthy':'అనపర్తి','Mummidivaram':'ముమ్మిడివరం','Ramachandrapuram':'రామచంద్రపురం','Rampachodavaram(ST)':'రంపచోడవరం'};
+const te = n => TE[n] || n;
+const MON = ['జన','ఫిబ్ర','మార్చి','ఏప్రి','మే','జూన్','జూలై','ఆగ','సెప్టె','అక్టో','నవం','డిసెం'];
+const LV = {mandal:'మండలం',panchayat:'పంచాయతీ',locality:'ప్రాంతం',district:'జిల్లా మొత్తం',outside_mandal:'జిల్లా బయట',outside_district:'జిల్లా బయట'};
+const fmtD = d => { const [y,m,dd] = d.split('-'); return `${+dd} ${MON[+m-1]}`; };
+let G, N = [], sel = {t:'all'}, level = 'mandal', shown = 40, vb;
+
+function filt(useSel) {
+  const q = $('q').value.trim().toLowerCase(), d1 = $('d1').value, d2 = $('d2').value, ac = $('acsel').value;
+  return N.filter(n => (!d1 || n.d >= d1) && (!d2 || n.d <= d2) && (!ac || n.a === ac) &&
+    (!q || n.t.toLowerCase().includes(q) || n.x.toLowerCase().includes(q) || (n.p||'').toLowerCase().includes(q)) &&
+    (!useSel || sel.t === 'all' || (sel.t === 'mandal' ? n.m === sel.id : n.g === sel.id)));
+}
+
+function drawMap() {
+  const s = $('map');
+  if (!vb) vb = [0, 0, G.w, G.h];
+  s.setAttribute('viewBox', vb.join(' '));
+  const items = filt(false), cnt = {};
+  for (const n of items) { const k = level === 'mandal' ? n.m : n.g; if (k) cnt[k] = (cnt[k]||0) + 1; }
+  const areas = level === 'mandal' ? G.mandals.map(a => ({id:a.n, d:a.d, n:te(a.n), l:a.l})) : G.gps.map(a => ({id:a.id, d:a.d, n:a.n, l:a.l}));
+  const vals = Object.values(cnt).sort((a,b)=>a-b), q = p => vals.length ? vals[Math.floor(p*(vals.length-1))] : 0;
+  const cuts = [q(.2), q(.4), q(.6), q(.8)];
+  const op = v => !v ? 0 : v <= cuts[0] ? .18 : v <= cuts[1] ? .34 : v <= cuts[2] ? .52 : v <= cuts[3] ? .72 : .92;
+  const acs = new Set(N.map(n => n.a).filter(Boolean));
+  s.innerHTML = `<defs><clipPath id="cl"><path d="${G.district}"/></clipPath></defs>
+  <path d="${G.district}" fill="var(--land)" stroke="var(--brown)" stroke-width="2" vector-effect="non-scaling-stroke"/>
+  ${areas.map(a => `<path class="${level==='mandal'?'md':'gp'}${sel.id===a.id?' sel':''}" data-id="${esc(a.id)}" tabindex="0" d="${a.d}" fill="var(--acc)" fill-opacity="${op(cnt[a.id])}"><title>${esc(a.n)}: ${cnt[a.id]||0} వార్తలు</title></path>`).join('')}
+  ${level==='panchayat' ? G.mandals.map(m => `<path d="${m.d}" fill="none" stroke="var(--brown)" stroke-width="1.4" vector-effect="non-scaling-stroke" pointer-events="none"/>`).join('') : ''}
+  <g clip-path="url(#cl)">${G.acs.filter(a => acs.has(a.n)).map(a => `<path class="acl" d="${a.d}"/>`).join('')}</g>
+  ${level==='mandal' ? G.mandals.map(m => `<text class="lab" x="${m.l[0]}" y="${m.l[1]}">${esc(te(m.n))}</text>`).join('') : ''}`;
+  $('key').innerHTML = `<span>వార్తల సంఖ్య:</span>` + [.18,.34,.52,.72,.92].map((o,i) => `<span><i style="background:var(--acc);opacity:${o}"></i>${i===0?'తక్కువ':i===4?'ఎక్కువ':''}</span>`).join('') + `<span><i class="dash"></i>నియోజకవర్గం (AC) హద్దు</span><span><i style="background:transparent;border:2px solid var(--brown)"></i>మండలం</span>`;
+}
+
+function item(n) {
+  const where = n.p ? `<span class="chip">${esc(n.lv==='mandal'||n.lv==='locality'?te(n.m)+(n.lv==='locality'?' · '+n.p:''):n.p+(n.m?' · '+te(n.m):''))}</span>` : '<span class="chip">ప్రాంతం దొరకలేదు</span>';
+  return `<article class="it${n.r?' rv':''}"><div class="m"><span>${esc(fmtD(n.d))}</span>${where}${n.a?`<span>${esc(te(n.a))} AC</span>`:''}${n.r?'<span style="color:var(--acc)">చూడాలి</span>':''}</div>
+  <h3>${esc(n.t)}</h3><p>${esc(n.x)}</p>
+  <div class="l">${n.img?`<a href="${esc(n.img)}" target="_blank" rel="noopener">ఫోటో</a>`:''}${n.v?`<a href="${esc(n.v)}" target="_blank" rel="noopener">వీడియో</a>`:''}<span style="color:var(--soft)">${esc(n.i)}</span>${n.r&&n.o?`<span style="color:var(--soft)">సరిపోయేవి: ${esc(n.o)}</span>`:''}</div></article>`;
+}
+
+function drawPanel() {
+  const items = filt(true);
+  $('selname').textContent = sel.t === 'all' ? 'కాకినాడ జిల్లా మొత్తం' : sel.name;
+  $('selsub').textContent = `${items.length.toLocaleString('en-IN')} వార్తలు` + (sel.t==='gp' ? ` · ${te(sel.m)} మండలం` : '') + ($('acsel').value ? ` · ${te($('acsel').value)} AC` : '');
+  const mo = Array(12).fill(0); for (const n of items) mo[+n.d.slice(5,7)-1]++;
+  const mx = Math.max(1, ...mo);
+  $('trend').innerHTML = mo.map(v => `<div style="height:${Math.max(2, v/mx*80)}px" title="${v}"><span>${v||''}</span></div>`).join('');
+  $('tl').innerHTML = MON.map(m => `<span>${m}</span>`).join('');
+  $('list').innerHTML = items.slice(0, shown).map(item).join('') || '<p class="sub">ఈ filters తో వార్తలు లేవు.</p>';
+  $('more').hidden = items.length <= shown;
+}
+
+function draw() { drawMap(); drawPanel(); }
+function pick(t, id) {
+  shown = 40;
+  if (!id || (sel.id === id && sel.t === t)) sel = {t:'all'};
+  else if (t === 'mandal') sel = {t, id, name: te(id) + ' మండలం'};
+  else { const g = G.gps.find(x => x.id === id); sel = {t:'gp', id, name: g.n + ' పంచాయతీ', m: g.m}; }
+  $('mdsel').value = sel.t === 'mandal' ? sel.id : '';
+  draw();
+}
+
+function zoom(f, cx, cy) {
+  const [x,y,w,h] = vb; cx ??= x + w/2; cy ??= y + h/2;
+  const nw = Math.min(G.w, Math.max(G.w/8, w*f)), nh = nw*G.h/G.w;
+  vb = [cx - (cx-x)*nw/w, cy - (cy-y)*nh/h, nw, nh];
+  $('map').setAttribute('viewBox', vb.join(' '));
+}
+
+async function start() {
+  const gr = await fetch('geo.json'); G = await gr.json();
+  const r = await fetch('news.json'), rd = r.body.getReader(), parts = []; let got = 0;
+  for (;;) { const {done, value} = await rd.read(); if (done) break; parts.push(value); got += value.length; $('load').textContent = `వార్తలు లోడ్ అవుతున్నాయి… ${(got/1e6).toFixed(1)} MB`; }
+  N = JSON.parse(new TextDecoder().decode(await new Blob(parts).arrayBuffer()));
+  $('load').remove();
+  const inside = N.filter(n => ['mandal','panchayat','locality'].includes(n.lv)).length, rv = N.filter(n => n.r);
+  $('figs').innerHTML = [[N.length.toLocaleString('en-IN'),'వార్తలు 2025'],[Math.round(inside/N.length*100)+'%','జిల్లాలో ప్రాంతం దొరికింది'],[N.filter(n=>n.lv==='panchayat'||n.lv==='locality').length.toLocaleString('en-IN'),'ఊరు/నగర ప్రాంతం స్థాయిలో'],[rv.length,'చేతితో చూడాలి']].map(([b,t]) => `<div><b>${esc(b)}</b>${esc(t)}</div>`).join('');
+  $('mdsel').innerHTML += G.mandals.map(m => m.n).sort((a,b)=>te(a).localeCompare(te(b),'te')).map(m => `<option value="${esc(m)}">${esc(te(m))}</option>`).join('');
+  const acs = [...new Set(N.map(n => n.a).filter(Boolean))].sort();
+  $('acsel').innerHTML += acs.map(a => `<option value="${esc(a)}">${esc(te(a))}</option>`).join('');
+  $('rvh').textContent = `చేతితో చూడాల్సిన వార్తలు (${rv.length})`;
+  $('rvlist').innerHTML = rv.map(item).join('');
+  draw();
+}
+
+const s = $('map'); let drag = null, moved = false;
+s.addEventListener('click', e => { if (moved) return; const p = e.target.closest('path[data-id]'); pick(level==='mandal'?'mandal':'gp', p?.dataset.id); });
+s.addEventListener('keydown', e => { const p = e.target.closest('path[data-id]'); if (p && (e.key==='Enter'||e.key===' ')) { e.preventDefault(); pick(level==='mandal'?'mandal':'gp', p.dataset.id); } });
+s.addEventListener('pointerdown', e => { drag = {x:e.clientX, y:e.clientY, vb:[...vb]}; moved = false; });
+s.addEventListener('pointermove', e => { if (!drag) return; const k = vb[2]/s.clientWidth, dx = (e.clientX-drag.x)*k, dy = (e.clientY-drag.y)*k; if (Math.abs(dx)+Math.abs(dy) > 3*k) { moved = true; s.setPointerCapture?.(e.pointerId); } vb = [drag.vb[0]-dx, drag.vb[1]-dy, vb[2], vb[3]]; s.setAttribute('viewBox', vb.join(' ')); });
+addEventListener('pointerup', () => { drag = null; });
+s.addEventListener('wheel', e => { e.preventDefault(); const r = s.getBoundingClientRect(), k = vb[2]/r.width; zoom(e.deltaY > 0 ? 1.2 : 1/1.2, vb[0]+(e.clientX-r.left)*k, vb[1]+(e.clientY-r.top)*k); }, {passive:false});
+$('zin').onclick = () => zoom(1/1.5); $('zout').onclick = () => zoom(1.5);
+for (const id of ['q','d1','d2','acsel']) $(id).addEventListener('input', () => { shown = 40; draw(); });
+$('mdsel').addEventListener('change', e => { level = 'mandal'; $('lvm').setAttribute('aria-pressed','true'); $('lvg').setAttribute('aria-pressed','false'); pick('mandal', e.target.value); });
+$('lvm').onclick = () => { level='mandal'; $('lvm').setAttribute('aria-pressed','true'); $('lvg').setAttribute('aria-pressed','false'); drawMap(); };
+$('lvg').onclick = () => { level='panchayat'; $('lvg').setAttribute('aria-pressed','true'); $('lvm').setAttribute('aria-pressed','false'); drawMap(); };
+$('clr').onclick = () => { $('q').value=''; $('d1').value='2025-01-01'; $('d2').value='2025-12-31'; $('acsel').value=''; vb=null; pick('all', null); };
+$('more').onclick = () => { shown += 40; drawPanel(); };
+start().catch(e => { $('load').textContent = 'లోడ్ కాలేదు: ' + e.message; });
+}
+</script>
+</body>
+</html>
