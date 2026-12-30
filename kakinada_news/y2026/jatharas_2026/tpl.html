@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="te"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>కాకినాడ జాతరలు 2026</title>
+<meta name="claude:search" content="Kakinada district 2026 village and temple fairs (jatharas) gathered from local Telugu short news. Each fair has its village, mandal, dates, the leaders who came, incidents such as clashes or accidents, and its news items with photos, videos and likes. Each fair also says whether it was on the 2025 page. Filter by type or mandal and sort by date, news count or likes.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Ramabhadra&family=Mandali&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffaf0,#1a0f0c);--ink:light-dark(#2a1410,#f6eadf);--mut:light-dark(#7a5a4c,#c9ad9c);--red:light-dark(#8f1d14,#e0574a);--yel:#f2b705;--card:light-dark(#ffffff,#26160f);--line:light-dark(#ecd9c3,#4a2d22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Mandali,"Noto Sans Telugu",sans-serif;overflow-x:clip}
+header{background:#8f1d14;color:#fff7e6;padding:28px 16px 22px}
+.w{max-width:1100px;margin:0 auto}
+h1{font:400 clamp(28px,6vw,46px)/1.12 Ramabhadra,sans-serif;margin:0 0 10px}
+header p{margin:0;max-width:70ch;color:#ffe2c4}
+.figs{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:18px}
+.figs div b{display:block;font:400 34px/1 Ramabhadra,sans-serif;color:var(--yel)}.figs div span{font-size:14px;color:#ffe2c4}
+.months{background:#5c120c;color:#ffe2c4;padding:12px 16px 16px}
+.mrow{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;align-items:end;height:90px}
+.mrow div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:13px}
+.mrow i{display:block;width:70%;background:var(--yel);border-radius:3px 3px 0 0}
+.mrow span{font-size:12px}
+.ctl{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px}
+.ctl .w{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,select,input{font:inherit;font-size:16px;min-height:44px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px}
+button[aria-pressed=true]{background:var(--red);color:#fff;border-color:var(--red)}
+input{flex:1 1 160px}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+main{padding:16px}
+.n{color:var(--mut);font-size:14px;margin:0 0 12px}
+.j{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 14px}
+.j h2{font:400 22px/1.25 Ramabhadra,sans-serif;margin:0 0 4px;color:var(--red)}
+.meta{color:var(--mut);font-size:15px}
+.tag{display:inline-block;font-size:13px;padding:1px 10px;border-radius:10px;background:var(--yel);color:#2a1410;margin-inline-end:6px}
+.tag.o{background:var(--line);color:var(--ink)}
+.j dl{display:grid;grid-template-columns:7em minmax(0,1fr);gap:4px 10px;margin:10px 0}
+.j dt{color:var(--mut)}.j dd{margin:0}
+.thumbs{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px}
+.thumbs a{flex:none}
+.thumbs img{height:96px;width:auto;border-radius:8px;display:block;background:var(--line)}
+.ph{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border:1px dashed var(--line);border-radius:8px;color:var(--red);font-size:14px}
+details{border-top:1px solid var(--line);padding-top:8px;margin-top:6px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--red)}
+ol{margin:0;padding-inline-start:20px}
+li{margin:0 0 12px}
+li .t{font-weight:700}
+li .x{font-size:15px;margin:4px 0}
+li .r{font-size:13px;color:var(--mut)}
+li .r a{color:var(--red)}
+a{color:var(--red)}
+footer{padding:20px 16px 40px;color:var(--mut);font-size:14px}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style></head><body>
+<header><div class="w">
+<h1 id="h1">కాకినాడ జిల్లా 2026 జాతరలు</h1>
+<p id="lede">స్థానిక short-news వార్తలు ఒక్కొక్కటీ చదివి, ఒకే జాతరపై వచ్చిన వార్తలను కలిపి అమర్చిన పేజీ.</p>
+<div class="figs" id="figs"></div>
+</div></header>
+<div class="months"><div class="w"><div style="font-size:14px;margin-bottom:6px">ఏ నెలలో ఎన్ని జాతరలు మొదలయ్యాయి</div><div class="mrow" id="mrow"></div></div></div>
+<div class="ctl"><div class="w">
+<button id="f-all" aria-pressed="true">అన్నీ</button><button id="f-v" aria-pressed="false">గ్రామదేవత</button><button id="f-t" aria-pressed="false">ఆలయ ఉత్సవం</button><button id="f-o" aria-pressed="false">ఇతరాలు</button>
+<select id="mand" aria-label="మండలం"><option value="">అన్ని మండలాలు</option></select>
+<select id="sort" aria-label="క్రమం"><option value="d">తేదీ వారీ</option><option value="n">ఎక్కువ వార్తలు</option><option value="c">ఎక్కువ లైక్స్</option></select>
+<input id="q" type="search" placeholder="ఊరు, దేవత, నాయకుడు వెతకండి" aria-label="వెతకండి">
+</div></div>
+<main><div class="w"><p class="n" id="cnt"></p><div id="list"></div></div></main>
+<footer><div class="w">
+మూలం: harish ఇచ్చిన కాకినాడ 2026 స్థానిక వార్తల డేటా (7,444 వార్తలు, జనవరి 1 - డిసెంబర్ 29). 2025 పేజీలాగే జాతర, తీర్థం, సంబరం, రథోత్సవం, షష్ఠి, అమ్మవారి పేర్లు ఉన్న వార్తలు వెతికి, ఒక్కొక్కటీ చదివి, పార్టీలో "తీర్థం పుచ్చుకోవడం", రాజకీయ "సంబరాలు" లాంటి తప్పుడు హిట్లు తీసేశాను. దసరా నవరాత్రులు, వినాయక చవితి, ధనుర్మాసం/ముక్కోటి, శివరాత్రి రద్దీ, కార్తీక వేడుకలు, నగరంలోని చిన్న ఆలయాల వార్షిక కళ్యాణాలు, అమ్మవారి అలంకారాలు పండుగలు కాబట్టి జాతరల లెక్కలో లేవు (2025లాగే). "ఇతరాలు"లో దర్గా గంధోత్సవం, అన్నవరం వారం వారం రథోత్సవం, కార్తీక గిరిప్రదక్షిణ, పలు ఊళ్లు కలిపిన వార్తలు, కోనసీమ జిల్లా తీర్థం ఉన్నాయి. "2025తో" వరుస 2025 జాతరల పేజీతో పోలిక. ఒక జాతర వార్తల్లో రాకపోతే అది జరగలేదని కాదు. లైక్స్ = claps. ఫోటోలు వార్తల సైట్ (CloudFront) నుంచి; claude.ai పేజీ బయటి ఫోటోలను చూపించదు, అప్పుడు "ఫోటో" బటన్ నొక్కితే తెరుచుకుంటుంది.
+</div></footer>
+<script>
+{
+const DATA=/*DATA*/[];
+const K={v:'గ్రామదేవత జాతర',t:'ఆలయ జాతర / ఉత్సవం',d:'దర్గా ఉత్సవం',x:'లెక్కలో లేదు',o:'కోనసీమ జిల్లా'};
+const MON=['జన','ఫిబ్ర','మార్చి','ఏప్రి','మే','జూన్','జూలై','ఆగ','సెప్టెం','అక్టో','నవం','డిసెం'];
+const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ok=u=>/^https:\/\//.test(u)?u:'';
+const fmt=d=>{const [y,m,dd]=d.split('-');return `${+dd} ${MON[m-1]}`};
+const counted=DATA.filter(j=>'vtd'.includes(j.k));
+const nItems=counted.reduce((s,j)=>s+j.items.length,0), nCl=counted.reduce((s,j)=>s+j.cl,0);
+const c=k=>counted.filter(j=>j.k===k).length, y25=counted.filter(j=>j.p).length;
+document.getElementById('h1').textContent=`కాకినాడ జిల్లాలో 2026లో ${counted.length} జాతరలు, ఉత్సవాలు`;
+document.getElementById('lede').textContent=`${c('v')} గ్రామదేవత జాతరలు, ${c('t')} ఆలయ జాతరలు/ఉత్సవాలు, ${c('d')} దర్గా గంధోత్సవం; వీటిలో ${y25} జాతరలు 2025 పేజీలోనూ ఉన్నాయి. స్థానిక short-news వార్తలు ఒక్కొక్కటీ చదివి, ఒకే జాతరపై వచ్చిన వార్తలను కలిపాను. ఎక్కువ వార్తలు సర్పవరం భావన్నారాయణ స్వామి ఉత్సవాలు, అన్నవరం కళ్యాణోత్సవాలు, కాకినాడ నూకాలమ్మ జాతర, ఇంద్రపాలెం షష్ఠి; చేబ్రోలు రథోత్సవంలో యువకుడు రథం కిందపడి మృతి; ఇంద్రపాలెం, సర్పవరం, జి.మేడపాడు, ఎర్రవరంలో రికార్డింగ్ డాన్సులపై వివాదాలు. 2025లో ఉన్న పెద్దాపురం మరిడమ్మ జాతర 2026 వార్తల్లో కనిపించలేదు.`;
+document.getElementById('figs').innerHTML=[[counted.length,'జాతరలు'],[c('v'),'గ్రామదేవత'],[c('t'),'ఆలయ'],[y25,'2025లోనూ'],[nItems,'వార్తలు'],[nCl.toLocaleString('en-IN'),'లైక్స్']].map(([b,s])=>`<div><b>${e(b)}</b><span>${e(s)}</span></div>`).join('');
+const mc=Array(12).fill(0);counted.forEach(j=>mc[+j.first.slice(5,7)-1]++);const mx=Math.max(...mc);
+document.getElementById('mrow').innerHTML=mc.map((n,i)=>`<div><b>${n||''}</b><i style="height:${n/mx*60}px"></i><span>${MON[i]}</span></div>`).join('');
+const ms=[...new Set(DATA.map(j=>j.m).filter(Boolean))].sort();
+document.getElementById('mand').insertAdjacentHTML('beforeend',ms.map(m=>`<option>${e(m)}</option>`).join(''));
+let F='all';
+const card=j=>{
+  const th=j.items.filter(i=>ok(i.img)).map(i=>`<a href="${e(ok(i.full))}" target="_blank" rel="noopener" title="${e(i.t)}"><img src="${e(ok(i.img))}" alt="${e(i.t)}" loading="lazy" data-ph="1"></a>`).join('');
+  const li=j.items.map(i=>`<li id="${e(i.id)}"><div class="r">${fmt(i.d)} · ${e(i.id)} · లైక్స్ ${i.cl} · కామెంట్స్ ${i.cm} · షేర్లు ${i.sh}</div><div class="t">${e(i.t)}</div><div class="x">${e(i.x)}</div><div class="r">${ok(i.full)?`<a href="${e(ok(i.full))}" target="_blank" rel="noopener">ఫోటో</a> · `:''}${ok(i.vid)?`<a href="${e(ok(i.vid))}" target="_blank" rel="noopener">వీడియో</a> · `:''}${ok(i.link)?`<a href="${e(ok(i.link))}" target="_blank" rel="noopener">వార్త</a>`:''}</div></li>`).join('');
+  return `<article class="j"><span class="tag${'vtd'.includes(j.k)?'':' o'}">${e(K[j.k])}</span><h2>${e(j.n)}</h2>
+  <div class="meta">${e(j.v)}${j.m?' · '+e(j.m)+' మండలం':''}</div>
+  <dl><dt>ఎప్పుడు</dt><dd>${e(j.when)}</dd><dt>వార్తలు</dt><dd>${j.items.length} · లైక్స్ ${j.cl}</dd>
+  <dt>నాయకులు</dt><dd>${j.L.length?j.L.map(e).join('; '):'వార్తల్లో ఎవరి పేరూ లేదు'}</dd>
+  ${j.inc?`<dt>విశేషాలు</dt><dd>${e(j.inc)}</dd>`:''}${j.note?`<dt>గమనిక</dt><dd>${e(j.note)}</dd>`:''}${'vtd'.includes(j.k)?`<dt>2025తో</dt><dd>${j.p?e(j.p):'2025 పేజీలో లేదు'}</dd>`:''}</dl>
+  <div class="thumbs">${th}</div>
+  <details><summary>${j.items.length} వార్తలు చదవండి</summary><ol>${li}</ol></details></article>`};
+const draw=()=>{
+  const m=document.getElementById('mand').value,s=document.getElementById('sort').value,q=document.getElementById('q').value.trim();
+  let L=DATA.filter(j=>F==='all'||(F==='o'?'dxo'.includes(j.k):j.k===F)).filter(j=>!m||j.m===m)
+    .filter(j=>!q||JSON.stringify(j).includes(q));
+  const key={d:j=>j.first,n:j=>-j.items.length,c:j=>-j.cl}[s];
+  L.sort((a,b)=>{const x=key(a),y=key(b);return x<y?-1:x>y?1:0});
+  if(s==='d')L.sort((a,b)=>('xo'.includes(a.k)-'xo'.includes(b.k))||(a.first<b.first?-1:1));
+  document.getElementById('cnt').textContent=`${L.length} చూపిస్తున్నాను`;
+  document.getElementById('list').innerHTML=L.map(card).join('');
+  document.querySelectorAll('img[data-ph]').forEach(im=>im.addEventListener('error',()=>{const a=im.parentElement;a.className='ph';a.textContent='ఫోటో';},{once:true}));
+};
+['all','v','t','o'].forEach(k=>document.getElementById('f-'+k).addEventListener('click',()=>{F=k;document.querySelectorAll('.ctl button').forEach(b=>b.setAttribute('aria-pressed',b.id==='f-'+k));draw()}));
+['mand','sort','q'].forEach(id=>document.getElementById(id).addEventListener('input',draw));
+draw();
+}
+</script></body></html>
