@@ -1,0 +1,27 @@
+{
+  "$id": "topic_list.v1",
+  "description": "Fixed topic codes for main_topic and sub_topics. Add codes only in a new version; never remove one.",
+  "topics": {
+    "election": "ఎన్నికలు",
+    "party_politics": "పార్టీ రాజకీయం",
+    "party_switch": "పార్టీ మార్పు",
+    "protest": "నిరసన, ధర్నా",
+    "demand": "డిమాండ్, వినతి",
+    "development_works": "అభివృద్ధి పనులు",
+    "welfare_scheme": "సంక్షేమ పథకాలు",
+    "roads_water_sanitation": "రోడ్లు, నీరు, పారిశుద్ధ్యం",
+    "administration": "పాలన, అధికారులు",
+    "crime": "నేరాలు, పోలీసు కేసులు",
+    "accident": "ప్రమాదాలు",
+    "health": "ఆరోగ్యం",
+    "education": "విద్య",
+    "agriculture_fisheries": "వ్యవసాయం, మత్స్యకారులు",
+    "land_mining": "భూమి, తవ్వకాలు",
+    "temple_festival": "ఆలయాలు, ఉత్సవాలు, జాతరలు",
+    "court_case": "కోర్టు కేసులు",
+    "sports_culture": "క్రీడలు, సంస్కృతి",
+    "disaster_weather": "తుఫాన్, వాతావరణం",
+    "service_charity": "సేవ, సహాయం",
+    "other": "ఇతర"
+  }
+}

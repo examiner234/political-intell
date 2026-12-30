@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "page_data.v1",
+  "title": "Data file for one page. templates/page.html.j2 turns it into the page.",
+  "description": "Only data changes between pages; the template and style.css stay the same. Inline 'html' fields allow only <b> <i> <br> and <a class=\"ref\" href=\"#LN-...\">n</a> (citation). Everything else is plain text.",
+  "type": "object",
+  "required": ["schema", "page_type", "id", "year", "title", "subject", "h1", "lede", "figs", "chart", "sections", "items"],
+  "additionalProperties": false,
+  "$defs": {
+    "html": {"type": "string"},
+    "card": {
+      "type": "object",
+      "required": ["title"],
+      "additionalProperties": false,
+      "properties": {
+        "tag": {"type": "string"},
+        "title": {"type": "string"},
+        "role": {"$ref": "#/$defs/html"},
+        "points": {"type": "array", "items": {"$ref": "#/$defs/html"}},
+        "body": {"$ref": "#/$defs/html"}
+      }
+    },
+    "block": {
+      "oneOf": [
+        {"type": "object", "required": ["type", "cards"], "properties": {"type": {"const": "cards"}, "style": {"enum": ["issue", "person", "place", "plain", "org", "wide"]}, "cards": {"type": "array", "items": {"$ref": "#/$defs/card"}}}},
+        {"type": "object", "required": ["type", "rows"], "properties": {"type": {"const": "timeline"}, "rows": {"type": "array", "items": {"type": "object", "required": ["label", "html"], "properties": {"label": {"type": "string"}, "html": {"$ref": "#/$defs/html"}}}}}},
+        {"type": "object", "required": ["type", "items"], "properties": {"type": {"const": "list"}, "ordered": {"type": "boolean"}, "items": {"type": "array", "items": {"$ref": "#/$defs/html"}}}},
+        {"type": "object", "required": ["type", "rows"], "properties": {"type": {"const": "counts"}, "rows": {"type": "array", "items": {"type": "object", "required": ["label", "n"], "properties": {"label": {"type": "string"}, "n": {"type": "integer"}}}}}},
+        {"type": "object", "required": ["type", "lists"], "properties": {"type": {"const": "top"}, "lists": {"type": "array", "items": {"type": "object", "required": ["title", "ids"], "properties": {"title": {"type": "string"}, "ids": {"type": "array", "items": {"type": "string"}}}}}}},
+        {"type": "object", "required": ["type", "html"], "properties": {"type": {"enum": ["para", "note"]}, "html": {"$ref": "#/$defs/html"}}}
+      ]
+    }
+  },
+  "properties": {
+    "schema": {"const": "page_data.v1"},
+    "page_type": {"enum": ["leader", "place", "topic", "party", "event", "news", "map", "review"]},
+    "id": {"type": "string", "description": "PR- id for a leader, LGD code for a place."},
+    "year": {"type": "integer"},
+    "title": {"type": "string", "description": "Browser tab title."},
+    "search": {"type": "string", "description": "claude:search meta text (English, no people's names)."},
+    "subject": {
+      "type": "object",
+      "required": ["name_te", "kicker"],
+      "properties": {
+        "name_te": {"type": "string"},
+        "name_en": {"type": "string"},
+        "kicker": {"type": "string", "description": "Short line above the name, e.g. post and party, or level and district."},
+        "level": {"enum": ["village_ward", "mandal", "constituency", "district", "state", "national"]},
+        "trail": {"type": "array", "items": {"type": "string"}, "description": "Place chain, e.g. district > constituency > mandal."}
+      }
+    },
+    "h1": {"type": "string", "description": "The finding of the year, one line."},
+    "lede": {"$ref": "#/$defs/html"},
+    "figs": {"type": "array", "maxItems": 6, "items": {"type": "object", "required": ["n", "label"], "properties": {"n": {"type": "string"}, "label": {"type": "string"}}}},
+    "chart": {"type": "object", "required": ["title", "rows"], "properties": {"title": {"type": "string"}, "rows": {"type": "array", "items": {"type": "object", "required": ["label", "n"], "properties": {"label": {"type": "string"}, "n": {"type": "integer"}}}}}},
+    "sections": {"type": "array", "items": {"type": "object", "required": ["id", "title", "blocks"], "properties": {"id": {"type": "string"}, "title": {"type": "string"}, "sub": {"type": "string"}, "tone": {"enum": ["plain", "alt", "why"]}, "blocks": {"type": "array", "items": {"$ref": "#/$defs/block"}}}}},
+    "related": {"type": "array", "items": {"type": "object", "required": ["t", "u"], "properties": {"t": {"type": "string"}, "u": {"type": "string"}}}},
+    "items": {
+      "type": "object",
+      "required": ["title", "list"],
+      "properties": {
+        "title": {"type": "string"},
+        "note": {"type": "string"},
+        "tags": {"type": "object", "additionalProperties": {"type": "string"}, "description": "Tag code -> Telugu label."},
+        "list": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "date", "title", "text"],
+            "properties": {
+              "id": {"type": "string", "pattern": "^LN-[0-9]{8}-[0-9]+$"},
+              "date": {"type": "string"},
+              "place": {"type": "string"},
+              "title": {"type": "string"},
+              "text": {"type": "string"},
+              "img": {"type": "string"},
+              "video": {"type": "string"},
+              "tags": {"type": "array", "items": {"type": "string"}},
+              "likes": {"type": "integer"}, "dislikes": {"type": "integer"}, "comments": {"type": "integer"}, "shares": {"type": "integer"},
+              "n": {"type": ["integer", "null"], "description": "Citation number on this page, or null if not cited."},
+              "ctx": {"type": "boolean", "description": "Kept for context; the subject is not named in it."}
+            }
+          }
+        }
+      }
+    }
+  }
+}

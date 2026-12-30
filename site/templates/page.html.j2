@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ d.title }}</title>
+<meta name="claude:search" content="{{ d.search }}">
+<meta name="pi:page" content="{{ d.schema }} {{ d.page_type }} {{ d.id }} {{ d.year }} template {{ template_version }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anek+Telugu:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+{{ css | safe }}
+</style>
+</head>
+<body>
+{%- set kind = {'leader':'నాయకుడు','place':'ప్రాంతం','topic':'అంశం','party':'పార్టీ','event':'ఈవెంట్','news':'వార్త','map':'మ్యాప్','review':'రివ్యూ'}[d.page_type] %}
+<header class="hero">
+ <div class="wrap">
+  <div>
+   <div class="kick"><span class="badge">{{ kind }} · {{ d.year }}</span>
+    {%- if d.subject.trail %}<span class="trail">{% for t in d.subject.trail %}<span>{{ t }}</span>{% endfor %}</span>
+    {%- else %}<span>{{ d.subject.kicker }}</span>{% endif %}</div>
+   <div class="who">{% if d.page_type == 'leader' %}<div class="mono" aria-hidden="true">{{ initial }}</div>{% endif %}
+    <h1 class="name">{{ d.subject.name_te }}{% if d.subject.name_en %}<small>{{ d.subject.name_en }}{% if d.page_type != 'leader' %} · {{ d.subject.kicker }}{% endif %}</small>{% endif %}</h1></div>
+   <p class="find">{{ d.h1 }}</p>
+   <p class="lede">{{ d.lede | safe }}</p>
+   <div class="figs">{% for f in d.figs %}<div><b>{{ f.n }}</b>{{ f.label }}</div>{% endfor %}</div>
+   {% if d.related %}<div class="rel">{% for r in d.related %}<a href="{{ r.u }}">{{ r.t }} ›</a>{% endfor %}</div>{% endif %}
+  </div>
+  <div class="chart"><h3>{{ d.chart.title }}</h3>
+   {%- set mx = d.chart.rows | map(attribute='n') | max %}
+   {% for r in d.chart.rows %}<div class="row"><span>{{ r.label }}</span><i style="width:{{ (r.n / mx * 100) | round(1) }}%"></i><b>{{ r.n }}</b></div>{% endfor %}
+  </div>
+ </div>
+</header>
+<nav class="toc" aria-label="ఈ పేజీలో"><div class="wrap">{% for s in d.sections %}<a href="#{{ s.id }}">{{ s.title }}</a>{% endfor %}<a href="#news">{{ d.items.title }}</a></div></nav>
+<main>
+{% for s in d.sections %}
+<section id="{{ s.id }}" class="{{ s.tone or 'plain' }}"><div class="wrap">
+ <h2>{{ s.title }}</h2>{% if s.sub %}<p class="sub">{{ s.sub }}</p>{% endif %}
+ {% for b in s.blocks %}<div class="blk">
+ {%- if b.type == 'cards' %}<div class="cards {{ b.style or 'plain' }}">{% for c in b.cards %}<div class="card">
+   {%- if c.tag %}<span class="tag">{{ c.tag }}</span>{% endif %}<h3{% if b.style == 'person' %} data-i="{{ c.title[:1] }}"{% endif %}>{{ c.title }}</h3>
+   {%- if c.role %}<div class="role">{{ c.role | safe }}</div>{% endif %}
+   {%- if c.points %}<ul>{% for p in c.points %}<li>{{ p | safe }}</li>{% endfor %}</ul>{% endif %}
+   {%- if c.body %}<p>{{ c.body | safe }}</p>{% endif %}</div>{% endfor %}</div>
+ {%- elif b.type == 'timeline' %}<div class="tline">{% for r in b.rows %}<div><b>{{ r.label }}</b><span>{{ r.html | safe }}</span></div>{% endfor %}</div>
+ {%- elif b.type == 'list' %}<{{ 'ol' if b.ordered else 'ul' }} class="pts">{% for p in b['items'] %}<li>{{ p | safe }}</li>{% endfor %}</{{ 'ol' if b.ordered else 'ul' }}>
+ {%- elif b.type == 'counts' %}{% set mx = b.rows | map(attribute='n') | max %}<div>{% for r in b.rows %}<div class="row"><span>{{ r.label }}</span><i style="width:{{ (r.n / mx * 100) | round(1) }}%"></i><b>{{ r.n }}</b></div>{% endfor %}</div>
+ {%- elif b.type == 'top' %}<div class="tops">{% for l in b.lists %}<div class="card"><h3>{{ l.title }}</h3><ol>{% for id in l.ids %}{% set it = by_id[id] %}<li><a class="t" href="#{{ id }}">{{ it.title }}</a>{% if it.n %}<a class="ref" href="#{{ id }}">{{ it.n }}</a>{% endif %}<div class="meta">{{ it | when }} · {{ it.likes }} లైక్స్ · {{ it.dislikes }} డిస్‌లైక్స్ · {{ it.comments }} కామెంట్లు</div></li>{% endfor %}</ol></div>{% endfor %}</div>
+ {%- elif b.type == 'note' %}<p class="note">{{ b.html | safe }}</p>
+ {%- else %}<p class="para">{{ b.html | safe }}</p>{% endif %}
+ </div>{% endfor %}
+</div></section>
+{% endfor %}
+<section id="news" class="alt"><div class="wrap">
+ <h2>{{ d.items.title }}</h2>
+ <p class="sub">చిన్న అంకె ఉన్న వార్తలు పైన చెప్పిన విషయాలకు ఆధారం. వార్త మీద నొక్కితే పూర్తి వార్త.</p>
+ <div class="tools"><input id="q" type="search" placeholder="వెతకండి: పేరు, ఊరు, మాట" aria-label="వార్తల్లో వెతకండి">
+  <select id="sort" aria-label="క్రమం"><option value="date">తేదీ వారీగా</option><option value="n">ఆధారాల క్రమం</option><option value="likes">ఎక్కువ లైక్స్</option><option value="dislikes">ఎక్కువ డిస్‌లైక్స్</option></select></div>
+ <div class="chips" id="tags"></div>
+ <div class="chips" id="months"></div>
+ <div class="count" id="count"></div>
+ <div id="list"></div>
+ <button class="more" id="more" type="button">ఇంకా చూపించు</button>
+ {% if d.items.note %}<p class="note">{{ d.items.note }}</p>{% endif %}
+</div></section>
+</main>
+<footer><div class="wrap">ఆధారం: స్థానిక వార్తల డేటా, {{ d.year }}. ప్రతి వాక్యం పక్కన ఉన్న అంకె ఆ విషయం చెప్పిన వార్త. పేజీ రకం: {{ kind }} టెంప్లేట్ ({{ template_version }}).</div></footer>
+<script type="application/json" id="page-data">{{ items_json | safe }}</script>
+<script>
+{{ js | safe }}
+</script>
+</body>
+</html>
