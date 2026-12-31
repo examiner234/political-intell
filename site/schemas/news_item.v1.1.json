@@ -1,0 +1,366 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "news_item.v1.1",
+  "title": "One local news item, tagged by the model (v1.1: local key persons and institutions)",
+  "description": "The model fills these fields from the Telugu text. Code adds article_id, date, district_code, schema_version, model and prompt_version. Every name_te and text_te must be copied from the item text. v1.1 adds person kind and profession, and institutions. Names are now pulled from every item, not only political ones.",
+  "type": "object",
+  "required": [
+    "summary_en",
+    "main_topic",
+    "sub_topics",
+    "political_relevance",
+    "scope_level",
+    "places",
+    "venue",
+    "people",
+    "institutions",
+    "quotes",
+    "demands",
+    "government_mentioned",
+    "confidence",
+    "review_reason"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "summary_en": {
+      "type": "string",
+      "maxLength": 200,
+      "description": "One sentence, under 25 words."
+    },
+    "main_topic": {
+      "type": "string",
+      "description": "One code from topic_list.v1."
+    },
+    "sub_topics": {
+      "type": "array",
+      "maxItems": 3,
+      "items": {
+        "type": "string"
+      },
+      "description": "Codes from topic_list.v1."
+    },
+    "political_relevance": {
+      "enum": [
+        "high",
+        "medium",
+        "low",
+        "none"
+      ]
+    },
+    "scope_level": {
+      "enum": [
+        "village_ward",
+        "mandal",
+        "constituency",
+        "district",
+        "state",
+        "national"
+      ]
+    },
+    "places": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "code",
+          "name_te",
+          "type",
+          "role"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Code from the district list (LGD code or LOC- id), or null if not in the list."
+          },
+          "name_te": {
+            "type": "string",
+            "description": "Exactly as written in the item."
+          },
+          "type": {
+            "enum": [
+              "village",
+              "urban_area",
+              "ward",
+              "town",
+              "mandal",
+              "district",
+              "state"
+            ]
+          },
+          "role": {
+            "enum": [
+              "event_place",
+              "mentioned"
+            ]
+          }
+        }
+      }
+    },
+    "venue": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "required": [
+        "name_te",
+        "in_place_code"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name_te": {
+          "type": "string",
+          "description": "Building or ground, e.g. a bhavan, hall or office. Not a place."
+        },
+        "in_place_code": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "people": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "ref",
+          "code",
+          "name_te",
+          "role_or_post",
+          "party_or_org",
+          "mentioned_as",
+          "stance",
+          "kind",
+          "profession"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "ref": {
+            "type": "string",
+            "pattern": "^p[0-9]+$"
+          },
+          "code": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "PR- id from the district list, or null."
+          },
+          "name_te": {
+            "type": "string"
+          },
+          "role_or_post": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "party_or_org": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "mentioned_as": {
+            "enum": [
+              "speaker",
+              "actor",
+              "demanded_from",
+              "criticized",
+              "praised",
+              "mentioned"
+            ]
+          },
+          "stance": {
+            "enum": [
+              "support",
+              "oppose",
+              "neutral",
+              null
+            ],
+            "description": "Must be null when mentioned_as is demanded_from or mentioned."
+          },
+          "kind": {
+            "enum": [
+              "political_leader",
+              "local_key_person",
+              "official",
+              "citizen"
+            ],
+            "description": "political_leader: party post, elected post or candidate. local_key_person: known in the area for work or standing but not political (doctor, hospital or school owner, contractor, big trader, temple or caste body head, union leader). official: government employee acting in that job. citizen: anyone else named."
+          },
+          "profession": {
+            "enum": [
+              "doctor",
+              "hospital_owner",
+              "school_owner",
+              "teacher",
+              "lawyer",
+              "contractor",
+              "builder_realtor",
+              "trader",
+              "industrialist",
+              "farmer_leader",
+              "fishermen_leader",
+              "union_leader",
+              "religious_leader",
+              "caste_body_leader",
+              "social_worker",
+              "journalist",
+              "film_sports",
+              "other",
+              null
+            ],
+            "description": "Only when the item says it. null if not stated."
+          },
+          "institution_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^i[0-9]+$",
+            "description": "The institution this person speaks for or owns, from institutions in this item."
+          }
+        }
+      }
+    },
+    "quotes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "speaker_ref",
+          "text_te",
+          "quote_kind"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "speaker_ref": {
+            "type": "string",
+            "pattern": "^p[0-9]+$",
+            "description": "Must be a ref in people."
+          },
+          "text_te": {
+            "type": "string"
+          },
+          "quote_kind": {
+            "enum": [
+              "direct",
+              "reported"
+            ],
+            "description": "direct only when the words are in quote marks in the item; text_te must then be an exact substring."
+          }
+        }
+      }
+    },
+    "demands": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "text_te",
+          "demanded_from_ref"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "text_te": {
+            "type": "string"
+          },
+          "demanded_from_ref": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "government_mentioned": {
+      "enum": [
+        "state",
+        "central",
+        "local_body",
+        "none"
+      ]
+    },
+    "confidence": {
+      "enum": [
+        "high",
+        "medium",
+        "low"
+      ]
+    },
+    "review_reason": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "institutions": {
+      "type": "array",
+      "description": "Hospitals, schools, colleges, firms, trusts, associations named in the item. Not parties (party_or_org) and not places.",
+      "items": {
+        "type": "object",
+        "required": [
+          "ref",
+          "code",
+          "name_te",
+          "type",
+          "role"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "ref": {
+            "type": "string",
+            "pattern": "^i[0-9]+$"
+          },
+          "code": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "INS- id from the district list, or null."
+          },
+          "name_te": {
+            "type": "string",
+            "description": "Exactly as written in the item."
+          },
+          "type": {
+            "enum": [
+              "hospital",
+              "clinic",
+              "school",
+              "college",
+              "coaching_centre",
+              "company",
+              "shop_business",
+              "bank",
+              "cooperative",
+              "trust_ngo",
+              "association",
+              "union",
+              "temple_body",
+              "media",
+              "government_office",
+              "other"
+            ]
+          },
+          "role": {
+            "enum": [
+              "actor",
+              "event_place",
+              "criticized",
+              "praised",
+              "mentioned"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

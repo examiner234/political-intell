@@ -13,15 +13,15 @@
 </style>
 </head>
 <body>
-{%- set kind = {'leader':'నాయకుడు','place':'ప్రాంతం','topic':'అంశం','party':'పార్టీ','event':'ఈవెంట్','news':'వార్త','map':'మ్యాప్','review':'రివ్యూ'}[d.page_type] %}
+{%- set kind = {'leader':'నాయకుడు','key_person':'ముఖ్య వ్యక్తి','institution':'సంస్థ','place':'ప్రాంతం','topic':'అంశం','party':'పార్టీ','event':'ఈవెంట్','news':'వార్త','map':'మ్యాప్','review':'రివ్యూ'}[d.page_type] %}
 <header class="hero">
  <div class="wrap">
   <div>
    <div class="kick"><span class="badge">{{ kind }} · {{ d.year }}</span>
     {%- if d.subject.trail %}<span class="trail">{% for t in d.subject.trail %}<span>{{ t }}</span>{% endfor %}</span>
     {%- else %}<span>{{ d.subject.kicker }}</span>{% endif %}</div>
-   <div class="who">{% if d.page_type == 'leader' %}<div class="mono" aria-hidden="true">{{ initial }}</div>{% endif %}
-    <h1 class="name">{{ d.subject.name_te }}{% if d.subject.name_en %}<small>{{ d.subject.name_en }}{% if d.page_type != 'leader' %} · {{ d.subject.kicker }}{% endif %}</small>{% endif %}</h1></div>
+   <div class="who">{% if d.page_type in ('leader','key_person') %}<div class="mono" aria-hidden="true">{{ initial }}</div>{% endif %}
+    <h1 class="name">{{ d.subject.name_te }}{% if d.subject.name_en %}<small>{{ d.subject.name_en }}{% if d.page_type not in ('leader','key_person') %} · {{ d.subject.kicker }}{% endif %}</small>{% endif %}</h1></div>
    <p class="find">{{ d.h1 }}</p>
    <p class="lede">{{ d.lede | safe }}</p>
    <div class="figs">{% for f in d.figs %}<div><b>{{ f.n }}</b>{{ f.label }}</div>{% endfor %}</div>
