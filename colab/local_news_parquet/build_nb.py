@@ -83,7 +83,8 @@ o.head(3)
 
 FULL = r'''# 4. Full run: every file -> one Parquet file in Drive/political-intell/local_news_parquet
 # Reads in parts of 200,000 rows, writes to Colab's own disk first, then copies to Drive.
-# A file that is already done is skipped, and so is an empty file. The raw CSV files are only read.\n# csv_bytes_a_row is about 1,800 for a normal file; far off means the file may be cut short.
+# A file that is already done is skipped, and so is an empty file. The raw CSV files are only read.
+# csv_bytes_a_row is about 1,800 for a normal file; far off means the file may be cut short.
 CHUNK = 200_000
 report = []
 for src in SRC:
