@@ -11,10 +11,16 @@ DRIVE = '/content/drive/MyDrive/political-intell'
 OUT = f'{DRIVE}/local_news_parquet'; os.makedirs(OUT, exist_ok=True)
 LOCAL = '/content/parquet_tmp'; os.makedirs(LOCAL, exist_ok=True)
 ALL = sorted(glob.glob(f'{DRIVE}/local_news_20*/**/*_all_fields.csv', recursive=True))
-SKIPPED = [f for f in ALL if os.path.getsize(f) < 1000]          # empty or not synced yet
-SRC = sorted((f for f in ALL if f not in SKIPPED), key=os.path.getsize, reverse=True)
-for f in SRC: print(f'{os.path.getsize(f)/1e9:6.2f} GB  {f[len(DRIVE)+1:]}')
-for f in SKIPPED: print(f'  skipped, {os.path.getsize(f)} bytes (empty or not synced yet): {f[len(DRIVE)+1:]}')
+size = os.path.getsize
+SKIPPED = [(f, 'empty or not synced yet') for f in ALL if size(f) < 1000]
+# A "_missed_all_fields.csv" with exactly the same size as its main file is a copy: skip it.
+for f in ALL:
+    main = f.replace('_missed_all_fields.csv', '_all_fields.csv')
+    if f != main and os.path.exists(main) and size(f) == size(main):
+        SKIPPED.append((f, 'same size as the main file, a copy'))
+SRC = [f for f in ALL if f not in dict(SKIPPED)]
+for f in SRC: print(f'{size(f)/1e9:6.2f} GB  {"missed " if "_missed_" in f else "main   "} {f[len(DRIVE)+1:]}')
+for f, why in SKIPPED: print(f'  skipped ({why}): {f[len(DRIVE)+1:]}')
 assert SRC, 'No non-empty *_all_fields.csv found under political-intell/local_news_20xx'
 '''
 
@@ -65,9 +71,10 @@ def categories(df):
 print('ready')
 '''
 
-TEST = r'''# 3. Small test: first 10,000 rows of the biggest file (about a minute)
-print('testing on:', SRC[0][len(DRIVE)+1:])
-t = pd.read_csv(SRC[0], nrows=10_000, dtype=str)
+TEST = r'''# 3. Small test: first 10,000 rows of the smallest file (about a minute)
+TEST_FILE = min(SRC, key=os.path.getsize)
+print('testing on:', TEST_FILE[len(DRIVE)+1:])
+t = pd.read_csv(TEST_FILE, nrows=10_000, dtype=str)
 print('raw columns:', len(t.columns))
 empty = [c for c in t.columns if t[c].isna().all()]
 same = [c for c in t.columns if c not in empty and t[c].nunique(dropna=False) == 1]
@@ -109,7 +116,7 @@ for src in SRC:
                    'csv_gb': round(os.path.getsize(src)/1e9, 2), 'parquet_gb': round(os.path.getsize(dst)/1e9, 3),
                    'csv_bytes_a_row': round(b), 'check': 'ok' if 1000 < b < 3000 else 'look: rows vs size is unusual'})
     print('done:', report[-1])
-for f in SKIPPED: print('skipped (empty or not synced yet):', f[len(DRIVE)+1:])
+for f, why in SKIPPED: print(f'skipped ({why}):', f[len(DRIVE)+1:])
 pd.DataFrame(report)
 '''
 
@@ -120,9 +127,13 @@ except ImportError:
 con = duckdb.connect()
 P = f"'{OUT}/*.parquet'"
 print(con.sql(f"select count(*) rows, count(distinct article_id) ids, min(date) first_day, max(date) last_day from read_parquet({P})"))
-print(con.sql(f"select year(date) y, month(date) m, count(*) items from read_parquet({P}) group by 1,2 order by 1,2"))
+print(con.sql(f"select year(date) y, count(*) items from read_parquet({P}) group by 1 order by 1"))
 print(con.sql(f"select desk_place, count(*) items from read_parquet({P}) group by 1 order by 2 desc limit 20"))
+# main and "missed" files can hold the same post: count it once by post_id
+print(con.sql(f"select count(*) rows_all_files, count(distinct post_id) posts_once from read_parquet({P})"))
 print(con.sql(f"select count(*) - count(distinct text_hash) same_text_again from read_parquet({P})"))
+con.sql(f"create or replace view news as select * from read_parquet({P}) qualify row_number() over (partition by post_id order by published_at) = 1")
+print('use the view "news" for analysis: each post once')
 '''
 
 cells = [
