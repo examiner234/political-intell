@@ -19,7 +19,8 @@ for f in ALL:
     if f != main and os.path.exists(main) and size(f) == size(main):
         SKIPPED.append((f, 'same size as the main file, a copy'))
 SRC = [f for f in ALL if f not in dict(SKIPPED)]
-for f in SRC: print(f'{size(f)/1e9:6.2f} GB  {"missed " if "_missed_" in f else "main   "} {f[len(DRIVE)+1:]}')
+HEAD = {f: list(pd.read_csv(f, nrows=0).columns) for f in SRC}
+for f in SRC: print(f'{size(f)/1e9:6.2f} GB  {"missed " if "_missed_" in f else "main   "} {f[len(DRIVE)+1:]}  ({len(HEAD[f])} columns)')
 for f, why in SKIPPED: print(f'  skipped ({why}): {f[len(DRIVE)+1:]}')
 assert SRC, 'No non-empty *_all_fields.csv found under political-intell/local_news_20xx'
 '''
@@ -40,7 +41,20 @@ def short_img(u):
 def num(s):
     return pd.to_numeric(s, errors='coerce').fillna(0).astype('int32')
 
+# Raw columns we read. Some files (the "missed" ones) have fewer columns: missing ones are treated as empty.
+NEEDED = ['POST_ID', 'POST_GMT', 'PUBLISH_DATE', 'POST_TITLE', 'LONG_DESCRIPTION', 'NORMAL_IMG_URL', 'FULL_IMG_URL',
+          'VIDEO_URL', 'POST_TYPE', 'RES2', 'WRITER_NAME', 'CATEGORY_ID', 'CATEGORY_NAME', 'LANGUAGE_ID', 'CITY_ID',
+          'OPTION_A_VOTES', 'WHATSAPP_SHARE_COUNT']
+
+def missing(cols):
+    return [c for c in NEEDED if c not in cols]
+
+def fill(df):
+    for c in missing(df.columns): df[c] = pd.NA
+    return df
+
 def transform(df):
+    df = fill(df.copy())
     o = pd.DataFrame()
     o['post_id'] = pd.to_numeric(df['POST_ID'], errors='coerce').astype('Int64')
     o['published_at'] = pd.to_datetime(df['POST_GMT'], errors='coerce')
@@ -67,7 +81,11 @@ def transform(df):
     return o
 
 def categories(df):
+    df = fill(df.copy())
     return df.groupby(['CATEGORY_ID', 'CATEGORY_NAME'], dropna=False).size()
+for f in SRC:
+    m = missing(HEAD[f])
+    if m: print('lacks', m, 'in', f[len(DRIVE)+1:])
 print('ready')
 '''
 
@@ -76,6 +94,7 @@ TEST_FILE = min(SRC, key=os.path.getsize)
 print('testing on:', TEST_FILE[len(DRIVE)+1:])
 t = pd.read_csv(TEST_FILE, nrows=10_000, dtype=str)
 print('raw columns:', len(t.columns))
+print('needed columns this file lacks (kept as empty):', missing(t.columns) or 'none')
 empty = [c for c in t.columns if t[c].isna().all()]
 same = [c for c in t.columns if c not in empty and t[c].nunique(dropna=False) == 1]
 print(f'empty in these rows ({len(empty)}):', empty)
@@ -114,7 +133,7 @@ for src in SRC:
     b = os.path.getsize(src) / max(n_in, 1)
     report.append({'file': name, 'rows_in': n_in, 'rows_out': n_out, 'rows_in_drive_file': check,
                    'csv_gb': round(os.path.getsize(src)/1e9, 2), 'parquet_gb': round(os.path.getsize(dst)/1e9, 3),
-                   'csv_bytes_a_row': round(b), 'check': 'ok' if 1000 < b < 3000 else 'look: rows vs size is unusual'})
+                   'csv_bytes_a_row': round(b), 'lacks': ', '.join(missing(HEAD[src])), 'check': 'ok' if 1000 < b < 3000 else 'look: rows vs size is unusual'})
     print('done:', report[-1])
 for f, why in SKIPPED: print(f'skipped ({why}):', f[len(DRIVE)+1:])
 pd.DataFrame(report)
