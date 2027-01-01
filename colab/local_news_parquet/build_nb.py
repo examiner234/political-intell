@@ -10,9 +10,12 @@ import pandas as pd, pyarrow as pa, pyarrow.parquet as pq
 DRIVE = '/content/drive/MyDrive/political-intell'
 OUT = f'{DRIVE}/local_news_parquet'; os.makedirs(OUT, exist_ok=True)
 LOCAL = '/content/parquet_tmp'; os.makedirs(LOCAL, exist_ok=True)
-SRC = sorted(glob.glob(f'{DRIVE}/local_news_20*/**/*_all_fields.csv', recursive=True))
-for f in SRC: print(f'{os.path.getsize(f)/1e9:5.2f} GB  {f[len(DRIVE)+1:]}')
-assert SRC, 'No *_all_fields.csv found under political-intell/local_news_20xx'
+ALL = sorted(glob.glob(f'{DRIVE}/local_news_20*/**/*_all_fields.csv', recursive=True))
+SKIPPED = [f for f in ALL if os.path.getsize(f) < 1000]          # empty or not synced yet
+SRC = sorted((f for f in ALL if f not in SKIPPED), key=os.path.getsize, reverse=True)
+for f in SRC: print(f'{os.path.getsize(f)/1e9:6.2f} GB  {f[len(DRIVE)+1:]}')
+for f in SKIPPED: print(f'  skipped, {os.path.getsize(f)} bytes (empty or not synced yet): {f[len(DRIVE)+1:]}')
+assert SRC, 'No non-empty *_all_fields.csv found under political-intell/local_news_20xx'
 '''
 
 TRANSFORM = r'''# 2. What we keep (the storage plan): 20 columns out of 50
@@ -62,7 +65,8 @@ def categories(df):
 print('ready')
 '''
 
-TEST = r'''# 3. Small test: first 10,000 rows of the first file (about a minute)
+TEST = r'''# 3. Small test: first 10,000 rows of the biggest file (about a minute)
+print('testing on:', SRC[0][len(DRIVE)+1:])
 t = pd.read_csv(SRC[0], nrows=10_000, dtype=str)
 print('raw columns:', len(t.columns))
 empty = [c for c in t.columns if t[c].isna().all()]
@@ -79,7 +83,7 @@ o.head(3)
 
 FULL = r'''# 4. Full run: every file -> one Parquet file in Drive/political-intell/local_news_parquet
 # Reads in parts of 200,000 rows, writes to Colab's own disk first, then copies to Drive.
-# A file that is already done is skipped. The raw CSV files are only read.
+# A file that is already done is skipped, and so is an empty file. The raw CSV files are only read.\n# csv_bytes_a_row is about 1,800 for a normal file; far off means the file may be cut short.
 CHUNK = 200_000
 report = []
 for src in SRC:
@@ -99,9 +103,12 @@ for src in SRC:
     check = pq.ParquetFile(dst).metadata.num_rows
     c = pd.concat(cats).groupby(level=[0, 1]).sum().rename('items').reset_index()
     c.to_csv(f'{OUT}/{name[:-8]}_categories.csv', index=False)
+    b = os.path.getsize(src) / max(n_in, 1)
     report.append({'file': name, 'rows_in': n_in, 'rows_out': n_out, 'rows_in_drive_file': check,
-                   'csv_gb': round(os.path.getsize(src)/1e9, 2), 'parquet_gb': round(os.path.getsize(dst)/1e9, 3)})
+                   'csv_gb': round(os.path.getsize(src)/1e9, 2), 'parquet_gb': round(os.path.getsize(dst)/1e9, 3),
+                   'csv_bytes_a_row': round(b), 'check': 'ok' if 1000 < b < 3000 else 'look: rows vs size is unusual'})
     print('done:', report[-1])
+for f in SKIPPED: print('skipped (empty or not synced yet):', f[len(DRIVE)+1:])
 pd.DataFrame(report)
 '''
 
