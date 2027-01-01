@@ -15,7 +15,7 @@ for f in SRC: print(f'{os.path.getsize(f)/1e9:5.2f} GB  {f[len(DRIVE)+1:]}')
 assert SRC, 'No *_all_fields.csv found under political-intell/local_news_20xx'
 '''
 
-TRANSFORM = r'''# 2. What we keep (the storage plan): 18 columns out of 50
+TRANSFORM = r'''# 2. What we keep (the storage plan): 20 columns out of 50
 IMG_HOST = 'https://duvjxfhv85d8p.cloudfront.net/'   # same for every photo, so we store only the rest
 ZW = re.compile('[\u200b\ufeff]')                    # invisible marks; \u200c (ZWNJ) is kept, Telugu needs it
 
