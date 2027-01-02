@@ -213,7 +213,7 @@ except ImportError:
     import subprocess, sys; subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'duckdb']); import duckdb
 con = duckdb.connect()
 P = f"'{OUT}/*.parquet'"
-print(con.sql(f"select count(*) rows, count(distinct article_id) ids, min(date) first_day, max(date) last_day from read_parquet({P})"))
+print(con.sql(f"select count(*) n_rows, count(distinct article_id) n_ids, min(date) first_day, max(date) last_day from read_parquet({P})"))
 print(con.sql(f"select year(date) y, count(*) items from read_parquet({P}) group by 1 order by 1"))
 print(con.sql(f"select desk_place, count(*) items from read_parquet({P}) group by 1 order by 2 desc limit 20"))
 # main and "missed" files can hold the same post: count it once by post_id
